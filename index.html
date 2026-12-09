@@ -1264,7 +1264,7 @@ if(m.t==='rvk'){wins=m.wins||[];rSt();const o=document.createElement('div');o.cl
 if(m.t==='prog'){prog=m.m;rSt();return}
 if(m.t==='blok'){const e=$g('#bm');if(e){e.className='m ok';e.textContent=m.p?'已送出，等待主辦單位審核後上牆':'已送出，祝福即將出現在大螢幕！';const t=$g('#bx');if(t)t.value=''}return}
 if(m.t==='err'){const e=m.w==='bl'?$g('#bm'):$g('#gm');if(m.w!=='bl')msgR=m.m;if(e){e.className='m';e.textContent=m.m}}}
-TX.guest(GQ,{onopen(){setC(true,'已連線');send({t:'hello',cid:st.cid,k:st.k||''})},onclose(){setC(false,'連線中斷，重新連線中…')},onerr(t){setC(false,t==='load'?'無法載入連線元件，請確認網路':'找不到活動連線，請確認主辦單位的電腦仍在線上；重新嘗試中…')},onmsg:onm}).then(c=>{conn=c});
+TX.guest(GQ,{onopen(){setC(true,'已連線');send({t:'hello',cid:st.cid,k:st.k||''})},onclose(){setC(false,'連線中斷，重新連線中…')},onerr(t){setC(false,t==='load'?'無法載入連線元件，請確認網路':t==='peer-unavailable'?'找不到主辦單位（代碼 '+GQ+'），請確認主持人頁面已開啟且代碼一致；重新嘗試中…':'連線服務暫時無法使用（'+t+'），重新嘗試中…')},onmsg:onm}).then(c=>{conn=c});
 }}
 /* ---------- 主持人端 ---------- */
 if(!GQ){
