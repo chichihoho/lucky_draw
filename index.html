@@ -370,10 +370,40 @@ body.st.dk button:disabled,body.st.dk select:disabled{opacity:.7}
 #dsc .thg{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:760px){#dsc .thg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 body.rn.cp::before,body.rn.cp::after{display:none!important}
+.ch[onclick]{cursor:pointer}.ch[onclick]:hover{border-color:#d62828;background:#fff1f0}
+.ch.skip.rvd{color:#c62828;text-decoration:line-through double;text-decoration-thickness:2px;opacity:.9;border-left-color:#c62828;background:#fff1f0}
+.wrow .rp{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;font:700 13px "Noto Sans TC",sans-serif;background:var(--red);color:#fff;vertical-align:middle}
+.wrow.gn{opacity:.6}.wrow.gn b,.wrow.gn .un{text-decoration:line-through}.wrow.gn .rp{background:#8a8a8a}
+.pop.w .gnl{margin:12px 0 4px;font:400 13px "Noto Sans TC",sans-serif;color:var(--mut);text-align:center;line-height:1.6}
+.pop.w .wrow{position:relative}.pop.w .wrow .rp{position:absolute;top:10px;left:12px;margin:0}.pop.w .wrow .ph{visibility:hidden}
+#dsc label:has(input[type=text]){display:grid;grid-template-columns:9.5em minmax(0,360px);align-items:center;justify-content:start;gap:14px}
+#dsc label input[type=text]{width:100%;flex:none}
+@media(max-width:760px){#dsc label:has(input[type=text]){grid-template-columns:minmax(0,1fr);gap:6px}}
+.ddb{display:inline-flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;cursor:pointer;box-sizing:border-box}
+.ddb .ddt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:inherit}
+.ddb .dda{flex:none;display:inline-flex;transition:transform .35s cubic-bezier(.3,1.3,.5,1);opacity:.75}
+.ddb .dda svg{width:14px;height:14px;display:block}
+.ddb.open .dda{transform:rotate(180deg)}
+.ddb:disabled{cursor:not-allowed}
+.ddp{position:fixed;z-index:99999;margin:0;padding:6px;box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;background:var(--ctl,var(--card));color:var(--ink);border:1.5px solid var(--gold);border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.28),0 2px 6px rgba(0,0,0,.14);transform-origin:top;transform:scaleY(.6);opacity:0;visibility:hidden;transition:transform .38s cubic-bezier(.3,1.3,.5,1),opacity .2s ease,visibility 0s linear .38s}
+.ddp.up{transform-origin:bottom}
+.ddp.open{transform:scaleY(1);opacity:1;visibility:visible;transition:transform .38s cubic-bezier(.3,1.3,.5,1),opacity .2s ease,visibility 0s}
+.ddp.closing{transition:transform .16s ease,opacity .14s ease,visibility 0s linear .16s}
+.ddo{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:8px;cursor:pointer;line-height:1.4;opacity:0;transform:translateY(-8px);transition:opacity .22s ease,transform .22s ease,background .15s ease;transition-delay:0s}
+.ddp.open .ddo{opacity:1;transform:none;transition-delay:calc(var(--i)*.05s),calc(var(--i)*.05s),0s}
+.ddo:hover,.ddo.hi{background:color-mix(in srgb,var(--red,#c8102e) 14%,transparent)}
+.ddo.sel{font-weight:700;color:var(--red,inherit)}
+.ddo.sel::after{content:"✓";margin-left:auto;padding-left:10px;font-weight:700}
+.ddo.dis{opacity:.4!important;cursor:not-allowed}
+@media(prefers-reduced-motion:reduce){.ddp,.ddo,.ddb .dda{transition:none!important}}
+.pop.w .wrow .rp{top:auto;bottom:10px;right:12px;left:auto}
+.field label{white-space:nowrap;flex:none}
+.field .ddb,.field .ddb .ddt{text-align:left!important}.field .ddb{justify-content:flex-start}.field .ddb .ddt{flex:1}.ddp .ddo{justify-content:flex-start;text-align:left}
+.field .ddb{padding-left:22px!important;padding-right:18px!important}
 </style></head><body><div id="app"></div><div id="run"></div><div id="modal"></div><div id="toast"></div><canvas id="fx"></canvas><script>
 const $=s=>document.querySelector(s),sl=ms=>new Promise(r=>setTimeout(r,ms)),CN='一二三四五六七八九十',LS='wy-lot1',DK='wy-lot-design';
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const CATS=['禮品獎','現金獎','驚喜獎'],mk=()=>({name:'抽獎',cat:'禮品獎',count:3,mode:'gen',pm:'once',prov:true,prizes:[]});
+const CATS=['禮品獎','現金獎','驚喜獎','僅抽號碼'],mk=()=>({name:'抽獎',cat:'禮品獎',count:3,mode:'gen',pm:'once',prov:true,prizes:[]});
 const DC={an:true,ab:true,vd:false,inv:'skip',rep:false,mode:'table',roster:[],tables:100,seats:10,total:1000,excl:'',abs:'skip',ord:'asc',bonus:true,free:true,auto:true,autoN:true,remind:true,remT:30,indep:false,snd:true};
 let C={...DC},ST=[mk()],VO={R:0,P:0},S=null,PV=null,V='home',busy=0,LO=false,MSG=null,UL=false,SNAP='';
 const cl=(v,a,b)=>Math.max(a,Math.min(b,Math.round(+v)||a));
@@ -493,6 +523,7 @@ const rsz=()=>{$('#run').style.transform=`translate(-50%,-50%) scale(${Math.min(
 const sz=()=>{cv.width=innerWidth;cv.height=innerHeight};sz();addEventListener('resize',()=>{sz();rsz()});
 /* 名單與規則 */
 const pvOf=si=>si>=0&&ST[si]?(typeof ST[si].prov==='boolean'?ST[si].prov:C.prov!==false):true;
+function repWarn(c){if(!c.checked)return;M(`<div class="pop s" style="text-align:center;max-width:460px"><h2>⚠ 已開啟「允許重複得獎」！</h2><p style="text-align:left;line-height:1.8;margin:6px 0">得獎者抽出後會放回名單，同一位來賓可能在同一個獎項中被重複抽出，也可能在不同獎項中重複得獎。</p><p style="text-align:left;line-height:1.8;margin:6px 0">此外，「已抽出座位號後續不再得獎」、「已抽出尾數號後續不再得獎」等選項將無法使用。</p><p style="text-align:left;line-height:1.8;margin:6px 0 16px;color:#b42318;font-weight:700">如不希望同一人重複得獎，請取消勾選此選項。</p><div class="rw"><button class="b p" onclick="M()">我知道了</button></div></div>`)}
 function indepWarn(c){if(!c.checked)return;M(`<div class="pop s" style="text-align:center;max-width:460px"><h2>⚠ 已開啟「各階段抽獎名單獨立」！</h2><p style="text-align:left;line-height:1.8;margin:6px 0">務必設定各階段的抽獎名單。請再次回到「獎項設定」，在每個階段的「抽獎名單」選單中，選擇名單來源：延續自前一階段、本階段獨立，或延續自第n階段等。</p><p style="text-align:left;line-height:1.8;margin:6px 0 16px;color:#b42318;font-weight:700">如沒有設定，每個階段預設都是「本階段獨立」，同一位來賓可能在不同階段重複得獎！</p><div class="rw"><button class="b p" onclick="M()">我知道了</button></div></div>`)}
 function remDis(c){const s=document.querySelector('[data-k="C.remT"]');if(s)s.disabled=!c.checked}
 function grpOf(si){if(!C.indep||si<=0||!ST[si])return 0;const v=ST[si].src;if(v==='own')return si;const m=/^s(\d+)$/.exec(v||'');const k=m?+m[1]-1:si-1;return grpOf(k>=0&&k<si?k:si-1)}
@@ -511,10 +542,10 @@ else for(let n=1;n<=C.total;n++)if(!DX.has(n%10)&&!E.some(e=>{const m=e.match(/^
 const seats=()=>{const X=exSeat();return Array.from({length:C.seats},(_,i)=>i+1).filter(n=>!X.has(n))},digs=()=>{const X=exDig();return '0123456789'.split('').filter(d=>!X.has(+d))},isT=p=>p.gm==='table'||p.gm==='tail',PLn=p=>p.gm==='tail'?(S.dig||(S.dig=digs())):p.gm==='table'?S.seat:S.pool;
 function mkPlan(){fix();let tot=0,k=0;const man=ST.some(s=>s.prizes.some(p=>p.no.trim()));ST.forEach(s=>s.prizes.forEach(p=>{if(!p.no.trim())tot++}));const plan=[];
 ST.forEach((s,si)=>s.prizes.forEach((p,j)=>{let no=p.no.trim();if(!no&&(man||!C.an))no='';else if(!no){k++;no='第'+(man||C.ord==='asc'?k:tot-k+1)+'獎'}
-plan.push({si,od:j+1,sn:s.name,cat:s.cat,gm:s.mode,no,pn:p.name.trim()||s.cat,gift:p.gift.trim(),per:p.per,pm:s.pm,got:[],void:0,abs:[],N:0,ok:false,done:false})}));
+plan.push({si,od:j+1,sn:s.name,cat:s.cat,gm:s.mode,no,pn:s.cat==='僅抽號碼'?'':p.name.trim()||s.cat,gift:s.cat==='僅抽號碼'?'':p.gift.trim(),per:p.per,pm:s.pm,got:[],void:0,abs:[],N:0,ok:false,done:false})}));
 return plan}
 function build(){const plan=mkPlan();S={plan,cur:0,pool:full(),seat:seats(),dig:digs(),res:[],bn:0,segG:false,segT:false,segD:false,st:{}};MSG=null;save()}
-function wr(){const a=[];let g=0,t=0,d=0;ST.forEach(s=>{if(s.mode==='table'){if(g)a.push('注意：先「一般抽法」再「桌獎抽法」，可能導致部分桌獎得獎者重複得獎！');t=1}else if(s.mode==='tail'){if(g)a.push('注意：先「一般抽法」再「尾數抽法」，可能導致部分尾數得獎者重複得獎！');d=1}else{if(t&&C.auto&&!C.rep&&C.mode==='table')a.push('注意：先「桌獎抽法」再「一般抽法」，部分桌獎得獎座位號後續不再得獎！');if(d&&C.autoN&&!C.rep&&C.mode==='num')a.push('注意：先「尾數抽法」再「一般抽法」，部分尾數得獎座位號後續不再得獎！');g=1}});return[...new Set(a)]}
+function wr(){const a=[];let g=0,t=0,d=0;ST.forEach(s=>{if(s.mode==='table'){if(g)a.push('注意：先「一般抽法」再「桌獎抽法」，可能導致部分桌獎得獎者重複得獎！');t=1}else if(s.mode==='tail'){if(g)a.push('注意：先「一般抽法」再「尾數抽法」，可能導致部分尾數得獎者重複得獎！');d=1}else{if(t&&C.auto&&!C.rep&&C.mode==='table')a.push('注意：先「桌獎抽法」再「一般抽法」，部分桌獎得獎座位號後續不再得獎！');if(d&&C.autoN&&!C.rep&&C.mode==='num')a.push('注意：先「尾數抽法」再「一般抽法」，部分尾數得獎座位號後續不再得獎！');g=1}});if(C.indep)a.push('注意：「各階段抽獎名單獨立」已開啟！已得獎者後續獎項有可能會重複抽出！');return[...new Set(a)]}
 function chk(){const a=[];if(C.mode==='csv'&&!C.roster.length)a.push('尚未匯入名單 CSV（欄位：單位、大名）');let g=0,t=0,d=0;ST.forEach(s=>s.prizes.forEach(p=>{if(s.mode==='table')t+=p.per;else if(s.mode==='tail')d+=p.per;else g+=p.per}));const z=full().length;
 if(!C.rep&&g>z)a.push(`一般抽法共需抽出 ${g} 位，但有效名單只有 ${z} 位`);if(t>C.seats)a.push(`桌獎抽法共需抽出 ${t} 個座位號，但每桌只有 ${C.seats} 個`);if(d>10)a.push(`尾數抽法共需抽出 ${d} 個尾數，但尾數只有 0～9 共 10 個`);return a}
 /* CSV 匯入與檢視 */
@@ -581,12 +612,12 @@ ${ST.map((s,i)=>`<div class="sub"><div class="stl">第${CN[i]}階段</div><div c
 <label>抽獎動畫（過場）<select disabled><option>數字轉動（預設）</option></select></label>${C.indep?`<label>抽獎名單${SE(`ST.${i}.src`,i?[['prev','延續自前一階段'],['own','本階段獨立'],...Array.from({length:Math.max(0,i-1)},(_,k)=>['s'+(k+1),'延續自第'+CN[k]+'階段'])]:[['own','本階段獨立']],s.src,i?'data-r=1':'disabled')}</label>`:''}<label class="ck" style="min-width:0;align-self:end">${CK(`ST.${i}.prov`,s.prov!==false)} 獎品來自提供者</label></div>
 ${s.prizes.some(q=>q.per>1)?'<div class="wr">⚠ 提醒：抽選複數時可選擇（預設為一次全部抽）<br>一次全部抽＝僅按一次，全部抽完；依序分次抽＝每按一次，抽出一位。</div>':''}
 <div class="pr ph"><span>順序</span><span>獎項編號</span><span>獎項名稱/提供者</span><span>獎品名稱</span><span>每次抽出</span><span></span></div>
-${s.prizes.map((p,j)=>{const b=`ST.${i}.prizes.${j}.`;return`<div class="pr"><span class="mv"><b>#${j+1}</b><button class="mb" title="上移" ${j?'':'disabled'} onclick="act('pu',${i},${j})">↑</button><button class="mb" title="下移" ${j<s.prizes.length-1?'':'disabled'} onclick="act('pd',${i},${j})">↓</button></span><label class="fl"><small>獎項編號</small>${I(b+'no',p.no,'text',`maxlength=4 data-r=1 placeholder="${MAN?'請輸入編號':'自動編號'}"`)}</label><label class="fl"><small>獎項名稱/提供者</small>${I(b+'name',p.name,'text',`maxlength=20 placeholder="${s.cat}"`)}</label><label class="fl"><small>獎品名稱</small>${I(b+'gift',p.gift,'text','maxlength=10 placeholder="請輸入獎品名稱"')}</label><label class="fl"><small>每次抽出</small>${I(b+'per',p.per,'number','min=1 max=10 data-r=1 placeholder="1～10"')}</label><span class="ops"><button class="mb ad" title="在這個獎項後面新增一個獎項" ${s.prizes.length<50?'':'disabled'} onclick="act('padd',${i},${j})">＋</button><button class="mb dl" title="刪除這個獎項" ${s.prizes.length>1?'':'disabled'} onclick="act('pdel',${i},${j})">×</button></span></div>`}).join('')}</div>`).join('')}
+${s.prizes.map((p,j)=>{const b=`ST.${i}.prizes.${j}.`;return`<div class="pr"><span class="mv"><b>#${j+1}</b><button class="mb" title="上移" ${j?'':'disabled'} onclick="act('pu',${i},${j})">↑</button><button class="mb" title="下移" ${j<s.prizes.length-1?'':'disabled'} onclick="act('pd',${i},${j})">↓</button></span><label class="fl"><small>獎項編號</small>${I(b+'no',p.no,'text',`maxlength=4 data-r=1 placeholder="${MAN?'請輸入編號':'自動編號'}"`)}</label><label class="fl"><small>獎項名稱/提供者</small>${I(b+'name',p.name,'text',s.cat==='僅抽號碼'?'maxlength=20 disabled placeholder="僅抽號碼，不顯示"':`maxlength=20 placeholder="${s.cat}"`)}</label><label class="fl"><small>獎品名稱</small>${I(b+'gift',p.gift,'text',s.cat==='僅抽號碼'?'maxlength=10 disabled placeholder="僅抽號碼，不顯示"':'maxlength=10 placeholder="請輸入獎品名稱"')}</label><label class="fl"><small>每次抽出</small>${I(b+'per',p.per,'number','min=1 max=10 data-r=1 placeholder="1～10"')}</label><span class="ops"><button class="mb ad" title="在這個獎項後面新增一個獎項" ${s.prizes.length<50?'':'disabled'} onclick="act('padd',${i},${j})">＋</button><button class="mb dl" title="刪除這個獎項" ${s.prizes.length>1?'':'disabled'} onclick="act('pdel',${i},${j})">×</button></span></div>`}).join('')}</div>`).join('')}
 ${ST.length<10?'<div style="text-align:right"><button class="lk" onclick="act(\'add\')">＋ 新增階段</button></div>':''}
 <div class="ar gs" style="margin-top:12px;column-gap:32px;justify-content:flex-start"><span class="ag"><label class="ck" style="min-width:0">${CK('C.an',C.an&&!MAN,'data-r=1'+(MAN?' disabled':''))} 自動編號順序</label>${SE('C.ord',[['asc','順序'],['desc','倒序']],C.ord,LK||MAN||!C.an?'disabled':'')}</span><span style="flex:1;min-width:300px;min-height:34px;display:flex;align-items:center">${MAN?'<span class="wr" style="margin:0">⚠ 提醒：目前已自行獎項編號，無法自動編號。</span>':''}</span></div>
 <div class="vb"><button class="sm nv" onclick="tv('P',this)">${VO.P?'關閉檢視':'檢視獎項'}</button></div><div class="vp" id="pP" ${VO.P?'':'hidden'}>${VO.P?vP():''}</div></div>
 <div class="card gs"><h2>全域設定</h2><div class="ar"><label class="ck">${CK('C.remind',C.remind,'onchange="remDis(this)"')} 提醒盡速領獎</label><label class="sl">※提醒時間${SE('C.remT',[[20,'20秒'],[30,'30秒'],[40,'40秒'],[50,'50秒'],[60,'60秒']],C.remT,C.remind?'':'disabled')}</label></div><div class="ar"><label class="ck">${CK('C.ab',C.ab,'data-r=1')} 允許不在場者</label><label class="sl">※未到處理${SE('C.abs',[['skip','棄權重抽（該輪不放回重抽）'],['back','放回重抽（該輪可放回重抽）'],['void','獎品充公（該輪不放回亦不重抽）']],C.abs,C.ab?'':'disabled')}</label></div>
-<label class="ck">${CK('C.snd',C.snd)} 允許抽獎音效</label><label class="ck">${CK('C.bonus',C.bonus)} 允許新增加碼</label><label class="ck">${CK('C.free',C.free,'data-r=1')} 允許臨時變動（可自由更改抽獎順序）</label><label class="ck">${CK('C.rep',C.rep,'data-r=1')} 允許重複得獎（得獎者抽出後放回名單）</label><label class="ck">${CK('C.indep',C.indep,'data-r=1 onchange="indepWarn(this)"')} 各階段抽獎名單獨立</label>
+<label class="ck">${CK('C.snd',C.snd)} 允許抽獎音效</label><label class="ck">${CK('C.bonus',C.bonus)} 允許新增加碼</label><label class="ck">${CK('C.free',C.free,'data-r=1')} 允許臨時變動（可自由更改抽獎順序）</label><label class="ck">${CK('C.rep',C.rep,'data-r=1 onchange="repWarn(this)"')} 允許重複得獎（得獎者抽出後放回名單）</label><label class="ck">${CK('C.indep',C.indep,'data-r=1 onchange="indepWarn(this)"')} 各階段抽獎名單獨立</label>
 ${T&&ST.length>=2&&ST[0].mode==='table'&&ST[1].mode==='gen'?`<label class="ck">${CK('C.auto',C.auto&&!C.rep,C.rep?'data-r=1 disabled title="已開啟「允許重複得獎」，此選項無法使用"':'data-r=1')} 已抽出座位號後續不再得獎</label>`:''}${C.mode==='num'&&ST.some((s,i)=>s.mode==='tail'&&ST.slice(i+1).some(q=>q.mode==='gen'))?`<label class="ck">${CK('C.autoN',C.autoN&&!C.rep,C.rep?'data-r=1 disabled title="已開啟「允許重複得獎」，此選項無法使用"':'data-r=1')} 已抽出尾數號後續不再得獎</label>`:''}</div>
 ${w.map(x=>`<div class="wr">⚠ ${x}</div>`).join('')}
 <div class="rw"><button class="sm lg" onclick="im1()">匯入設定</button><button class="sm lg" onclick="ex1()">匯出設定</button><button class="hold" id="clb" ${S&&S.res.length?'disabled title="已開始抽獎，無法清除設定"':'title="長按約 1.2 秒清除所有設定"'}><i class="hf"></i><span>清除所有設定</span></button></div>
@@ -724,7 +755,7 @@ function off(){clearInterval(tm);tm=0;if(el){el.remove();el=null}items=0}
 function sync(){V==='run'&&DEC[D.th]&&!dOn()?on():off()}
 return{sync}})();
 function privOpen(){M(`<div class="pop s" style="max-width:640px;width:calc(100vw - 32px)"><h2>隱私政策</h2><div class="pv">
-<p>最後更新：2026 年 12 月 9 日</p>
+<p>最後更新：2026 年 12 月 1 日</p>
 <p>「幸運抽獎器」是在您的瀏覽器中執行的抽獎工具，作者沒有架設資料庫，也不主動蒐集、儲存您的任何資料。以下說明各項細節。</p>
 <h3>一、蒐集的資料類型</h3>
 <ul><li>抽獎名單、獎項設定、抽獎結果、樣式設定：只儲存在您自己裝置的瀏覽器（本機儲存空間）內，不會傳送給作者。</li>
@@ -763,21 +794,21 @@ const odOf=r=>{if(r.od)return r.od;const i=pidx(r);if(i>=9999)return'';const q=S
 const srt=a=>a.map((r,i)=>[r,i]).sort((x,y)=>pidx(x[0])-pidx(y[0])||x[1]-y[1]).map(x=>x[0]);
 function lsHtml(){const E='<div class="empty">還沒有中獎者</div>';
 if(LF){const g=[];srt(S.res).forEach(r=>{let s=g.find(y=>y.sn===r.sn);if(!s)g.push(s={sn:r.sn,p:[]});let x=s.p.find(y=>y.no===r.no&&y.pn===r.pn&&y.gift===r.gift);if(!x){s.p.push(x={no:r.no,pn:r.pn,gift:r.gift,od:odOf(r),a:[]})}x.a.push(r)});
-return g.map(s=>`<div class="sg"><div class="sn">${esc(s.sn)}</div><div class="fr fh"><span>順序</span><span>獎項編號</span><span>獎項名稱/提供者</span><span>獎品名稱</span><span>得獎者</span></div>${s.p.map(x=>`<div class="fr"><span>${esc(x.od)}</span><span class="fn">${esc(x.no)}</span><span>${esc(x.pn)}</span><span>${esc(x.gift||'')}</span><span class="chips">${x.a.map(r=>`<span class="ch${r.st==='得獎'?'':' skip'}" title="${esc(r.st)}">${esc(r.w)}</span>`).join('')}</span></div>`).join('')}</div>`).join('')||E}
+return g.map(s=>`<div class="sg"><div class="sn">${esc(s.sn)}</div><div class="fr fh"><span>順序</span><span>獎項編號</span><span>獎項名稱/提供者</span><span>獎品名稱</span><span>得獎者</span></div>${s.p.map(x=>`<div class="fr"><span>${esc(x.od)}</span><span class="fn">${esc(x.no)}</span><span>${esc(x.pn)}</span><span>${esc(x.gift||'')}</span><span class="chips">${x.a.map(r=>`<span class="ch${r.st==='得獎'?'':r.st==='已撤銷'?' skip rvd':' skip'}" title="${esc(r.st==='得獎'?'點選可撤銷得獎':r.st)}"${r.st==='得獎'?` onclick="rvk(${S.res.indexOf(r)})"`:''}>${esc(r.w)}</span>`).join('')}</span></div>`).join('')}</div>`).join('')||E}
 const g=[];srt(S.res.filter(r=>r.st==='得獎')).forEach(r=>{let s=g.find(y=>y.sn===r.sn);if(!s)g.push(s={sn:r.sn,p:[]});let x=s.p.find(y=>y.no===r.no&&y.pn===r.pn);if(!x)s.p.push(x={no:r.no,pn:r.pn,a:[]});x.a.push(r)});
-return g.map(s=>`<div class="sg"><div class="sn">${esc(s.sn)}</div>${s.p.map(x=>`<div class="pz sp"><div class="pn">${esc(x.no)}</div><div class="chips">${x.a.map(r=>`<span class="ch">${esc(r.w)}</span>`).join('')}</div></div>`).join('')}</div>`).join('')||E}
+return g.map(s=>`<div class="sg"><div class="sn">${esc(s.sn)}</div>${s.p.map(x=>`<div class="pz sp"><div class="pn">${esc(x.no)}</div><div class="chips">${x.a.map(r=>`<span class="ch" title="點選可撤銷得獎" onclick="rvk(${S.res.indexOf(r)})">${esc(r.w)}</span>`).join('')}</div></div>`).join('')}</div>`).join('')||E}
 function lsF(v){LF=!!v;$('#wl').innerHTML=lsHtml();document.querySelectorAll('.lt .tg').forEach((b,i)=>b.classList.toggle('on',(i===1)===LF))}
 function runView(){const dn=S.cur<0,p=dn?null:cur(),_g=gsw(p),tb=!dn&&R2(p),cvm=C.mode==='csv',n=dn?0:p.ok?p.N:(p.N||p.per),bm=!dn&&p.pm==='batch'&&n>1,sq=!dn&&p.pm==='seq'&&n>1&&p.ok,once=!dn&&p.pm==='once'&&n>1,rows=Math.ceil(n/5),gs=[];
 S.plan.forEach(x=>{let g=gs.find(y=>y.si===x.si);if(!g)gs.push(g={si:x.si,sn:x.sn,a:[]});g.a.push(x)});
 const sm=MSG||[dn?'':p.ok?`已確定 ${p.N} 位，按「開始抽獎」或空白鍵`:'請先設定「抽幾位」並按「確定」，才能開始抽獎',0],wl=[],
 tabs=gs.map(g=>`<button class="tab" aria-selected="${!dn&&g.si===p.si}" ${C.free&&!dn?'':'disabled'} onclick="tabGo(${g.si})">${esc(g.sn)}${g.a.every(x=>x.done)?' ✓':''}</button>`).join(''),
-plb=x=>esc(x.no)+(x.si<0?'':'　'+esc(x.pn)+((x.gift||'').trim()?(pvOf(x.si)?'提供':'　')+esc(x.gift.trim()):'')),
+plb=x=>esc(x.no)+(x.si<0||!x.pn?'':'　'+esc(x.pn)+((x.gift||'').trim()?(pvOf(x.si)?'提供':'　')+esc(x.gift.trim()):'')),
 opts=S.plan.map((x,i)=>x.done?'':`<option value="${i}"${i===S.cur?' selected':''}>${plb(x)}</option>`).join('');
 const rdy=!DISP&&!dn&&p.ok&&!p.got.length?' rdy':'',rt=rdy?'請抽獎':'--',gi=dn?'':(p.gift||'').trim(),gl=gi?`${pvOf(p.si)?'提供':'　'}<b class="pi b">${esc(gi)}</b>`:'';
 const wns=`<div class="wns">${wl.map(x=>`<div class="wnl">⚠ ${x}</div>`).join('')}</div>`;
 const st=`<p class="status${sm[1]?' warn':''}" id="status">${esc(sm[0])}</p>`;
 const body=dn?'<div class="prize dp">抽獎完成</div><div class="pinfo">全數獎項已抽出，恭喜所有得獎者！</div><div class="dnb"><button class="big" onclick="wlEx()">匯出中獎名單</button><button class="big" onclick="lsOpen()">查看中獎名單</button></div><div class="dnb"><button class="sm2" onclick="rs(0)">再玩一次</button><button class="sm2" onclick="rs(1)">重新設定</button></div>':
-`<div class="zh"><div class="hd"><div class="prize">${esc(p.no)}</div><div class="pinfo">${p.si<0?'':`<b class="pi a">${esc(p.pn)}</b>${gl}　`}共<b class="pi c">${n}</b>位${sq?`（第 ${Math.min(p.got.length+p.void+1,n)} / ${n} 位）`:''}</div></div>${wns}</div>
+`<div class="zh"><div class="hd"><div class="prize">${esc(p.no)}</div><div class="pinfo">${p.si<0||!p.pn?'':`<b class="pi a">${esc(p.pn)}</b>${gl}　`}共<b class="pi c">${n}</b>位${sq?`（第 ${Math.min(p.got.length+p.void+1,n)} / ${n} 位）`:''}</div></div>${wns}</div>
 <div class="zm"><div class="reels${tb?'':' solo'}${cvm?' cv':''}" id="reels">${tb?`<div class="reel" id="rT"><div class="lab">${cvm?'單位':'桌次'}</div><div class="num${rdy}" id="nT"${cvm?` style="${fz(C.roster.map(r=>r.u).concat(C.roster.map(r=>r.n)))}"`:''}>${rt}</div></div>`:''}<div class="reel" id="rS"><div class="lab">${tb?(cvm?'大名':'號次'):p.gm==='table'?'座位號':p.gm==='tail'?'尾數':'編號'}</div><div class="num${rdy}" id="nS"${cvm?` style="${fz(C.roster.map(r=>r.u).concat(C.roster.map(r=>r.n)))}"`:''}>${rt}</div></div></div>
 <div class="multi${bm?' on':' rv'}" id="multi"${bm?'':' style="min-height:112px"'}>${bm?Array.from({length:n},(_,i)=>`<div class="mc"><small>第 ${i+1} 位</small>--</div>`).join(''):''}</div></div>
 <div class="zb"><div class="brow"><div class="bcol"><div class="field"><label>現在抽</label><select id="jp" ${C.free?'':'disabled'}>${opts}</select></div></div>
@@ -785,7 +816,7 @@ const body=dn?'<div class="prize dp">抽獎完成</div><div class="pinfo">全數
 <button id="dr" class="big" onclick="go()" ${p.ok?'':'disabled'}>開始抽獎</button></div></div><div class="srow"><div class="nx">下一個獎項：${(i=>i<0?'無（已是最後一個獎項）':plb(S.plan[i]))(S.plan.findIndex((x,i)=>!x.done&&i>S.cur))}</div>${st}</div></div>`;
 $('#run').innerHTML=`<main><header class="hero"><div class="ht"><div class="eyebrow">${tx('eye')}</div><h1>${tx('title')}</h1></div></header><div class="tabs">${tabs}</div><section class="stage${bm?' bm':''}${dn?'':' zn'}">${body}${dn?st:''}</section></main>
 <div class="tools">${PV?'<button onclick="xpv()">結束預覽</button>':'<button onclick="V=\'set\';render()">設定</button>'}${C.bonus?'<button onclick="bonus()">＋加碼獎</button>':''}</div><div class="tools tr"><button onclick="fs()">全螢幕</button>${DISP?'':'<button onclick="dispOpen()" title="另開一個給觀眾看的畫面（可拖到投影機）">展示畫面</button>'}</div>
-${PV?'<div class="pvb">⚠彩排模式：僅預覽執行畫面，不記錄中獎名單！</div>':''}<button class="ls-btn" onclick="lsT(this)">${LO?'✕ 關閉名單':'中獎名單'}</button><section class="list${LO?' open':''}" id="ls"><h2><span>中獎名單</span><small>已領獎 ${S.res.filter(r=>r.st==='得獎').length} 位</small></h2><div id="wl">${lsHtml()}</div><div class="lt"><button class="tg${LF?'':' on'}" onclick="lsF(0)">簡易名單</button><button class="tg${LF?' on':''}" onclick="lsF(1)">完整名單</button><button onclick="wlEx()">匯出中獎名單</button><button onclick="rs(0)">清空結果</button><button onclick="rs(1)">全部清空</button></div></section>`;rsz()}
+${PV?'<div class="pvb">⚠彩排模式：僅預覽執行畫面，不記錄中獎名單！</div>':''}<button class="ls-btn" onclick="lsT(this)">${LO?'✕ 關閉名單':'中獎名單'}</button><section class="list${LO?' open':''}" id="ls"><h2><span>中獎名單</span><small>已領獎 ${S.res.filter(r=>r.st==='得獎').length} 位　·　點選得獎者可撤銷</small></h2><div id="wl">${lsHtml()}</div><div class="lt"><button class="tg${LF?'':' on'}" onclick="lsF(0)">簡易名單</button><button class="tg${LF?' on':''}" onclick="lsF(1)">完整名單</button><button onclick="wlEx()">匯出中獎名單</button><button onclick="rs(0)">清空結果</button><button onclick="rs(1)">全部清空</button></div></section>`;rsz()}
 function say(m,w){MSG=[m,w];const e=$('#status');if(e){e.textContent=m;e.className='status'+(w?' warn':'')}}
 function cnl(){const p=cur();if(busy||!p||p.got.length)return;p.ok=false;MSG=null;save();runView()}
 function cfm(){const p=cur();p.N=cl($('#nn').value,1,10);p.ok=true;MSG=null;save();runView()}
@@ -803,13 +834,14 @@ await Promise.all([...m.querySelectorAll('.mc')].flatMap((c,i)=>[...c.querySelec
 else{const f=fn(ws[0]);await Promise.all([...(tb?[sp($('#nT'),$('#rT'),mT,f[0],4000)]:[]),sp($('#nS'),$('#rS'),mS,f[tb?1:0],tb?5000:4000)])}
 await sl(1500)}
 function M(h){if(!h)fxStop();if(h&&document.body.classList.contains('st'))h=h.replace(/⚠[^<]*/g,m=>`<span style="color:#d62828">${m}</span>`);$('#modal').innerHTML=h?`<div class="ov">${h}</div>`:''}
-function popup(p,ws){return new Promise(r=>{const tb=isT(p);
-const nw=ws.length,cols=nw<=5?nw:Math.ceil(nw/2),cp=Math.min(nw,2);
-M(`<div class="sbw"><div class="sbr"></div></div><div class="pop w"><div class="gz">恭喜中獎</div><div class="tag"><b>${esc(p.no)}</b>${p.si<0?'':'　'+esc(p.pn)+((p.gift||'').trim()?(pvOf(p.si)?'提供':'　')+esc(p.gift.trim()):'')}　共 ${ws.length} 位</div><div class="rows" style="--c:${cols};--cp:${cp}">${ws.map((w,i)=>`<label class="wrow${C.mode==='csv'?' cv':''}">${C.mode==='csv'?(r=>`<div class="un">${esc(r.u)}</div><b>${esc(r.n)}</b>`)(rost(w)):`<b>${lab(w)}</b>`}${tb?'':`${C.ab?`<span><input type="checkbox" checked data-a="${i}" onchange="const w=this.closest('.wrow');w.classList.toggle('no',!!w.querySelector('input:not(:checked)'))">到場</span>`:''}${C.vd?`<span><input type="checkbox" checked data-v="${i}" onchange="const w=this.closest('.wrow');w.classList.toggle('no',!!w.querySelector('input:not(:checked)'))">有效</span>`:''}`}</label>`).join('')}</div><button id="okb" class="big">領獎確認</button></div>`);
+function popBtn(){const b=$('#okb');if(!b)return;let r=false;document.querySelectorAll('.pop.w [data-a]').forEach(x=>{if(!x.checked&&C.abs!=='void')r=true});document.querySelectorAll('.pop.w [data-v]').forEach(x=>{const a=x.closest('.wrow').querySelector('[data-a]');if(!x.checked&&!(a&&!a.checked)&&C.inv!=='void')r=true});b.textContent=r?'確認補抽':'確認領獎'}
+function popup(p,ws,x){return new Promise(r=>{const tb=isT(p),sl=(x&&x.slots)||ws.map(w=>({w,re:false})),gn=(x&&x.gone)||[],nm=w=>C.mode==='csv'?(r=>`<div class="un">${esc(r.u)}</div><b>${esc(r.n)}</b>`)(rost(w)):`<b>${lab(w)}</b>`,bd=t=>`<em class="rp">${t}</em>`;let ci=0;
+const nw=sl.length,cols=nw<=5?nw:Math.ceil(nw/2),cp=Math.min(nw,2),gt=['未到場','作廢'].map(y=>{const a=gn.filter(g=>g.why===y).map(g=>g.l);return a.length?y+'：'+a.map(esc).join('、'):''}).filter(Boolean).join('　');
+M(`<div class="sbw"><div class="sbr"></div></div><div class="pop w"><div class="gz">恭喜中獎</div><div class="tag"><b>${esc(p.no)}</b>${p.si<0||!p.pn?'':'　'+esc(p.pn)+((p.gift||'').trim()?(pvOf(p.si)?'提供':'　')+esc(p.gift.trim()):'')}　共 ${sl.length} 位</div><div class="rows" style="--c:${cols};--cp:${cp}">${sl.map(k=>{if(k.k)return`<label class="wrow kp${C.mode==='csv'?' cv':''}">${nm(k.w)}${k.re?bd('補抽'):''}${tb?'':`${C.ab?'<span class="ph"><input type="checkbox">到場</span>':''}${C.vd?'<span class="ph"><input type="checkbox">有效</span>':''}`}</label>`;const i=ci++;return`<label class="wrow${C.mode==='csv'?' cv':''}">${nm(k.w)}${k.re?bd('補抽'):''}${tb?'':`${C.ab?`<span><input type="checkbox" checked data-a="${i}" onchange="const w=this.closest('.wrow');w.classList.toggle('no',!!w.querySelector('input:not(:checked)'));popBtn()">到場</span>`:''}${C.vd?`<span><input type="checkbox" checked data-v="${i}" onchange="const w=this.closest('.wrow');w.classList.toggle('no',!!w.querySelector('input:not(:checked)'));popBtn()">有效</span>`:''}`}</label>`}).join('')}</div>${gt?`<div class="gnl">${gt}</div>`:''}<button id="okb" class="big">確認領獎</button></div>`);
 SF.win();burst(p.cat);$('#okb').focus();
 $('#okb').onclick=()=>{const v=ws.map((_,i)=>{const a=$(`[data-a="${i}"]`),b=$(`[data-v="${i}"]`);return a&&!a.checked?1:b&&!b.checked?2:0});M();r(v)}})}
 function startChk(p){let r=false;if(p.si<0&&p.rs&&!p.rsd){p.rsd=1;r=true}if(r){S.pool=full();S.seat=seats();S.dig=digs();S.segG=S.segT=S.segD=false}}
-function fin(p){p.done=true;S.pool.push(...p.abs);p.abs=[];const k=S.plan.indexOf(p),n=S.plan.findIndex((x,i)=>!x.done&&i>k);S.cur=n>=0?n:S.plan.findIndex(x=>!x.done)}
+function fin(p){p.done=true;S.pool.push(...p.abs);p.abs=[];if(p.rb&&p.rb.length){p.rb.forEach(k=>rvBack(p,k,S,null));p.rb=[]}const k=S.plan.indexOf(p),n=S.plan.findIndex((x,i)=>!x.done&&i>k);S.cur=n>=0?n:S.plan.findIndex(x=>!x.done)}
 async function go(){const p=S&&S.cur>=0&&cur();if(busy||!p||!p.ok||p.done)return;busy=1;$('#dr').disabled=true;try{gsw(p);startChk(p);
 const T=isT(p),n=p.pm==='seq'?1:p.N-p.got.length-p.void;let ws=[];say(`抽獎中…　${p.no}　${p.pn}`);
 if(!PLn(p).length){toast('名單已抽完');fin(p)}
@@ -817,17 +849,41 @@ else if(p.pm==='once'&&n>1){const m=$('#multi');m.className='multi on';m.innerHT
 else{ws=pick(p,n);await spin(ws,p);await settle(p,ws)}
 MSG=p.done?[`${p.no} 抽獎完成，共 ${p.got.length} 位領獎`,0]:null;save()}catch(err){console.error(err);M();const sv=load();if(sv)S=sv;MSG=['發生錯誤，已還原到上一次存檔的狀態，請再試一次',1]}finally{busy=0}
 render()}
-async function settle(p,ws){const T=isT(p),tm=new Date().toLocaleTimeString('zh-TW',{hour12:false});
-while(ws.length){const ok=await popup(p,ws),miss=[];
-ws.forEach((w,i)=>{const R=x=>S.res.push({od:p.od,no:p.no,sn:p.sn,pn:p.pn,gift:p.gift,w:lab(w),st:x,t:tm}),c=ok[i];if(!c){p.got.push(w);R('得獎')}else{const m=c===1?C.abs:C.inv;miss.push({w,m});R((c===1?'不在場':'作廢')+(m==='void'?'（充公）':''))}});
+/* 撤銷得獎：該獎不補抽，得獎者放回名單 */
+function rvKey(r){if(r.v!=null)return{t:r.vt,v:r.v};const l=r.w;let m;
+if(C.mode==='csv'){const i=C.roster.findIndex(x=>(x.u?x.u+'　'+x.n:x.n)===l);return i<0?null:{t:'g',v:''+i}}
+if(m=/^尾數 (\d) 號$/.exec(l))return{t:'d',v:m[1]};if(m=/^全場 (\d+) 號$/.exec(l))return{t:'s',v:+m[1]};
+if(m=/^(\d+)桌(\d+)號$/.exec(l))return{t:'g',v:m[1]+'-'+m[2]};if(m=/^(\d+) 號$/.exec(l))return{t:'g',v:m[1]};return null}
+function rvBack(p,k,T,r){const g=p.si>=0&&C.indep?grpOf(p.si):0,has=(a,x)=>a.some(y=>''+y===''+x);
+const held=new Set(S.res.filter(x=>x!==r&&x.st==='得獎'&&(!C.indep||(q=>q&&(q.si<0?0:grpOf(q.si))===g)(S.plan[pidx(x)]))).map(x=>x.w));
+const addPool=f=>{if(!T.pool)return;full().filter(f).forEach(id=>{if(!has(T.pool,id)&&!held.has(lab({t:'g',v:id})))T.pool.push(id)})};
+if(k.t==='d'){if(T.dig&&!has(T.dig,k.v))T.dig.push(''+k.v);if(C.autoN&&!C.rep&&C.mode==='num')addPool(id=>id.slice(-1)===''+k.v)}
+else if(k.t==='s'){if(T.seat&&!has(T.seat,k.v))T.seat.push(+k.v);if(C.auto&&!C.rep&&C.mode==='table')addPool(id=>id.split('-')[1]===''+k.v)}
+else if(T.pool&&!has(T.pool,k.v))T.pool.push(k.v)}
+function rvAsk(w,no){return new Promise(r=>{M(`<div class="pop s" style="text-align:center;max-width:520px"><h2>⚠ 注意</h2><p style="font-size:19px;line-height:1.7;margin:6px 0 4px">您即將撤銷「${esc(w)}」的「${esc(no)}」得獎資格？</p><p style="font-size:16px;line-height:1.7;margin:0 0 16px">${esc(w)}會放回名單，可參加其他獎項的抽獎。<br>名單中會保留「已撤銷」紀錄。<br><br><b>請選擇此獎是否補抽</b></p><div class="rw"><button id="rv0" class="b p">撤銷得獎</button><button id="rv1" class="b p">撤銷補抽</button><button id="rv2" class="b p alt">取消</button></div></div>`);
+[0,1,2].forEach(n=>$('#rv'+n).onclick=()=>{M();r(n)})})}
+async function rvk(i){if(busy)return toast('抽獎進行中，請稍候');if(PV||DISP)return;
+const r=S.res[i];if(!r||r.st!=='得獎')return;
+const p=S.plan.find(q=>q.sn===r.sn&&q.no===r.no&&q.pn===r.pn),k=rvKey(r);
+if(!p||!k)return toast('找不到這筆資料，無法撤銷');
+const c=await rvAsk(r.w,r.no);if(c===2||busy||r.st!=='得獎')return;
+const gi=p.got.findIndex(w=>lab(w)===r.w);if(gi>=0)p.got.splice(gi,1);
+const g=p.si>=0&&C.indep?grpOf(p.si):0,T=(C.indep&&p.si>=0&&S.gcur!=null&&g!==S.gcur&&S.gs&&S.gs[g])||S;
+r.st='已撤銷';r.t=(r.t||'')+'（撤銷 '+new Date().toLocaleTimeString('zh-TW',{hour12:false})+'）';
+if(c===0){p.void++;rvBack(p,k,T,r);if(!p.done&&p.ok&&p.got.length+p.void>=p.N)fin(p);MSG=[`已撤銷 ${r.w} 的「${r.no}」得獎資格，已放回名單`,0]}
+else{(p.rb=p.rb||[]).push({t:k.t,v:k.v});if(p.done){p.done=false;S.cur=S.plan.indexOf(p)}MSG=[`已撤銷 ${r.w} 的「${r.no}」得獎資格，請按「開始抽獎」重抽此獎`,0]}
+save();render()}
+async function settle(p,ws){const T=isT(p),tm=new Date().toLocaleTimeString('zh-TW',{hour12:false}),gone=[],slots=ws.map(w=>({w,re:false}));
+while(ws.length){const ok=await popup(p,ws,{slots,gone}),miss=[],cs=slots.filter(q=>!q.k);
+ws.forEach((w,i)=>{const R=x=>S.res.push({od:p.od,no:p.no,sn:p.sn,pn:p.pn,gift:p.gift,w:lab(w),st:x,t:tm,v:w.v,vt:w.t}),c=ok[i];if(!c){p.got.push(w);R('得獎');cs[i].k=true}else{gone.push({l:lab(w),why:c===1?'未到場':'作廢'});const m=c===1?C.abs:C.inv;miss.push({w,m,sl:cs[i]});R((c===1?'不在場':'作廢')+(m==='void'?'（充公）':''))}});
 if(p.gm==='tail'){S.segD=true;if(C.autoN&&!C.rep&&C.mode==='num'){const g=ws.map(w=>''+w.v);S.pool=S.pool.filter(id=>!g.includes(id.slice(-1)))}}else if(T){S.segT=true;if(C.auto&&!C.rep&&C.mode==='table'){const g=ws.map(w=>''+w.v);S.pool=S.pool.filter(id=>!g.includes(id.split('-')[1]))}}else S.segG=true;
 if(C.rep)ws.forEach((w,i)=>{if(!ok[i])PLn(p).push(w.v)});
 ws=[];if(!miss.length)break;
 const vd=miss.filter(x=>x.m==='void'),rd=miss.filter(x=>x.m!=='void');
-if(vd.length){back(vd.map(x=>x.w));p.void+=vd.length}
+if(vd.length){back(vd.map(x=>x.w));p.void+=vd.length;vd.forEach(x=>slots.splice(slots.indexOf(x.sl),1))}
 rd.forEach(x=>{if(x.m==='back')back([x.w]);else p.abs.push(x.w.v)});
 if(!rd.length)break;
-if(S.pool.length){say('有人未到場或作廢，重新抽出補足…');ws=pick(p,rd.length);await spin(ws,p)}}
+if(S.pool.length){say('有人未到場或作廢，重新抽出補足…');ws=pick(p,rd.length);rd.forEach((x,i)=>{const k=slots.indexOf(x.sl);if(i<ws.length)slots[k]={w:ws[i],re:true};else slots.splice(k,1)});await spin(ws,p)}else rd.forEach(x=>slots.splice(slots.indexOf(x.sl),1))}
 if(p.got.length+p.void>=p.N||!PLn(p).length)fin(p)}
 function bonus(){M(`<div class="pop s" style="text-align:center"><h2>新增加碼獎項</h2><p style="font-size:20px">請選擇抽獎名單來源：</p><div class="rw"><button class="b p alt" style="min-width:230px" onclick="ab(0)">目前未得獎者加碼</button><button class="b p alt" style="min-width:230px" onclick="ab(1)">全數初始名單加碼</button></div><div class="rw"><button class="b p alt" onclick="M()">取消</button></div></div>`)}
 function ab(r){S.bn++;const n='加碼獎'+(S.bn>1?S.bn:'');S.plan.push({si:-1,od:S.bn,sn:'加碼獎',cat:'驚喜獎',gm:'gen',no:n,pn:n,gift:'',per:1,pm:'once',rs:!!r,got:[],void:0,abs:[],N:0,ok:false,done:false});S.cur=S.plan.length-1;MSG=null;save();M();render()}
@@ -976,7 +1032,7 @@ function dispOpen(){if(DW&&!DW.closed){DW.focus();return dsend(dsnap())}DW=windo
 let DST=0;const dsoon=()=>{if(!DW||DW.closed)return;clearTimeout(DST);DST=setTimeout(()=>dsend(dsnap()),40)};
 if(!DISP){const _rv=runView;render=function(){_render();dsoon()};runView=function(){_rv.apply(this,arguments);dsoon()};
 spin=async function(ws,p){dsend({t:'spin',ws,pi:S.plan.indexOf(p)});return _spin(ws,p)};
-popup=async function(p,ws){dsend({t:'pop',ws,pi:S.plan.indexOf(p)});try{return await _pop(p,ws)}finally{dsend({t:'popx'})}};
+popup=async function(p,ws,x){dsend({t:'pop',ws,pi:S.plan.indexOf(p),x});try{return await _pop(p,ws,x)}finally{dsend({t:'popx'})}};
 document.addEventListener('change',e=>{const t=e.target;if(t&&t.closest&&t.closest('.pop.w')&&(t.dataset.a!=null||t.dataset.v!=null))dsend({t:'pck',a:[...document.querySelectorAll('.pop.w [data-a]')].map(x=>x.checked),v:[...document.querySelectorAll('.pop.w [data-v]')].map(x=>x.checked)})});
 addEventListener('message',e=>{const d=e.data;if(!d||d.t!=='hello')return;DW=e.source;if(!DOK||Date.now()-DLK>6000)dsend(dsnap());DOK=true;DLK=Date.now();MUTE=true;cpSync()});
 setInterval(()=>{if(DW&&DW.closed){DW=null;MUTE=false;DOK=false}else if(DW&&Date.now()-DLK>6000){MUTE=false}cpSync()},2000)}
@@ -991,11 +1047,60 @@ async function dmsg(d){
 if(d.t==='snap'){if(POPEN){PEND=d;return}dapply(d);return}
 if(d.t==='spin'){const p=S&&S.plan[d.pi];if(p)await _spin(d.ws,p);return}
 if(d.t==='mh'){const m=$('#multi');if(m){m.className='multi on';m.innerHTML=d.h}return}
-if(d.t==='pop'){const p=S&&S.plan[d.pi];if(p){POPEN=true;_pop(p,d.ws)}return}
-if(d.t==='pck'){document.querySelectorAll('.pop.w [data-a]').forEach((x,i)=>{x.checked=!!d.a[i]});document.querySelectorAll('.pop.w [data-v]').forEach((x,i)=>{x.checked=!!d.v[i]});document.querySelectorAll('.pop.w .wrow').forEach(w=>w.classList.toggle('no',!!w.querySelector('input:not(:checked)')));return}
+if(d.t==='pop'){const p=S&&S.plan[d.pi];if(p){POPEN=true;_pop(p,d.ws,d.x)}return}
+if(d.t==='pck'){document.querySelectorAll('.pop.w [data-a]').forEach((x,i)=>{x.checked=!!d.a[i]});document.querySelectorAll('.pop.w [data-v]').forEach((x,i)=>{x.checked=!!d.v[i]});document.querySelectorAll('.pop.w .wrow').forEach(w=>w.classList.toggle('no',!!w.querySelector('input:not(:checked)')));popBtn();return}
 if(d.t==='popx'){POPEN=false;M();if(PEND){const x=PEND;PEND=null;dapply(x)}return}}}
 
 (()=>{IDX=idxLoad();if(!IDX){let o=null,dd=null;try{o=JSON.parse(localStorage.getItem(LS))}catch(e){}try{dd=JSON.parse(localStorage.getItem(DK))}catch(e){}
 IDX={act:'main',ev:[{id:'main',name:'我的活動',ts:(o&&o.ts)||0,win:0,st:false}]};if(o||dd)evWrite('main',{C:o?o.C:{},ST:o?o.ST:null,S:o?o.S:null,D:dd,ts:(o&&o.ts)||0,n:'我的活動'});if(o&&o.S&&o.S.res&&o.S.res.length)Object.assign(IDX.ev[0],evMeta(o.S));idxSave()}
 evApply(evRead(IDX.act));dApply();dBuild();render()})();
-</script></body></html>
+</script><script>
+/* 下拉選單展開（Dropdown Reveal）：以自訂選單取代原生 select，原 select 保留並同步 */
+(function(){
+const ARR='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 6l4.5 4.5L12.5 6"/></svg>';
+/* 把樣式表中針對 select 的規則複製一份給自訂按鈕，版面與配色維持一致 */
+function dupRules(list){for(let i=list.length-1;i>=0;i--){const r=list[i];try{if(r.cssRules&&r.type!==1){dupRules(r.cssRules);continue}}catch(e){}
+if(r.type!==1||!/(^|[\s,>+~(])select(?![\w-])/.test(r.selectorText))continue;
+const sel=r.selectorText.split(',').filter(x=>/(^|[\s>+~(])select(?![\w-])|^select(?![\w-])/.test(x.trim())).map(x=>x.trim().replace(/(^|[\s>+~(])select(?![\w-])/g,'$1button.ddb').replace(/^select(?![\w-])/,'button.ddb')).join(',');
+if(!sel)continue;const p=r.parentRule||r.parentStyleSheet;try{p.insertRule(sel+'{'+r.style.cssText+'}',p.cssRules.length)}catch(e){}}}
+try{[...document.styleSheets].forEach(s=>{try{dupRules(s.cssRules)}catch(e){}})}catch(e){}
+let cur=null;
+const txt=s=>{const o=s.options[s.selectedIndex];return o?o.textContent:''};
+function sync(b){b.querySelector('.ddt').textContent=txt(b.ddSel);b.disabled=b.ddSel.disabled}
+function enh(s){if(s.dataset.dd||s.multiple||s.size>1)return;s.dataset.dd=1;
+const b=document.createElement('button');b.type='button';b.className='ddb '+s.className;if(s.title)b.title=s.title;
+b.innerHTML='<span class="ddt"></span><i class="dda">'+ARR+'</i>';b.ddSel=s;
+const w=s.offsetWidth,pw=s.parentElement?s.parentElement.clientWidth:0;if(w>0){b.style.minWidth=(pw?Math.min(w,pw):w)+'px';b.style.maxWidth='100%'}
+s.insertAdjacentElement('beforebegin',b);s.style.display='none';sync(b);
+b.onclick=e=>{e.preventDefault();e.stopPropagation();cur&&cur.b===b?close():open(b)};
+b.onkeydown=e=>{if(['ArrowDown','ArrowUp'].includes(e.key)&&!cur){e.preventDefault();open(b)}};
+s.addEventListener('change',()=>sync(b))}
+function close(){if(!cur)return;const{p,b}=cur;cur=null;b.classList.remove('open');p.classList.add('closing');p.classList.remove('open');setTimeout(()=>p.remove(),200)}
+function open(b){close();const s=b.ddSel;if(s.disabled)return;
+const p=document.createElement('div');p.className='ddp';p.setAttribute('role','listbox');
+const cs=getComputedStyle(b);p.style.font=cs.fontStyle+' '+(parseInt(cs.fontWeight)>=700?'500':cs.fontWeight)+' '+Math.max(13,Math.min(parseFloat(cs.fontSize)*(b.offsetHeight?b.getBoundingClientRect().height/b.offsetHeight:1),22))+'px '+cs.fontFamily;
+let hi=s.selectedIndex;
+[...s.options].forEach((o,i)=>{const d=document.createElement('div');d.className='ddo'+(i===s.selectedIndex?' sel':'')+(o.disabled?' dis':'');d.style.setProperty('--i',i);d.textContent=o.textContent;d.setAttribute('role','option');
+d.onmousedown=e=>e.preventDefault();d.onclick=e=>{e.stopPropagation();if(o.disabled)return;pick(i)};p.appendChild(d)});
+document.body.appendChild(p);
+const r=b.getBoundingClientRect(),vh=innerHeight,vw=innerWidth,below=vh-r.bottom-12,above=r.top-12;
+const up=below<Math.min(p.scrollHeight,220)&&above>below;p.classList.toggle('up',up);
+const mh=Math.max(120,Math.min(up?above:below,Math.round(vh*.6)));p.style.maxHeight=mh+'px';
+p.style.minWidth=r.width+'px';const pw=Math.min(p.offsetWidth,vw-16);let left=Math.max(8,Math.min(r.left,vw-pw-8));p.style.left=left+'px';
+const ph=Math.min(p.scrollHeight,mh);p.style.top=(up?Math.max(8,r.top-ph-6):r.bottom+6)+'px';
+cur={p,b,s,hi,pick};b.classList.add('open');void p.offsetWidth;p.classList.add('open');
+const sel=p.querySelector('.sel');if(sel)sel.scrollIntoView({block:'nearest'});
+function pick(i){const s=cur.s,b=cur.b;if(s.selectedIndex!==i){s.selectedIndex=i;s.dispatchEvent(new Event('input',{bubbles:true}));s.dispatchEvent(new Event('change',{bubbles:true}))}sync(b);close();try{b.focus({preventScroll:true})}catch(e){}}}
+function mv(d){if(!cur)return;const o=[...cur.p.children];let i=cur.hi;do{i=(i+d+o.length)%o.length}while(o[i].classList.contains('dis')&&i!==cur.hi);cur.hi=i;o.forEach((x,k)=>x.classList.toggle('hi',k===i));o[i].scrollIntoView({block:'nearest'})}
+addEventListener('keydown',e=>{if(!cur)return;if(e.key==='Escape'){e.preventDefault();e.stopPropagation();const b=cur.b;close();b.focus()}
+else if(e.key==='ArrowDown'){e.preventDefault();mv(1)}else if(e.key==='ArrowUp'){e.preventDefault();mv(-1)}
+else if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();const i=cur.hi;if(i>=0)cur.pick(i)}},true);
+addEventListener('mousedown',e=>{if(cur&&!cur.p.contains(e.target)&&!cur.b.contains(e.target))close()},true);
+addEventListener('resize',close);addEventListener('scroll',e=>{if(cur&&!cur.p.contains(e.target))close()},true);
+const scan=n=>{if(n.nodeType!==1)return;if(n.tagName==='SELECT')enh(n);n.querySelectorAll&&n.querySelectorAll('select').forEach(enh)};
+new MutationObserver(ms=>{ms.forEach(m=>{if(m.type==='attributes'){const s=m.target;if(s.tagName==='SELECT'){const b=s.previousElementSibling;if(b&&b.ddSel===s)sync(b)}}else m.addedNodes.forEach(scan)});if(cur&&!cur.b.isConnected)close()})
+.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['disabled']});
+document.querySelectorAll('select').forEach(enh);
+})();
+</script>
+</body></html>
