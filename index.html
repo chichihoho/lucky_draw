@@ -19,7 +19,7 @@ h2{margin:0 0 10px;font:900 20px "Noto Serif TC",serif;color:var(--red)}
 label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mut)}label.ck{flex-direction:row;align-items:center;gap:8px;color:var(--ink);font-size:14px;margin:4px 0}
 .b.p,.big{font:700 20px "Noto Sans TC",sans-serif;background:linear-gradient(180deg,color-mix(in srgb,var(--btn) 78%,#ffffff),var(--btn));color:var(--gold-l);border:2px solid var(--gold);border-radius:999px;padding:12px 34px;letter-spacing:.12em;box-shadow:0 5px 0 color-mix(in srgb,var(--btn) 55%,#000)}
 .big:active:not(:disabled){transform:translateY(4px);box-shadow:0 1px 0 color-mix(in srgb,var(--btn) 55%,#000)}
-.sh{display:flex;gap:8px;margin-bottom:10px}.sh input{flex:1;min-width:0;font:900 18px "Noto Serif TC",serif}.sh span{flex:none;white-space:nowrap}
+.sh{display:flex;gap:8px;margin-bottom:10px}.stl{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--mut,#64748b);margin:0 0 4px 2px}.sh input{flex:1;min-width:0;font:900 18px "Noto Serif TC",serif}.sh span{flex:none;white-space:nowrap}
 .pr{display:grid;grid-template-columns:92px minmax(0,1fr) minmax(0,1.6fr) minmax(0,1.2fr) 76px 56px;gap:6px;margin:6px 0;align-items:center}
 .pr input,.pr select{width:100%;min-width:0;padding:8px 8px}
 .pr.ph span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 2px}
@@ -108,6 +108,7 @@ body.rn #run{display:block}body.rn #app{display:none}
 #toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#000c;color:#fff;padding:10px 18px;border-radius:99px;z-index:400;display:none}
 @media(prefers-reduced-motion:no-preference){}.rm{position:absolute;left:0;right:0;top:max(14px,2.6vh);text-align:center;z-index:3;pointer-events:none;font:900 clamp(32px,6.2vw,70px)/1.2 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;letter-spacing:.16em}
 #hf{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+#cn{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
 canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:300}
 #dsc h4{margin:18px 0 8px;font-size:13px;font-weight:600;color:var(--mut);border-bottom:1px solid var(--line);padding-bottom:4px}
 #dsc label{flex-direction:row;justify-content:space-between;align-items:center;gap:10px;font-size:14px;margin:7px 0;color:var(--ink)}#dsc input[type=text]{flex:none;width:60%;min-width:0;background:var(--card);color:var(--ink)}#dsc input[type=color]{width:46px;height:28px;border:0;padding:0;background:none}
@@ -132,7 +133,7 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 .pop .rw .b.p{min-width:150px;padding-left:26px;padding-right:26px;text-align:center}
 .eqb{font:700 18px "Noto Sans TC",sans-serif;min-width:200px;padding:12px 26px;border-radius:999px;border:1.5px solid var(--gold);background:var(--wool);color:var(--ink);cursor:pointer}.eqb:hover{background:var(--gold-l)}
 .ar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:6px 0}.ar label.ck{margin:0;min-width:130px}.ar label.sl{flex-direction:row;align-items:center;gap:8px;font-size:14px;color:var(--ink)}.ar label.sl select{min-width:150px;max-width:100%}
-.gs .ck{margin:0;min-height:34px;box-sizing:border-box}.gs .ar{margin:0;min-height:34px}.gs .ar label.sl select,.ar.gs>select{padding-top:4px;padding-bottom:4px}
+.gs .ck{margin:0;min-height:34px;box-sizing:border-box}.gs .ar{margin:0;min-height:32px}.gs .ar label.sl select,.ar.gs>select{padding-top:4px;padding-bottom:4px}
 .sm.lg{font-size:15px;padding:9px 20px}.pvb{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);background:#fff3cd;color:#6b4e00;border:2px solid #e0b43c;border-radius:999px;padding:8px 24px;font-size:20px;font-weight:700;z-index:40}
 .lts{text-align:right;font-size:12px;color:#d6d6d6;margin-top:10px}
 
@@ -218,16 +219,17 @@ body.st .evbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12p
 @media(prefers-reduced-motion:reduce){.hm-t,#run h1{animation:none}}
 body.st .sm.dng:not(:disabled){color:#d62828;border-color:#d62828}body.st .sm.dng:hover:not(:disabled){background:#d62828;color:#fff}
 body.hm{background:linear-gradient(180deg,var(--bg),var(--bg2));overflow-x:hidden}
-body.hm::before,body.hm::after{content:"";position:fixed;pointer-events:none;z-index:0}
-body.hm::before{inset:0;background:radial-gradient(48vmax 48vmax at 20% 25%,color-mix(in srgb,var(--gold) 55%,transparent),transparent 70%),radial-gradient(52vmax 52vmax at 80% 30%,color-mix(in srgb,var(--red) 70%,#ff8a7a),transparent 70%),radial-gradient(50vmax 50vmax at 50% 85%,color-mix(in srgb,var(--gold-l) 38%,transparent),transparent 70%);background-size:160% 160%,160% 160%,160% 160%;background-repeat:no-repeat;filter:blur(30px);animation:hmglow 12s ease-in-out infinite alternate}
+body.hm::before,body.hm::after,body.rn::before,body.rn::after{content:"";position:fixed;pointer-events:none;z-index:0}
+body.hm::before,body.rn::before{inset:0;background:radial-gradient(48vmax 48vmax at 20% 25%,color-mix(in srgb,var(--gold) 55%,transparent),transparent 70%),radial-gradient(52vmax 52vmax at 80% 30%,color-mix(in srgb,var(--red) 70%,#ff8a7a),transparent 70%),radial-gradient(50vmax 50vmax at 50% 85%,color-mix(in srgb,var(--gold-l) 38%,transparent),transparent 70%);background-size:160% 160%,160% 160%,160% 160%;background-repeat:no-repeat;filter:blur(30px);animation:hmglow 12s ease-in-out infinite alternate}
 @keyframes hmglow{0%{background-position:0% 0%,100% 0%,50% 100%}50%{background-position:60% 40%,40% 60%,0% 30%}100%{background-position:100% 100%,0% 100%,100% 0%}}
-body.hm::after{inset:-220px;background:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.2 -.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:220px 220px;mix-blend-mode:overlay;opacity:.28;animation:hmgrain .9s steps(1) infinite}
+body.hm::after,body.rn::after{inset:-220px;background:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.2 -.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:220px 220px;mix-blend-mode:overlay;opacity:.28;animation:hmgrain .9s steps(1) infinite}
 @keyframes hmgrain{0%{transform:translate(0,0)}17%{transform:translate(-73px,41px)}33%{transform:translate(52px,-96px)}50%{transform:translate(-120px,-30px)}67%{transform:translate(88px,77px)}83%{transform:translate(-35px,112px)}}
 body.hm .home{z-index:1}
 .hm-lk{position:absolute;right:20px;bottom:16px;font-size:12px;color:var(--gold-l);opacity:.55;display:flex;gap:14px;z-index:2}.hm-lk a{color:inherit;text-decoration:underline;cursor:pointer}.hm-lk a:hover{opacity:1}
 @media(max-width:760px){.hm-ft{bottom:38px}.hm-lk{bottom:12px}.home{padding-bottom:100px}}
 .pv{text-align:left;max-height:62vh;overflow:auto;font-size:14px;line-height:1.7;padding-right:6px}.pv h3{margin:14px 0 4px;font-size:15px}.pv p,.pv li{margin:2px 0}.pv ul{margin:2px 0;padding-left:20px}
-@media(prefers-reduced-motion:reduce){body.hm::before,body.hm::after{animation:none}}
+@media(prefers-reduced-motion:reduce){body.hm::before,body.hm::after,body.rn::before,body.rn::after{animation:none}}
+body.rn::before{z-index:-2;background:radial-gradient(48vmax 48vmax at 20% 25%,color-mix(in srgb,var(--gold) 55%,transparent),transparent 70%),radial-gradient(52vmax 52vmax at 80% 30%,color-mix(in srgb,var(--red) 70%,var(--gold-l)),transparent 70%),radial-gradient(50vmax 50vmax at 50% 85%,color-mix(in srgb,var(--gold-l) 38%,transparent),transparent 70%);background-size:160% 160%,160% 160%,160% 160%;background-repeat:no-repeat}body.rn #run{z-index:1}
 .hm-eye{display:flex;justify-content:center;height:1.5em;line-height:1.5em;overflow:visible;letter-spacing:0;text-indent:0;white-space:nowrap}
 .hmc{display:inline-block;width:1.5em;height:1.5em;overflow:hidden;text-align:center;-webkit-mask-image:none}.hms{display:flex;flex-direction:column}.hms i{font-style:normal;height:1.5em;line-height:1.5em;flex:none}
 .hm-b.pri{position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s,filter .2s}
@@ -319,7 +321,7 @@ body.st .thm{width:36px;height:34px;padding:0;display:flex;align-items:center;ju
 .dsg{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:6px 28px}.dsg h4,#dsc #cuc h4{margin:10px 0 8px;font-size:13px;font-weight:600;color:var(--mut)}#dsc .thg{grid-template-columns:repeat(3,minmax(0,1fr))}#dsc .dsb{justify-content:flex-end;margin-top:14px}body.st .fin{margin:16px 0 40px}body.st .fin .lts{margin-top:10px}#dsc label{margin:8px 0}#dsc input[type=text]{width:58%}.cug{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:2px 24px}#dsc[hidden],#cuc[hidden]{display:none}@media(max-width:760px){.dsg{grid-template-columns:1fr}#dsc .thg{grid-template-columns:1fr 1fr}}
 .cug label{border-left:3px solid var(--gold);padding-left:12px;margin:6px 0}
 body.st .sh0{display:flex;flex-wrap:wrap;align-items:center;column-gap:12px;row-gap:10px;position:relative}
-body.st .sh0>.bk{order:1;width:calc(100% - 48px);margin:0;text-align:left;box-sizing:border-box}
+body.st .sh0>.bkw{order:1;width:calc(100% - 48px);margin:0;text-align:left;box-sizing:border-box}.sh0>.bkw{display:flex;align-items:flex-start}.bkw .bk{display:block;width:auto;margin:0!important}
 body.st .sh0>.thm{order:2;position:static;margin:0 0 0 auto}
 body.st .sh0>h1{order:3;margin:0;flex:0 1 auto}
 body.st .sh0>.gbar{order:4;position:static;margin:0 0 0 auto;padding:0}
@@ -334,11 +336,45 @@ background:repeating-conic-gradient(from 0deg,color-mix(in srgb,var(--gold) 90%,
 -webkit-mask-image:radial-gradient(circle at center,#000 0,rgba(0,0,0,.8) 4%,rgba(0,0,0,.45) 11%,rgba(0,0,0,.15) 19%,transparent 28%);mask-image:radial-gradient(circle at center,#000 0,rgba(0,0,0,.8) 4%,rgba(0,0,0,.45) 11%,rgba(0,0,0,.15) 19%,transparent 28%);animation:sbr 30s linear infinite}
 .ov>.sbw::after{content:"";position:absolute;left:50%;top:44%;width:80%;aspect-ratio:1.4;transform:translate(-50%,-50%);background:radial-gradient(closest-side,color-mix(in srgb,var(--gold) 55%,transparent),transparent);opacity:.55}
 @keyframes sbr{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.gs>.ck,.gs>.ar,.gs>div>.ck{min-height:32px;margin:0 0 5px!important}
+.gs>.ar{align-items:center;height:32px}@media(max-width:760px){.gs>.ar{height:auto}}
+.gs>.ar label.sl select{height:30px!important;line-height:1.2}.gs>.ar label.sl{min-height:32px;line-height:32px}
+/* ===== 視覺微調（簡潔版） ===== */
+body:not(.st) .card{box-shadow:inset 0 0 0 5px var(--card),inset 0 0 0 6px color-mix(in srgb,var(--gold) 65%,transparent),0 0 0 5px var(--red-d),0 0 0 7px var(--gold),0 20px 40px -20px #0008}
+.reel{box-shadow:inset 0 0 30px rgba(0,0,0,.3),inset 0 0 0 5px color-mix(in srgb,var(--red) 80%,#000),inset 0 0 0 6px color-mix(in srgb,var(--gold) 60%,transparent),0 0 0 3px var(--red-d)}
+.pop{box-shadow:inset 0 0 0 6px var(--card),inset 0 0 0 7px color-mix(in srgb,var(--gold) 60%,transparent),0 0 0 6px var(--red-d),0 0 0 8px var(--gold),0 30px 70px -20px rgba(0,0,0,.7)}
+.gz{border:2px solid var(--gold)}
+.pop .rows .wrow{box-shadow:inset 0 0 0 3px var(--card),inset 0 0 0 4px color-mix(in srgb,var(--gold) 50%,transparent)}
+body.st:not(.dk) .card{border-top:4px solid var(--red);background:linear-gradient(180deg,color-mix(in srgb,var(--red) 11%,var(--card)),var(--card) 110px);box-shadow:0 1px 2px rgba(16,24,40,.05),0 8px 22px -14px rgba(16,24,40,.22)}
+body.st:not(.dk){background:radial-gradient(1000px 380px at 50% -140px,color-mix(in srgb,var(--red) 14%,transparent),transparent),var(--bg)}
+body.st:not(.dk) .b.p{border:1px solid var(--red-d);box-shadow:0 2px 0 var(--red-d)}
+body.st:not(.dk) .b.p:active:not(:disabled){transform:translateY(1px);box-shadow:0 1px 0 var(--red-d)}
+body.st:not(.dk) input[type=checkbox]{accent-color:var(--red)}
+@media(max-width:600px){.gz::before,.gz::after{display:none}}
+body.st.dk{--ink:#fff;--mut:#dbe3f1;--line:#3a4f86}
+body.st.dk .lts{opacity:1}
+body.st.dk .card{border-top:4px solid var(--red);background:linear-gradient(180deg,color-mix(in srgb,var(--red) 20%,var(--card)),var(--card) 110px)}
+body.st.dk{background:radial-gradient(1000px 380px at 50% -140px,color-mix(in srgb,var(--red) 16%,transparent),transparent),var(--bg)}
+.gz::before,.gz::after{content:"✦";font-size:.5em;vertical-align:.45em;opacity:.9;color:var(--gold);letter-spacing:0}
+.gz::before{margin-right:.7em}.gz::after{margin-left:.4em}
+body.st.dk input::placeholder,body.st.dk textarea::placeholder{color:#a9b8d6;opacity:1}
+body.st.dk label,body.st.dk small,body.st.dk .sl{color:var(--mut)}
+body.st.dk .mb{color:#e8eefb}
+body.st.dk .dng:not(:disabled){color:#ff9a9a;border-color:#ff9a9a}
+body.st.dk .hold span{color:#ff9a9a}
+body.st.dk button:disabled,body.st.dk select:disabled{opacity:.7}
+/* 樣式設定版面 */
+.dsg{grid-template-columns:minmax(0,1fr)!important}
+#dsc label:has(input[type=text]){flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:6px}
+#dsc label input[type=text]{width:100%;max-width:420px}
+#dsc .thg{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:760px){#dsc .thg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+body.rn.cp::before,body.rn.cp::after{display:none!important}
 </style></head><body><div id="app"></div><div id="run"></div><div id="modal"></div><div id="toast"></div><canvas id="fx"></canvas><script>
 const $=s=>document.querySelector(s),sl=ms=>new Promise(r=>setTimeout(r,ms)),CN='一二三四五六七八九十',LS='wy-lot1',DK='wy-lot-design';
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const CATS=['禮品獎','現金獎','驚喜獎'],mk=()=>({name:'抽獎',cat:'禮品獎',count:3,mode:'gen',pm:'once',prizes:[]});
-const DC={an:true,ab:true,vd:false,inv:'skip',rep:false,mode:'table',roster:[],tables:100,seats:10,total:1000,excl:'',abs:'skip',ord:'asc',bonus:true,free:true,auto:true,autoN:true,remind:true,snd:true,prov:true};
+const CATS=['禮品獎','現金獎','驚喜獎'],mk=()=>({name:'抽獎',cat:'禮品獎',count:3,mode:'gen',pm:'once',prov:true,prizes:[]});
+const DC={an:true,ab:true,vd:false,inv:'skip',rep:false,mode:'table',roster:[],tables:100,seats:10,total:1000,excl:'',abs:'skip',ord:'asc',bonus:true,free:true,auto:true,autoN:true,remind:true,remT:30,indep:false,snd:true};
 let C={...DC},ST=[mk()],VO={R:0,P:0},S=null,PV=null,V='home',busy=0,LO=false,MSG=null,UL=false,SNAP='';
 const cl=(v,a,b)=>Math.max(a,Math.min(b,Math.round(+v)||a));
 const op=(a,v)=>a.map(x=>`<option value="${x[0]}"${x[0]==v?' selected':''}>${x[1]}</option>`).join('');
@@ -353,7 +389,7 @@ const evRead=id=>{try{return JSON.parse(localStorage.getItem(EK(id)))}catch(e){r
 const evWrite=(id,r)=>{try{localStorage.setItem(EK(id),JSON.stringify(r))}catch(e){}};
 const evMeta=s=>({win:s?s.res.filter(r=>r.st==='得獎').length:0,st:!!(s&&s.res.length)});
 const OLDT=['年終尾牙','2026尾牙','下一個幸運兒就是你！','幸運抽獎器'],tClean=t=>{t={...(t||{})};if(OLDT.includes(t.eye))delete t.eye;if(OLDT.includes(t.title))delete t.title;return t};
-const dNorm=x=>x?{t:tClean(x.t),c:x.c||{},g:{lan:1,sheep:1,...(x.g||{})},th:(x.th&&x.th!=='ocean'&&x.th!=='graph'?x.th:(Object.keys(x.c||{}).length?'custom':'red'))}:{t:{},c:{},g:{lan:1,sheep:1},th:'red'};
+const dNorm=x=>(x=x&&x.th==='sport'?{...x,th:'red',c:{}}:x)?{t:tClean(x.t),c:x.c||{},g:{lan:1,sheep:1,...(x.g||{})},th:(x.th&&x.th!=='ocean'?x.th:(Object.keys(x.c||{}).length?'custom':'red'))}:{t:{},c:{},g:{lan:1,sheep:1},th:'red'};
 const evInfo=id=>IDX.ev.find(e=>e.id===id);
 function evApply(r){r=r||{};C={...DC,...(r.C||{})};ST=Array.isArray(r.ST)&&r.ST.length?r.ST:[mk()];mig();S=r.S||null;if(S&&!S.res.length)S=null;TS=r.ts||0;D=dNorm(r.D);UL=false;fix()}
 function save(){if(PV||DISP)return;try{TS=Date.now();const e=evInfo(IDX.act);evWrite(IDX.act,{C,ST,S,D,ts:TS,n:e.name});e.ts=TS;Object.assign(e,evMeta(S));idxSave()}catch(err){}gq()}
@@ -364,11 +400,13 @@ const DT={eye:'2026年終尾牙',title:'幸運抽獎',sub:'吉祥如意',foot:'�
 const DF={'--bg':'#b0102a','--bg2':'#74091b','--card':'#fff8ea','--ink':'#3a1410','--title':'#ffe6a6','--gold':'#f2c14e','--reel':'#c8102e','--num':'#ffe6a6','--btn':'#8f0b20','--red':'#c8102e','--red-d':'#8f0b20','--wool':'#fffaf0','--line':'#efd6a4'};
 const CV=[['--bg','背景主色'],['--bg2','背景暗部'],['--card','卡片底色'],['--ink','卡片文字'],['--title','標題色'],['--gold','邊框色'],['--reel','抽獎框'],['--num','號碼色'],['--btn','按鈕色'],['--red','強調色'],['--red-d','強調深色']];
 const AV=[...CV.map(x=>x[0]),'--wool','--line','--mut','--c1','--c2','--c3'];
-const TH=[{id:'red',n:'喜慶紅金',c:{}},
-{id:'navy',n:'午夜藍金',c:{'--bg':'#1b2f66','--bg2':'#0b1634','--card':'#f6f3ea','--ink':'#14213d','--title':'#f6dc8b','--gold':'#d9b44a','--reel':'#1f3f82','--num':'#f6dc8b','--btn':'#1f3f82','--red':'#1f3f82','--red-d':'#0f2554','--wool':'#fbf8ef','--line':'#e2d8b8'}},
-{id:'jade',n:'翡翠金綠',c:{'--bg':'#0f6a4f','--bg2':'#06382a','--card':'#f7f4e8','--ink':'#123a2c','--title':'#ffe9a8','--gold':'#e0b84a','--reel':'#0f7d5c','--num':'#fff0bd','--btn':'#0b5a43','--red':'#0b6b4d','--red-d':'#064230','--wool':'#fbf9ef','--line':'#dcd9b6'}},
-{id:'violet',n:'華麗紫金',c:{'--bg':'#53257a','--bg2':'#2a1142','--card':'#faf6ff','--ink':'#2b1646','--title':'#ffe08a','--gold':'#f0c24f','--reel':'#6e2fa3','--num':'#ffe9a6','--btn':'#5a2485','--red':'#6e2fa3','--red-d':'#43196a','--wool':'#fdfaff','--line':'#e3d4f2'}},
-{id:'champ',n:'香檳白金',c:{'--bg':'#efe5d3','--bg2':'#d6c5a5','--card':'#fffdf8','--ink':'#2c2a26','--title':'#5a4320','--gold':'#b38b3a','--reel':'#3b352c','--num':'#f3dc92','--btn':'#3b352c','--red':'#8a6a22','--red-d':'#5e4513','--wool':'#faf6ec','--line':'#e6dcc4'}},];
+const TH=[{id:'red',n:'吉祥喜慶-紅金',c:{}},
+{id:'navy',n:'年年有餘-藍金',c:{'--bg':'#1b2f66','--bg2':'#0b1634','--card':'#f6f3ea','--ink':'#14213d','--title':'#f6dc8b','--gold':'#d9b44a','--reel':'#1f3f82','--num':'#f6dc8b','--btn':'#1f3f82','--red':'#1f3f82','--red-d':'#0f2554','--wool':'#fbf8ef','--line':'#e2d8b8'}},
+{id:'jade',n:'翡翠如意-綠金',c:{'--bg':'#0f6a4f','--bg2':'#06382a','--card':'#f7f4e8','--ink':'#123a2c','--title':'#ffe9a8','--gold':'#e0b84a','--reel':'#0f7d5c','--num':'#fff0bd','--btn':'#0b5a43','--red':'#0b6b4d','--red-d':'#064230','--wool':'#fbf9ef','--line':'#dcd9b6'}},
+{id:'violet',n:'富貴牡丹-紫金',c:{'--bg':'#53257a','--bg2':'#2a1142','--card':'#faf6ff','--ink':'#2b1646','--title':'#ffe08a','--gold':'#f0c24f','--reel':'#6e2fa3','--num':'#ffe9a6','--btn':'#5a2485','--red':'#6e2fa3','--red-d':'#43196a','--wool':'#fdfaff','--line':'#e3d4f2'}},
+{id:'wed',n:'心心相印-粉金',c:{'--bg':'#ee7fa6','--bg2':'#b83d6c','--card':'#fff8fb','--ink':'#4a1d33','--title':'#fff4e2','--gold':'#e6b47c','--reel':'#d6457a','--num':'#fff3da','--btn':'#b8325f','--red':'#d6457a','--red-d':'#9c2a52','--wool':'#fff1f6','--line':'#f4cfdc'}},
+{id:'champ',n:'典雅香檳-米金',c:{'--bg':'#efe5d3','--bg2':'#d6c5a5','--card':'#fffdf8','--ink':'#2c2a26','--title':'#5a4320','--gold':'#b38b3a','--reel':'#3b352c','--num':'#f3dc92','--btn':'#3b352c','--red':'#8a6a22','--red-d':'#5e4513','--wool':'#faf6ec','--line':'#e6dcc4'}},
+{id:'graph',n:'氣派典禮-黑金',c:{'--bg':'#2b2b2f','--bg2':'#0e0e10','--card':'#f4f4f6','--ink':'#1d1d1f','--title':'#f2d48a','--gold':'#c9a24b','--reel':'#38383c','--num':'#f2d48a','--btn':'#38383c','--red':'#a8802c','--red-d':'#6e5218','--wool':'#fafafb','--line':'#dcdcdf'}}];
 const GR={'--mut':'#5b5b61','--c1':'#8a6a1f','--c2':'#7a5a00','--c3':'#0f7a4f','--bg':'#2b2b2f','--bg2':'#0e0e10','--card':'#f4f4f6','--ink':'#1d1d1f','--title':'#f2d48a','--gold':'#c9a24b','--reel':'#38383c','--num':'#f2d48a','--btn':'#38383c','--red':'#a8802c','--red-d':'#6e5218','--wool':'#fafafb','--line':'#dcdcdf'};
 let D={t:{},c:{},g:{lan:1,sheep:1},th:'red'};
 const TL={eye:20,title:15},tx=k=>esc([...String(D.t[k]!=null?D.t[k]:DT[k])].slice(0,TL[k]||99).join(''));
@@ -415,8 +453,8 @@ if(q<.25){const im=FXI.bs;return{k:'s',im,asp:im.width/im.height,x,y,vx,vy,sz:(7
 if(q<.4){const im=FXI.b1;return{k:'b',im,asp:im.width/im.height,x,y,vx:vx*.7,vy:vy*.55,sz:(90+u2()*80)*u,fl:u2()<.5?-1:1,rb:(u2()-.5)*3,ph:u2()*6.28,r:0,vr:(u2()-.5)*.03,l:0}}}
 if(cat==='現金獎')return{k:'o',x,y,vx,vy,sz:(80+Math.random()*80)*u,ph:Math.random()*12|0,fs:.25+Math.random()*.3,r:(Math.random()-.5)*.6,vr:(Math.random()-.5)*.05,l:0};
 return null}
-let FXC='',FXA=0,FXW=0,FXHC=0;const FXK={'禮品獎':2.3,'現金獎':2.0},fxA=p=>{FXA+=p.sz*p.sz*(p.asp||1)};
-function fxRound(now){FXT0=now;FXP='build';FXH.fill(0);FXS=[];if(fxpx){fxpx.clearRect(0,0,fxpc.width,fxpc.height);fxpc.style.display=''}
+let FXC='',FXA=0,FXW=0,FXHC=0,FXTT=30;const FXK={'禮品獎':2.3,'現金獎':2.0},fxA=p=>{FXA+=p.sz*p.sz*(p.asp||1)};
+function fxRound(now){FXT0=now;FXTT=C.remind===false?30:(C.remT||30);FXP='build';FXH.fill(0);FXS=[];if(fxpx){fxpx.clearRect(0,0,fxpc.width,fxpc.height);fxpc.style.display=''}
 const gift=FXC==='禮品獎',hs=fxHues(),n=gift?8:16;FXHS=hs;FXA=0;
 for(let i=0;i<n;i++){const s=i%2,p=fxMk(FXC,s?cv.width*.08:cv.width*.92,cv.height*.9,(s?1:-1)*(3+Math.random()*9),-(12+Math.random()*13),hs);p.l=-(Math.random()*16|0);fxA(p);pts.push(p)}}
 let FXHS=null;
@@ -439,7 +477,7 @@ const pc=document.querySelector('.ov .sbw');if(pc){const mk=()=>{const c=documen
 fxRound(performance.now());if(!raf)raf=requestAnimationFrame(fr)}
 function fxDraw(g,p,dx,dy,dr){g.save();g.translate(p.x+(dx||0),p.y+(dy||0));g.rotate(p.r+(dr||0));if(p.im){const w=p.sz*p.im.width/p.im.height;g.scale(p.fl*(p.sx||1),p.sy||1);g.drawImage(p.im,-w/2,-p.sz/2,w,p.sz)}else if(p.k==='o'){const f=p.rest?p.fr:TRI[(p.ph+Math.floor(p.l*p.fs))%12];g.drawImage(FXI.co,f*128,0,128,128,-p.sz/2,-p.sz/2,p.sz,p.sz)}else{g.fillStyle=p.c;g.fillRect(-p.w/2,-p.h/2,p.w,p.h)}g.restore()}
 function fr(now){now=now||performance.now();const dt=Math.min(2.5,(now-FXL)/16.7||1);FXL=now;cx.clearRect(0,0,cv.width,cv.height);const LX=(FXR&&fxlx)?fxlx:cx;if(LX!==cx)LX.clearRect(0,0,cv.width,cv.height);
-if(FXR&&fxpx){const t=(now-FXT0)/1000,H=cv.height;
+if(FXR&&fxpx){const t=(now-FXT0)/1000*30/FXTT,H=cv.height;
 if(FXP==='build'){const so=FXH.slice().sort((a,b)=>a-b),nq=Math.max(1,so.length>>2);let s=0;for(let i=0;i<nq;i++)s+=so[i];const avg=s/nq,tgA=fxTg(t)*(FXK[FXC]||1.6)*cv.width*H;if(t<27&&((FXA<tgA&&now-FXLS>14)||(t>=25&&avg<H*.98&&now-FXLS>40))){FXLS=now;const eh=FXH.slice();pts.forEach(q=>{if(q.tx!=null&&!q.rest){const w=q.sz*(q.asp||1)*.27,b0=Math.max(0,Math.floor((q.tx-w)/FXB)),b1=Math.min(eh.length-1,Math.floor((q.tx+w)/FXB));for(let i=b0;i<=b1;i++)eh[i]+=q.sz*.34}});let bx=0,bv=1e9;for(let i=0;i<eh.length;i++){const v=eh[i]+Math.random()*25;if(v<bv){bv=v;bx=i}}const tx=(bx+.5)*FXB+(Math.random()-.5)*24,p=fxMk(FXC,tx,-120,(Math.random()-.5)*.6,2+Math.random()*3,FXHS);p.tx=tx;fxA(p);pts.push(p)}if(t>2&&t<26.5&&now-FXHC>200){FXHC=now;const cw=fxpc.width,y0=Math.max(0,H-210),d=fxpx.getImageData(0,y0,cw,H-y0).data,hl=[];let cells=0;for(let y=6;y<H-y0;y+=12)for(let x=6;x<cw;x+=12){cells++;if(d[((y*cw)+x)*4+3]<100)hl.push([x,y0+y])}if(hl.length>cells*.04){const[hx,hy]=hl[Math.random()*hl.length|0],p=fxMk(FXC,hx,-120,0,3+Math.random()*2,FXHS);p.sz*=.6;p.tgt=hy;p.tx=hx;pts.push(p)}}
 if(t>=27){FXP='shake';fxpc.style.display='none'}}
 if(FXP==='shake'||FXP==='fall'){}
@@ -454,16 +492,23 @@ pts.forEach(p=>{if(p.l>0)fxDraw(p.k==='c'?cx:LX,p)});raf=(pts.length||FXR)?reque
 const rsz=()=>{$('#run').style.transform=`translate(-50%,-50%) scale(${Math.min(innerWidth/1920,innerHeight/1080)})`};
 const sz=()=>{cv.width=innerWidth;cv.height=innerHeight};sz();addEventListener('resize',()=>{sz();rsz()});
 /* 名單與規則 */
-function fix(){C.rep=!!C.rep;C.autoN=C.autoN!==false;C.remind=C.remind!==false;C.an=C.an!==false;C.ab=C.ab!==false;C.vd=false;if(!['skip','back','void'].includes(C.abs))C.abs='skip';if(!['skip','back','void'].includes(C.inv))C.inv='skip';if(!['table','num','csv'].includes(C.mode))C.mode=DC.mode;C.excl=typeof C.excl==='string'?C.excl:'';C.roster=(Array.isArray(C.roster)?C.roster:[]).filter(r=>r&&typeof r==='object').slice(0,1500).map(r=>({u:r.u==null?'':''+r.u,n:r.n==null?'':''+r.n})).filter(r=>r.n.trim());ST.length=Math.min(ST.length,10);C.tables=cl(C.tables,1,150);C.seats=cl(C.seats,1,12);C.total=cl(C.total,1,1500);
+const pvOf=si=>si>=0&&ST[si]?(typeof ST[si].prov==='boolean'?ST[si].prov:C.prov!==false):true;
+function indepWarn(c){if(!c.checked)return;M(`<div class="pop s" style="text-align:center;max-width:460px"><h2>⚠ 已開啟「各階段抽獎名單獨立」！</h2><p style="text-align:left;line-height:1.8;margin:6px 0">務必設定各階段的抽獎名單。請再次回到「獎項設定」，在每個階段的「抽獎名單」選單中，選擇名單來源：延續自前一階段、本階段獨立，或延續自第n階段等。</p><p style="text-align:left;line-height:1.8;margin:6px 0 16px;color:#b42318;font-weight:700">如沒有設定，每個階段預設都是「本階段獨立」，同一位來賓可能在不同階段重複得獎！</p><div class="rw"><button class="b p" onclick="M()">我知道了</button></div></div>`)}
+function remDis(c){const s=document.querySelector('[data-k="C.remT"]');if(s)s.disabled=!c.checked}
+function grpOf(si){if(!C.indep||si<=0||!ST[si])return 0;const v=ST[si].src;if(v==='own')return si;const m=/^s(\d+)$/.exec(v||'');const k=m?+m[1]-1:si-1;return grpOf(k>=0&&k<si?k:si-1)}
+function gsw(p){if(!S||!C.indep||!p||p.si<0)return;if(S.gcur==null)S.gcur=0;const g=grpOf(p.si);if(g===S.gcur)return;S.gs=S.gs||{};S.gs[S.gcur]={pool:S.pool,seat:S.seat,dig:S.dig,segG:S.segG,segT:S.segT,segD:S.segD};const t=S.gs[g]||{pool:full(),seat:seats(),dig:digs(),segG:false,segT:false,segD:false};delete S.gs[g];Object.assign(S,t);S.gcur=g}
+function fix(){C.indep=!!C.indep;C.remT=[20,30,40,50,60].includes(+C.remT)?+C.remT:30;ST.forEach((s,i)=>{if(typeof s.src!=='string')s.src=i?'own':'own';const m=/^s(\d+)$/.exec(s.src);if(!i||(s.src!=='prev'&&s.src!=='own'&&!(m&&+m[1]<i)))s.src=i?'prev':'own'});ST.forEach(s=>{if(typeof s.prov!=='boolean')s.prov=C.prov!==false});C.rep=!!C.rep;C.autoN=C.autoN!==false;C.remind=C.remind!==false;C.an=C.an!==false;C.ab=C.ab!==false;C.vd=false;if(!['skip','back','void'].includes(C.abs))C.abs='skip';if(!['skip','back','void'].includes(C.inv))C.inv='skip';if(!['table','num','csv'].includes(C.mode))C.mode=DC.mode;C.excl=typeof C.excl==='string'?C.excl:'';C.roster=(Array.isArray(C.roster)?C.roster:[]).filter(r=>r&&typeof r==='object').slice(0,1500).map(r=>({u:r.u==null?'':''+r.u,n:r.n==null?'':''+r.n})).filter(r=>r.n.trim());ST.length=Math.min(ST.length,10);C.tables=cl(C.tables,1,150);C.seats=cl(C.seats,1,12);C.total=cl(C.total,1,1500);
 ST.forEach((s,i)=>{s.name=s.name==null?'抽獎':[...(''+s.name)].slice(0,4).join('');s.cat=({'禮品':'禮品獎','現金':'現金獎','驚喜':'驚喜獎'})[s.cat]||(CATS.includes(s.cat)?s.cat:'禮品獎');delete s.indep;if(!['seq','once'].includes(s.pm))s.pm=(s.prizes||[]).some(q=>q&&q.pm==='seq')?'seq':'once';if(!['gen','table','tail'].includes(s.mode))s.mode='gen';s.count=cl(s.count,1,50);while(s.prizes.length<s.count)s.prizes.push({no:'',name:'',gift:'',per:1});s.prizes.length=s.count;s.prizes.forEach(p=>{p.per=cl(p.per,1,10);p.no=p.no==null?'':[...(''+p.no)].slice(0,4).join('');p.name=p.name==null?'':[...(''+p.name)].slice(0,20).join('');p.gift=p.gift==null?'':[...(''+p.gift)].slice(0,10).join('');delete p.pm});if(C.mode!=='table'&&s.mode==='table')s.mode='gen';if(C.mode!=='num'&&s.mode==='tail')s.mode='gen';if(/^(抽獎|第.階段)$/.test(s.name))s.name=ST.length>1?'第'+CN[i]+'階段':'抽獎'})}
-function ex(){return C.excl.replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace(/[～〜∼]/g,'~').replace(/[－–—‐‑−]/g,'-').split(/[,，、;；\s]+/).filter(Boolean)}
-const exOK=(e,T)=>T?/^\d+(-\d+|~\d+)?$/.test(e):/^\d+([~-]\d+)?$/.test(e);
+function ex(){return C.excl.replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace(/[～〜∼]/g,'~').replace(/[－–—‐‑−]/g,'-').split(/[,，、;；\s]+/).filter(Boolean).map(e=>/^[全尾]/.test(e)?e.replace(/^全場?座?位?號?/,'全').replace(/^尾數?號?/,'尾').replace(/號$/,''):e)}
+const exSet=(re,max)=>{const s=new Set();ex().forEach(e=>{const m=e.match(re);if(m){const a=+m[1],b=m[2]==null?a:+m[2];for(let i=Math.min(a,b);i<=Math.max(a,b)&&i<=max;i++)s.add(i)}});return s},exSeat=()=>C.mode==='table'?exSet(/^全(\d+)(?:[~-](\d+))?$/,999):new Set(),exDig=()=>C.mode==='num'?exSet(/^尾(\d)(?:[~-](\d))?$/,9):new Set();
+const exOK=(e,T)=>T?/^\d+(-\d+|~\d+)?$/.test(e)||/^全\d+([~-]\d+)?$/.test(e):/^\d+([~-]\d+)?$/.test(e)||/^尾\d([~-]\d)?$/.test(e);
+function exWarn(v){const o=C.excl;C.excl=v;const bd=exBad();C.excl=o;const e=$('#exw');if(!e)return;e.hidden=!bd.length;e.querySelector('span').textContent=bd.join('、')}
 const exBad=()=>{if(C.mode==='csv')return[];const T=C.mode==='table';return ex().filter(e=>!exOK(e,T))};
-function full(){const E=ex(),a=[];
+function full(){const E=ex(),a=[],SX=exSeat(),DX=exDig();
 if(C.mode==='csv')return C.roster.map((_,i)=>''+i);
-if(C.mode==='table'){for(let t=1;t<=C.tables;t++)for(let s=1;s<=C.seats;s++)if(!E.some(e=>{const m=e.match(/^(\d+)(?:-(\d+))?$/),r=e.match(/^(\d+)~(\d+)$/);return r?t>=Math.min(+r[1],+r[2])&&t<=Math.max(+r[1],+r[2]):m&&+m[1]===t&&(m[2]==null||+m[2]===s)}))a.push(t+'-'+s)}
-else for(let n=1;n<=C.total;n++)if(!E.some(e=>{const m=e.match(/^(\d+)(?:[~-](\d+))?$/);return m&&(m[2]==null?+m[1]===n:n>=Math.min(+m[1],+m[2])&&n<=Math.max(+m[1],+m[2]))}))a.push(''+n);return a}
-const seats=()=>Array.from({length:C.seats},(_,i)=>i+1),digs=()=>'0123456789'.split(''),isT=p=>p.gm==='table'||p.gm==='tail',PLn=p=>p.gm==='tail'?(S.dig||(S.dig=digs())):p.gm==='table'?S.seat:S.pool;
+if(C.mode==='table'){for(let t=1;t<=C.tables;t++)for(let s=1;s<=C.seats;s++)if(!SX.has(s)&&!E.some(e=>{const m=e.match(/^(\d+)(?:-(\d+))?$/),r=e.match(/^(\d+)~(\d+)$/);return r?t>=Math.min(+r[1],+r[2])&&t<=Math.max(+r[1],+r[2]):m&&+m[1]===t&&(m[2]==null||+m[2]===s)}))a.push(t+'-'+s)}
+else for(let n=1;n<=C.total;n++)if(!DX.has(n%10)&&!E.some(e=>{const m=e.match(/^(\d+)(?:[~-](\d+))?$/);return m&&(m[2]==null?+m[1]===n:n>=Math.min(+m[1],+m[2])&&n<=Math.max(+m[1],+m[2]))}))a.push(''+n);return a}
+const seats=()=>{const X=exSeat();return Array.from({length:C.seats},(_,i)=>i+1).filter(n=>!X.has(n))},digs=()=>{const X=exDig();return '0123456789'.split('').filter(d=>!X.has(+d))},isT=p=>p.gm==='table'||p.gm==='tail',PLn=p=>p.gm==='tail'?(S.dig||(S.dig=digs())):p.gm==='table'?S.seat:S.pool;
 function mkPlan(){fix();let tot=0,k=0;const man=ST.some(s=>s.prizes.some(p=>p.no.trim()));ST.forEach(s=>s.prizes.forEach(p=>{if(!p.no.trim())tot++}));const plan=[];
 ST.forEach((s,si)=>s.prizes.forEach((p,j)=>{let no=p.no.trim();if(!no&&(man||!C.an))no='';else if(!no){k++;no='第'+(man||C.ord==='asc'?k:tot-k+1)+'獎'}
 plan.push({si,od:j+1,sn:s.name,cat:s.cat,gm:s.mode,no,pn:p.name.trim()||s.cat,gift:p.gift.trim(),per:p.per,pm:s.pm,got:[],void:0,abs:[],N:0,ok:false,done:false})}));
@@ -520,28 +565,28 @@ function holdBind(b,txt,go){if(!b)return;let t=0;const sp=b.querySelector('span'
 st=()=>{if(b.classList.contains('done'))return;b.classList.add('holding');clearTimeout(t);t=setTimeout(fin,1200)},cn=()=>{if(b.classList.contains('done'))return;clearTimeout(t);b.classList.remove('holding')};
 b.onpointerdown=e=>{e.preventDefault();st()};b.onpointerup=b.onpointerleave=b.onpointercancel=cn;b.oncontextmenu=e=>e.preventDefault();
 b.onkeydown=e=>{if(e.key==='Enter'&&!e.repeat){e.preventDefault();st()}};b.onkeyup=cn;b.onblur=cn}
-function holdInit(){holdBind($('#ulb'),'已解鎖 ✓',()=>{UL=true;SNAP=JSON.stringify({C,ST});setView()});holdBind($('#clb'),'已刪除 ✓',clr)}function setView(){fix();const MAN=ST.some(s=>s.prizes.some(p=>p.no.trim()));const T=C.mode==='table',bd=exBad(),LK=!!S&&S.res.length>0&&!UL;const nm={};ST.forEach(s=>s.prizes.forEach(p=>{const k=p.no.trim();if(k)nm[k]=(nm[k]||0)+1}));const dn=Object.values(nm).filter(v=>v>1).reduce((a,b)=>a+b,0),w=[...(dn?[`注意：有${dn}個獎項編號重複登錄，請再次確認獎項填入是否無誤！`]:[]),...(C.rep?['注意：「允許重複得獎」功能已開啟！已得獎者後續獎項有可能會重複抽出！']:[]),...(bd.length?['排除選項無法辨識，已被忽略：'+esc(bd.join('、'))]:[]),...chk(),...wr()];
-$('#app').innerHTML=`<div class="sh0"><button class="thm" onclick="stTheme()" title="切換白底／黑底" aria-label="切換白底／黑底"><span class="ti">${stDk()?`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>`:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>`}</span></button><div class="gbar"><button class="gset hlp" onclick="helpOpen(0)">使用說明</button><button class="gset" id="gs" onclick="gClick()">${gChipH()}</button></div><button class="bk" onclick="V='home';render()">← 回首頁</button><h1>抽獎活動設定</h1><div class="evblk"><div class="evrow"><span>目前活動：<b>${esc(evInfo(IDX.act).name)}</b></span><span class="evbt"><button class="sm" onclick="evRen(IDX.act)">重新命名</button><button class="sm" onclick="evList()">切換活動</button></span></div><div class="evnote"><i>ⓘ</i>設定會自動記憶在此瀏覽器，建議連結Google登入同步進度，設定完成後可匯出設定，以避免不同瀏覽器切換遺失資料！</div></div></div><div class="wrap">${S&&S.res.length?(UL?'<div class="wr">⚠ 已解鎖修改：變更不會影響目前進度，需按「套用設定並重新開始」才會生效（會清空抽獎結果）；若按「繼續抽獎」則放棄這些修改。</div>':'<div class="wr lkb"><span>⚠注意：目前已有抽獎進度，名單與獎項設定已鎖定，避免與進度不一致。</span><button class="hold" id="ulb" title="長按約 1.2 秒解鎖"><i class="hf"></i><span>解鎖修改</span></button></div>'):''}
+function holdInit(){holdBind($('#ulb'),'已解鎖 ✓',()=>{UL=true;SNAP=JSON.stringify({C,ST});setView()});holdBind($('#clb'),'已刪除 ✓',clr)}function setView(){fix();const MAN=ST.some(s=>s.prizes.some(p=>p.no.trim()));const T=C.mode==='table',bd=exBad(),LK=!!S&&S.res.length>0&&!UL;const nm={};ST.forEach(s=>s.prizes.forEach(p=>{const k=p.no.trim();if(k)nm[k]=(nm[k]||0)+1}));const dn=Object.values(nm).filter(v=>v>1).reduce((a,b)=>a+b,0),w=[...(dn?[`注意：有${dn}個獎項編號重複登錄，請再次確認獎項填入是否無誤！`]:[]),...(C.rep?['注意：「允許重複得獎」功能已開啟！已得獎者後續獎項有可能會重複抽出！']:[]),...(ST.some(s=>s.mode==='table')&&!seats().length?['注意：座位號已全部被排除，桌獎抽法無法抽出！']:[]),...(ST.some(s=>s.mode==='tail')&&!digs().length?['注意：尾數 0～9 已全部被排除，尾數抽法無法抽出！']:[]),...chk(),...wr()];
+$('#app').innerHTML=`<div class="sh0"><button class="thm" onclick="stTheme()" title="切換白底／黑底" aria-label="切換白底／黑底"><span class="ti">${stDk()?`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>`:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>`}</span></button><div class="gbar"><button class="gset hlp" onclick="helpOpen(0)">使用說明</button><button class="gset" id="gs" onclick="gClick()">${gChipH()}</button></div><div class="bkw"><button class="bk" onclick="V='home';render()">← 回首頁</button></div><h1>抽獎活動設定</h1><div class="evblk"><div class="evrow"><span>目前活動：<b>${esc(evInfo(IDX.act).name)}</b></span><span class="evbt"><button class="sm" onclick="evRen(IDX.act)">重新命名</button><button class="sm" onclick="evList()">切換活動</button></span></div><div class="evnote"><i>ⓘ</i>設定會自動記憶在此瀏覽器，建議連結Google登入同步進度，設定完成後可匯出設定，以避免不同瀏覽器切換遺失資料！</div></div></div><div class="wrap">${S&&S.res.length?(UL?'<div class="wr">⚠ 已解鎖修改：變更不會影響目前進度，需按「套用設定並重新開始」才會生效（會清空抽獎結果）；若按「繼續抽獎」則放棄這些修改。</div>':'<div class="wr lkb"><span>⚠注意：目前已有抽獎進度，名單與獎項設定已鎖定，避免與進度不一致。</span><button class="hold" id="ulb" title="長按約 1.2 秒解鎖"><i class="hf"></i><span>解鎖修改</span></button></div>'):''}
 <div class="card lk"><h2>抽獎名單</h2><div class="g"><label>名單模式${SE('C.mode',[['table','抽多少桌'],['num','抽多少人'],['csv','匯入csv檔']],C.mode,'data-r=1')}</label>
 ${T?`<label>桌數${I('C.tables',C.tables,'number','min=1 max=150')}</label><label>每桌人數${I('C.seats',C.seats,'number','min=1 max=12')}</label>`:C.mode==='csv'?`<label>名單檔案<span class="fl"><button class="sm" onclick="impR()">匯入csv檔</button><em>${C.roster.length?'已匯入 '+C.roster.length+' 位':'尚未匯入'}</em></span></label>`:`<label>總人數${I('C.total',C.total,'number','min=1 max=1500')}</label>`}</div>
-${C.mode==='csv'?'<div class="wr">⚠ 提醒：此模式抽獎模式僅能使用「一般抽法」，不適用「桌獎抽法」，CSV檔案標題須包含「單位」「大名」，每次抽出一組「單位＋大名」；此模式沒有排除選項。</div>':`<label>排除選項（以逗號分隔）<textarea data-k="C.excl" rows="2" placeholder="${T?'例：3-5（3桌5號）、7（整個7桌）、8~10（8至10桌）':'例：13、20~25（或 20-25）'}">${esc(C.excl)}</textarea></label>`}
+${C.mode==='csv'?'<div class="wr">⚠ 提醒：此模式抽獎模式僅能使用「一般抽法」，不適用「桌獎抽法」，CSV檔案標題須包含「單位」「大名」，每次抽出一組「單位＋大名」；此模式沒有排除選項。</div>':`<label>排除選項（以逗號分隔）<textarea data-k="C.excl" rows="2" oninput="exWarn(this.value)" placeholder="${T?'例：3-5（3桌5號）、7（整個7桌）、8~10（8至10桌）、全4（全場座號4號）':'例：13、20~25（或 20-25）、尾4（全場尾數4號）'}">${esc(C.excl)}</textarea></label><div class="wr" id="exw" ${bd.length?'':'hidden'}>⚠ 注意：排除選項無法辨識，已被忽略：<span>${esc(bd.join('、'))}</span></div>`}
 <div class="vb"><button class="sm nv" onclick="tv('R',this)">${VO.R?'關閉檢視':'檢視名單'}</button></div><div class="vp" id="pR" ${VO.R?'':'hidden'}>${VO.R?vR():''}</div></div>
 <div class="card lk"><div class="hh"><h2>獎項設定</h2><button class="sm" onclick="impP()" title="欄位：階段、順序、獎項編號、獎項名稱/提供者、獎品名稱、每次抽出">匯入csv檔</button></div><p class="hn2">可自行輸入獎項內容，亦可匯入 csv檔（標題必須為：階段、順序、獎項編號、獎項名稱/提供者、獎品名稱、每次抽出），匯入後會取代目前獎項，但仍可再調整與增刪！</p>
-${ST.map((s,i)=>`<div class="sub"><div class="sh">${I(`ST.${i}.name`,s.name,'text','maxlength=4')}${ST.length>1?`<span>${i?`<button onclick="act('up',${i})">↑</button> `:''}${i<ST.length-1?`<button onclick="act('dn',${i})">↓</button> `:''}<button onclick="act('del',${i})">刪除</button></span>`:''}</div>
+${ST.map((s,i)=>`<div class="sub"><div class="stl">第${CN[i]}階段</div><div class="sh">${I(`ST.${i}.name`,s.name,'text','maxlength=4')}${ST.length>1?`<span>${i?`<button onclick="act('up',${i})">↑</button> `:''}${i<ST.length-1?`<button onclick="act('dn',${i})">↓</button> `:''}<button onclick="act('del',${i})">刪除</button></span>`:''}</div>
 <div class="g"><label>獎項類別${SE(`ST.${i}.cat`,CATS.map(x=>[x,x]),s.cat,'data-r=1')}</label>
 <label>抽獎次數${I(`ST.${i}.count`,s.count,'number','min=1 max=50 data-r=1')}</label>
 <label>抽獎模式${SE(`ST.${i}.mode`,C.mode==='num'?[['gen','一般抽法'],['tail','尾數抽法（僅抽尾數號）']]:[['gen','一般抽法'],['table','桌獎抽法（僅抽座位號）']],s.mode,T||C.mode==='num'?'data-r=1':'disabled')}</label>
 <label>複數抽出方式${SE(`ST.${i}.pm`,[['once','一次全部抽'],['seq','依序分次抽']],s.pm,s.prizes.some(q=>q.per>1)?'':'disabled')}</label>
 
-<label>抽獎動畫（過場）<select disabled><option>數字轉動（預設）</option></select></label></div>
+<label>抽獎動畫（過場）<select disabled><option>數字轉動（預設）</option></select></label>${C.indep?`<label>抽獎名單${SE(`ST.${i}.src`,i?[['prev','延續自前一階段'],['own','本階段獨立'],...Array.from({length:Math.max(0,i-1)},(_,k)=>['s'+(k+1),'延續自第'+CN[k]+'階段'])]:[['own','本階段獨立']],s.src,i?'data-r=1':'disabled')}</label>`:''}<label class="ck" style="min-width:0;align-self:end">${CK(`ST.${i}.prov`,s.prov!==false)} 獎品來自提供者</label></div>
 ${s.prizes.some(q=>q.per>1)?'<div class="wr">⚠ 提醒：抽選複數時可選擇（預設為一次全部抽）<br>一次全部抽＝僅按一次，全部抽完；依序分次抽＝每按一次，抽出一位。</div>':''}
 <div class="pr ph"><span>順序</span><span>獎項編號</span><span>獎項名稱/提供者</span><span>獎品名稱</span><span>每次抽出</span><span></span></div>
 ${s.prizes.map((p,j)=>{const b=`ST.${i}.prizes.${j}.`;return`<div class="pr"><span class="mv"><b>#${j+1}</b><button class="mb" title="上移" ${j?'':'disabled'} onclick="act('pu',${i},${j})">↑</button><button class="mb" title="下移" ${j<s.prizes.length-1?'':'disabled'} onclick="act('pd',${i},${j})">↓</button></span><label class="fl"><small>獎項編號</small>${I(b+'no',p.no,'text',`maxlength=4 data-r=1 placeholder="${MAN?'請輸入編號':'自動編號'}"`)}</label><label class="fl"><small>獎項名稱/提供者</small>${I(b+'name',p.name,'text',`maxlength=20 placeholder="${s.cat}"`)}</label><label class="fl"><small>獎品名稱</small>${I(b+'gift',p.gift,'text','maxlength=10 placeholder="請輸入獎品名稱"')}</label><label class="fl"><small>每次抽出</small>${I(b+'per',p.per,'number','min=1 max=10 data-r=1 placeholder="1～10"')}</label><span class="ops"><button class="mb ad" title="在這個獎項後面新增一個獎項" ${s.prizes.length<50?'':'disabled'} onclick="act('padd',${i},${j})">＋</button><button class="mb dl" title="刪除這個獎項" ${s.prizes.length>1?'':'disabled'} onclick="act('pdel',${i},${j})">×</button></span></div>`}).join('')}</div>`).join('')}
 ${ST.length<10?'<div style="text-align:right"><button class="lk" onclick="act(\'add\')">＋ 新增階段</button></div>':''}
-<div class="ar gs" style="margin-top:12px;column-gap:32px;justify-content:flex-start"><span class="ag"><label class="ck" style="min-width:0">${CK('C.an',C.an&&!MAN,'data-r=1'+(MAN?' disabled':''))} 自動編號順序</label>${SE('C.ord',[['asc','順序'],['desc','倒序']],C.ord,LK||MAN||!C.an?'disabled':'')}</span><label class="ck" style="min-width:0">${CK('C.prov',C.prov)} 獎品來自提供者</label><span style="flex:1;min-width:300px;min-height:34px;display:flex;align-items:center">${MAN?'<span class="wr" style="margin:0">⚠ 提醒：目前已自行獎項編號，無法自動編號。</span>':''}</span></div>
+<div class="ar gs" style="margin-top:12px;column-gap:32px;justify-content:flex-start"><span class="ag"><label class="ck" style="min-width:0">${CK('C.an',C.an&&!MAN,'data-r=1'+(MAN?' disabled':''))} 自動編號順序</label>${SE('C.ord',[['asc','順序'],['desc','倒序']],C.ord,LK||MAN||!C.an?'disabled':'')}</span><span style="flex:1;min-width:300px;min-height:34px;display:flex;align-items:center">${MAN?'<span class="wr" style="margin:0">⚠ 提醒：目前已自行獎項編號，無法自動編號。</span>':''}</span></div>
 <div class="vb"><button class="sm nv" onclick="tv('P',this)">${VO.P?'關閉檢視':'檢視獎項'}</button></div><div class="vp" id="pP" ${VO.P?'':'hidden'}>${VO.P?vP():''}</div></div>
-<div class="card gs"><h2>全域設定</h2><div class="ar"><label class="ck">${CK('C.ab',C.ab,'data-r=1')} 允許不在場者</label><label class="sl">※不在場處理${SE('C.abs',[['skip','棄權重抽（該輪不放回重抽）'],['back','放回重抽（該輪可放回重抽）'],['void','獎品充公（該輪不放回亦不重抽）']],C.abs,C.ab?'':'disabled')}</label></div>
-<label class="ck">${CK('C.snd',C.snd)} 允許抽獎音效</label><label class="ck">${CK('C.bonus',C.bonus)} 允許新增加碼</label><label class="ck">${CK('C.free',C.free,'data-r=1')} 允許臨時變動（可自由更改抽獎順序）</label><label class="ck">${CK('C.rep',C.rep,'data-r=1')} 允許重複得獎（得獎者抽出後放回名單）</label><label class="ck">${CK('C.remind',C.remind)} 提醒得獎者盡速領獎</label>
+<div class="card gs"><h2>全域設定</h2><div class="ar"><label class="ck">${CK('C.remind',C.remind,'onchange="remDis(this)"')} 提醒盡速領獎</label><label class="sl">※提醒時間${SE('C.remT',[[20,'20秒'],[30,'30秒'],[40,'40秒'],[50,'50秒'],[60,'60秒']],C.remT,C.remind?'':'disabled')}</label></div><div class="ar"><label class="ck">${CK('C.ab',C.ab,'data-r=1')} 允許不在場者</label><label class="sl">※未到處理${SE('C.abs',[['skip','棄權重抽（該輪不放回重抽）'],['back','放回重抽（該輪可放回重抽）'],['void','獎品充公（該輪不放回亦不重抽）']],C.abs,C.ab?'':'disabled')}</label></div>
+<label class="ck">${CK('C.snd',C.snd)} 允許抽獎音效</label><label class="ck">${CK('C.bonus',C.bonus)} 允許新增加碼</label><label class="ck">${CK('C.free',C.free,'data-r=1')} 允許臨時變動（可自由更改抽獎順序）</label><label class="ck">${CK('C.rep',C.rep,'data-r=1')} 允許重複得獎（得獎者抽出後放回名單）</label><label class="ck">${CK('C.indep',C.indep,'data-r=1 onchange="indepWarn(this)"')} 各階段抽獎名單獨立</label>
 ${T&&ST.length>=2&&ST[0].mode==='table'&&ST[1].mode==='gen'?`<label class="ck">${CK('C.auto',C.auto&&!C.rep,C.rep?'data-r=1 disabled title="已開啟「允許重複得獎」，此選項無法使用"':'data-r=1')} 已抽出座位號後續不再得獎</label>`:''}${C.mode==='num'&&ST.some((s,i)=>s.mode==='tail'&&ST.slice(i+1).some(q=>q.mode==='gen'))?`<label class="ck">${CK('C.autoN',C.autoN&&!C.rep,C.rep?'data-r=1 disabled title="已開啟「允許重複得獎」，此選項無法使用"':'data-r=1')} 已抽出尾數號後續不再得獎</label>`:''}</div>
 ${w.map(x=>`<div class="wr">⚠ ${x}</div>`).join('')}
 <div class="rw"><button class="sm lg" onclick="im1()">匯入設定</button><button class="sm lg" onclick="ex1()">匯出設定</button><button class="hold" id="clb" ${S&&S.res.length?'disabled title="已開始抽獎，無法清除設定"':'title="長按約 1.2 秒清除所有設定"'}><i class="hf"></i><span>清除所有設定</span></button></div>
@@ -556,14 +601,14 @@ else if(a==='del')ST.splice(i,1);else if(ST.length<10)ST.push(mk());save();setVi
 async function blk(){fix();const man=ST.some(s=>s.prizes.some(p=>p.no.trim()));let a=0,b=0,c=0;ST.forEach(s=>s.prizes.forEach(p=>{if(man&&!p.no.trim())a++;if(!p.name.trim())b++;if(!p.gift.trim())c++}));
 if(!a&&!b&&!c)return false;const L=[a?'獎項編號':'',b?'獎項名稱/提供者':'',c?'獎品名稱':''].filter(Boolean).join('、');
 return new Promise(r=>{M(`<div class="pop s"><h2>提醒</h2><p style="text-align:left;line-height:1.8">尚有空白欄位：${L}。<br>您可以點選「檢視獎項」進行檢查，所有欄位是否都已完成登錄。</p><p style="font-weight:700;color:var(--red)">⚠ 空白的欄位不會被自動填入 ⚠</p><div class="rw"><button id="ay" class="b p">回去修改</button><button id="an" class="b p alt">仍要開始</button></div></div>`);$('#ay').onclick=()=>{M();r(true)};$('#an').onclick=()=>{M();r(false)}})}
-async function st0(){if(C.mode==='csv'&&!C.roster.length)return toast('請先匯入名單 CSV（欄位：單位、大名）');if(S&&S.res.length&&UL){if(!await ask('有尚未套用的設定修改。繼續抽獎會放棄這些修改，沿用目前進度，是否繼續？'))return;try{const o=JSON.parse(SNAP);['mode','tables','seats','total','excl','ord','roster'].forEach(k=>C[k]=o.C[k]);ST=o.ST;save()}catch(e){}}UL=false;if(!S||!S.res.length){fix();if(await blk())return;build()}V='run';render()}
+async function st0(){if(C.mode==='csv'&&!C.roster.length)return toast('請先匯入名單 CSV（欄位：單位、大名）');if(S&&S.res.length&&UL){if(!await ask('有尚未套用的設定修改。繼續抽獎會放棄這些修改，沿用目前進度，是否繼續？'))return;try{const o=JSON.parse(SNAP);['mode','tables','seats','total','excl','ord','roster','indep'].forEach(k=>C[k]=o.C[k]);ST=o.ST;save()}catch(e){}}UL=false;if(!S||!S.res.length){fix();if(await blk())return;build()}V='run';render()}
 function clr(){if(S&&S.res.length)return;C={...DC};ST=[mk()];S=null;UL=false;D={t:{},c:{},g:{lan:1,sheep:1},th:'red'};fix();const o=$('#ds');if(o)o.remove();dBuild();save();V='set';render();toast('已清除設定（含樣式）')}
 
 const pDrawn=o=>o.si>=0&&(o.done||o.got.length>0||o.abs.length>0||o.void>0||S.res.some(x=>x.sn===o.sn&&x.no===o.no&&x.pn===o.pn));
 async function stApply(){if(!S||!UL)return;if(C.mode==='csv'&&!C.roster.length)return toast('請先匯入名單 CSV（欄位：單位、大名）');if(await blk())return;
 let o;try{o=JSON.parse(SNAP)}catch(e){return toast('找不到修改前的資料，請改用「套用修改並重新開始」')}
-const gk=['mode','tables','seats','total','excl','ord','roster'],bad=[],gbad=gk.filter(k=>JSON.stringify(C[k])!==JSON.stringify(o.C[k]));
-const stg=s=>s?JSON.stringify({n:s.name,c:s.cat,m:s.mode,p:s.pm}):'',prz=p=>p?JSON.stringify(p):'';
+const gk=['mode','tables','seats','total','excl','ord','roster','indep'],bad=[],gbad=gk.filter(k=>JSON.stringify(C[k])!==JSON.stringify(o.C[k]));
+const stg=s=>s?JSON.stringify({n:s.name,c:s.cat,m:s.mode,p:s.pm,s:s.src}):'',prz=p=>p?JSON.stringify(p):'';
 const dr=S.plan.filter(pDrawn);dr.forEach(q=>{const os=o.ST[q.si],ns=ST[q.si];if(stg(os)!==stg(ns)||prz(os&&os.prizes[q.od-1])!==prz(ns&&ns.prizes[q.od-1]))bad.push(q)});
 if(bad.length||gbad.length){const names=[...new Set(bad.map(q=>q.no+(q.pn?' '+q.pn:'')))];if(!await ask(`⚠ 提醒：已抽過的獎項不能修改。<br>${names.length?'被修改的已抽獎項：'+esc(names.join('、'))+'<br>':''}${gbad.length?'名單設定已有抽獎進度，無法修改。<br>':''}是否放棄這些修改，只套用尚未抽到的獎項？`,'放棄這些修改並套用','返回修改'))return;
 gbad.forEach(k=>C[k]=o.C[k]);const NS=JSON.parse(JSON.stringify(ST));bad.forEach(q=>{const os=o.ST[q.si];if(!NS[q.si])NS[q.si]=JSON.parse(JSON.stringify(os));else{Object.assign(NS[q.si],{name:os.name,cat:os.cat,mode:os.mode,pm:os.pm});NS[q.si].prizes[q.od-1]=JSON.parse(JSON.stringify(os.prizes[q.od-1]))}});ST=NS;fix()}
@@ -655,8 +700,31 @@ function tick(){if(V!=='home'){off();return}if(Date.now()>tgT){tg=5+(Math.random
 function on(){if(tm)return;el=document.createElement('div');el.id='hf';document.body.insertBefore(el,document.body.firstChild);items=0;tm=setInterval(tick,900);for(let i=0;i<4;i++)setTimeout(()=>{if(el)spawn()},i*350)}
 function off(){clearInterval(tm);tm=0;if(el){el.remove();el=null}items=0}
 return{on,off}})();
+const COIN=(()=>{let el=null,tm=0,items=0,tg=6;const SC={};
+const DEC={red:{k:'coin',c:['#ffd978','#ffe9b0','#ffc9d2'],o:[.14,.32]},navy:{k:'fish',c:['#cfe3ff','#8fbcff','#f6dc8b'],o:[.2,.36]},violet:{k:'flower',c:['#e7c9ff','#c79bff','#ffd98a'],o:[.2,.36]},jade:{k:'ball',c:['#b6f5d8','#5fd4a6','#ffe08a'],o:[.2,.38]},wed:{k:'heart',c:['#ffffff','#b5214f','#ffe0b0'],o:[.42,.72]},champ:{k:'star',c:['#b38b3a','#d9b44a','#8a6a22'],o:[.32,.55]},graph:{k:'star',c:['#f2d48a','#c9a24b','#fff0bd'],o:[.22,.42]}};
+const BL={coin:[.025,.055],flower:[.008,.03],fish:[.008,.03],ball:[0,.06],heart:[.015,.045],star:[.008,.04]};
+const mx=(h,t,to)=>{const a=hx(h),b=hx(to);return'#'+a.map((v,i)=>Math.round(v+(b[i]-v)*t).toString(16).padStart(2,'0')).join('')};
+function svg(k,c){const L=mx(c,.6,'#ffffff'),D=mx(c,.28,'#000000'),H=(d)=>`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'>${d}</svg>`,G=`<linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='${L}'/><stop offset='1' stop-color='${c}'/></linearGradient>`;
+if(k==='coin')return H(`<defs><mask id='m'><rect width='200' height='200' fill='#fff'/><path d='M100 36Q109 91 164 100Q109 109 100 164Q91 109 36 100Q91 91 100 36Z' fill='#000'/></mask></defs><circle cx='100' cy='100' r='96' fill='${c}' mask='url(#m)'/>`);
+if(k==='flower'){let p='';for(let i=0;i<5;i++)p+=`<ellipse cx='100' cy='50' rx='35' ry='47' transform='rotate(${i*72} 100 100)'/>`;return H(`<defs>${G}</defs><g fill='url(#g)'>${p}</g><circle cx='100' cy='100' r='21' fill='${L}'/>`)}
+if(k==='fish')return H(`<defs>${G}</defs><g fill='url(#g)'><path d='M168 100C152 70 112 56 72 80L56 100L72 120C112 144 152 130 168 100Z'/><path d='M66 100C34 86 16 68 8 44C34 54 48 72 70 94Z'/><path d='M66 100C34 114 16 132 8 156C34 146 48 128 70 106Z'/><path d='M96 72C102 44 124 36 140 44C128 54 118 62 110 74Z'/><path d='M112 128C114 148 130 160 148 162C140 150 134 138 130 126Z'/></g><circle cx='150' cy='94' r='4' fill='${D}'/><path d='M60 100C95 92 130 94 160 100' stroke='${L}' stroke-width='2' fill='none' opacity='.6'/>`);
+if(k==='ball')return H(`<defs><radialGradient id='g' cx='.36' cy='.3' r='.78'><stop offset='0' stop-color='${L}'/><stop offset='.5' stop-color='${c}'/><stop offset='1' stop-color='${D}'/></radialGradient></defs><circle cx='100' cy='100' r='94' fill='url(#g)'/><ellipse cx='72' cy='58' rx='30' ry='16' fill='#fff' opacity='.35' transform='rotate(-30 72 58)'/>`);
+if(k==='heart')return H(`<defs><radialGradient id='g' cx='.5' cy='.6' r='.62'><stop offset='0' stop-color='${c}'/><stop offset='.62' stop-color='${c}' stop-opacity='.9'/><stop offset='1' stop-color='${c}' stop-opacity='.15'/></radialGradient></defs><path d='M100 172C16 112 18 50 64 40C84 36 98 50 100 60C102 50 116 36 136 40C182 50 184 112 100 172Z' fill='url(#g)'/>`);
+let pts=[];for(let i=0;i<16;i++){const r=i%2?13:i%4===0?94:64,a=(i*22.5-90)*Math.PI/180;pts.push((100+r*Math.cos(a)).toFixed(1)+','+(100+r*Math.sin(a)).toFixed(1))}
+return H(`<defs><radialGradient id='g' cx='.5' cy='.5' r='.5'><stop offset='0' stop-color='${L}'/><stop offset='1' stop-color='${c}'/></radialGradient></defs><polygon points='${pts.join(' ')}' fill='url(#g)'/>`)}
+const spr=(k,c)=>{const q=k+c;return SC[q]||(SC[q]='url("data:image/svg+xml;utf8,'+encodeURIComponent(svg(k,c))+'")')};
+function spawn(){const dc=DEC[D.th];if(!el||!dc)return;const W=innerWidth,H=innerHeight,k=dc.k,bl=BL[k],sz=Math.min(W,H)*(.16+Math.random()*.3)*(k==='fish'?1.1:k==='heart'?.8:1),col=dc.c[Math.random()*dc.c.length|0],pk=dc.o[0]+Math.random()*(dc.o[1]-dc.o[0]),d=document.createElement('div'),r0=k==='heart'?(Math.random()-.5)*24:Math.random()*360,z=Math.random()*4|0,u=Math.random(),v=Math.random(),cx=z===0?v*.11*W:z===1?W-v*.11*W:u*W,cy=z===2?v*.13*H:z===3?H-v*.11*H:u*H;
+d.style.cssText=`position:absolute;left:${cx-sz/2}px;top:${cy-sz/2}px;width:${sz}px;height:${sz}px;background:${spr(k,col)} center/contain no-repeat;filter:blur(${(sz*(bl[0]+Math.random()*(bl[1]-bl[0]))).toFixed(1)}px);opacity:0;will-change:transform,opacity`;
+el.appendChild(d);items++;const dx=(Math.random()-.5)*220,dy=(Math.random()-.5)*220,dur=11000+Math.random()*13000;
+const a=d.animate([{transform:`translate(0,0) rotate(${r0}deg)`,opacity:0},{opacity:pk,offset:.25},{opacity:pk,offset:.75},{transform:`translate(${dx}px,${dy}px) rotate(${k==='fish'||k==='heart'?r0:r0+(Math.random()-.5)*120}deg)`,opacity:0}],{duration:dur,easing:'ease-in-out',fill:'both'});
+a.onfinish=()=>{d.remove();items--}}
+function tick(){if(items<tg&&Math.random()<.6)spawn()}
+function on(){if(tm)return;el=document.createElement('div');el.id='cn';document.body.insertBefore(el,document.body.firstChild);items=0;tg=5+(Math.random()*3|0);tm=setInterval(tick,1100);for(let i=0;i<4;i++)setTimeout(()=>{if(el)spawn()},i*500)}
+function off(){clearInterval(tm);tm=0;if(el){el.remove();el=null}items=0}
+function sync(){V==='run'&&DEC[D.th]&&!dOn()?on():off()}
+return{sync}})();
 function privOpen(){M(`<div class="pop s" style="max-width:640px;width:calc(100vw - 32px)"><h2>隱私政策</h2><div class="pv">
-<p>最後更新：2026 年 12 月 4 日</p>
+<p>最後更新：2026 年 12 月 9 日</p>
 <p>「幸運抽獎器」是在您的瀏覽器中執行的抽獎工具，作者沒有架設資料庫，也不主動蒐集、儲存您的任何資料。以下說明各項細節。</p>
 <h3>一、蒐集的資料類型</h3>
 <ul><li>抽獎名單、獎項設定、抽獎結果、樣式設定：只儲存在您自己裝置的瀏覽器（本機儲存空間）內，不會傳送給作者。</li>
@@ -681,7 +749,7 @@ function privOpen(){M(`<div class="pop s" style="max-width:640px;width:calc(100v
 <h3>六、聯絡方式</h3>
 <p>若對本政策有任何疑問，請來信：<a href="mailto:khhlsschool@gmail.com" style="color:inherit;text-decoration:underline">khhlsschool@gmail.com</a></p>
 </div><div class="rw" style="margin-top:14px"><button class="b p" onclick="M()">關閉</button></div></div>`)}
-function render(){if(V==='run'&&!S)V='set';dApply();const b=document.body.classList;b.toggle('rn',V==='run');b.toggle('st',V==='set');const cpo=V==='run'&&dOn();b.toggle('cp',cpo);b.toggle('dk',V==='set'&&stDk());b.toggle('hm',V==='home');if(V==='run'){const d=$('#ds');d&&d.classList.remove('open')}V==='run'?runView():V==='home'?homeView():setView();V==='home'&&!DISP?HFL.on():HFL.off()}
+function render(){if(V==='run'&&!S)V='set';dApply();const b=document.body.classList;b.toggle('rn',V==='run');b.toggle('st',V==='set');const cpo=V==='run'&&dOn();b.toggle('cp',cpo);b.toggle('dk',V==='set'&&stDk());b.toggle('hm',V==='home');if(V==='run'){const d=$('#ds');d&&d.classList.remove('open')}V==='run'?runView():V==='home'?homeView():setView();V==='home'&&!DISP?HFL.on():HFL.off();COIN.sync()}
 /* 抽獎畫面 */
 const cur=()=>S.plan[S.cur];
 const R2=p=>C.mode==='csv'||(C.mode==='table'&&p.gm==='gen'),rost=w=>C.roster[w.v]||{u:'',n:'?'};
@@ -699,13 +767,13 @@ return g.map(s=>`<div class="sg"><div class="sn">${esc(s.sn)}</div><div class="f
 const g=[];srt(S.res.filter(r=>r.st==='得獎')).forEach(r=>{let s=g.find(y=>y.sn===r.sn);if(!s)g.push(s={sn:r.sn,p:[]});let x=s.p.find(y=>y.no===r.no&&y.pn===r.pn);if(!x)s.p.push(x={no:r.no,pn:r.pn,a:[]});x.a.push(r)});
 return g.map(s=>`<div class="sg"><div class="sn">${esc(s.sn)}</div>${s.p.map(x=>`<div class="pz sp"><div class="pn">${esc(x.no)}</div><div class="chips">${x.a.map(r=>`<span class="ch">${esc(r.w)}</span>`).join('')}</div></div>`).join('')}</div>`).join('')||E}
 function lsF(v){LF=!!v;$('#wl').innerHTML=lsHtml();document.querySelectorAll('.lt .tg').forEach((b,i)=>b.classList.toggle('on',(i===1)===LF))}
-function runView(){const dn=S.cur<0,p=dn?null:cur(),tb=!dn&&R2(p),cvm=C.mode==='csv',n=dn?0:p.ok?p.N:(p.N||p.per),bm=!dn&&p.pm==='batch'&&n>1,sq=!dn&&p.pm==='seq'&&n>1&&p.ok,once=!dn&&p.pm==='once'&&n>1,rows=Math.ceil(n/5),gs=[];
+function runView(){const dn=S.cur<0,p=dn?null:cur(),_g=gsw(p),tb=!dn&&R2(p),cvm=C.mode==='csv',n=dn?0:p.ok?p.N:(p.N||p.per),bm=!dn&&p.pm==='batch'&&n>1,sq=!dn&&p.pm==='seq'&&n>1&&p.ok,once=!dn&&p.pm==='once'&&n>1,rows=Math.ceil(n/5),gs=[];
 S.plan.forEach(x=>{let g=gs.find(y=>y.si===x.si);if(!g)gs.push(g={si:x.si,sn:x.sn,a:[]});g.a.push(x)});
-const sm=MSG||[dn?'':p.ok?`已確定 ${p.N} 位，按「開始抽獎」或空白鍵`:'請先設定「抽幾位」並按「確定」，才能開始抽獎',0],wl=dn?[]:wn(p),
+const sm=MSG||[dn?'':p.ok?`已確定 ${p.N} 位，按「開始抽獎」或空白鍵`:'請先設定「抽幾位」並按「確定」，才能開始抽獎',0],wl=[],
 tabs=gs.map(g=>`<button class="tab" aria-selected="${!dn&&g.si===p.si}" ${C.free&&!dn?'':'disabled'} onclick="tabGo(${g.si})">${esc(g.sn)}${g.a.every(x=>x.done)?' ✓':''}</button>`).join(''),
-plb=x=>esc(x.no)+(x.si<0?'':'　'+esc(x.pn)+((x.gift||'').trim()?(C.prov?'提供':'　')+esc(x.gift.trim()):'')),
+plb=x=>esc(x.no)+(x.si<0?'':'　'+esc(x.pn)+((x.gift||'').trim()?(pvOf(x.si)?'提供':'　')+esc(x.gift.trim()):'')),
 opts=S.plan.map((x,i)=>x.done?'':`<option value="${i}"${i===S.cur?' selected':''}>${plb(x)}</option>`).join('');
-const rdy=!DISP&&!dn&&p.ok&&!p.got.length?' rdy':'',rt=rdy?'請抽獎':'--',gi=dn?'':(p.gift||'').trim(),gl=gi?`${C.prov?'提供':'　'}<b class="pi b">${esc(gi)}</b>`:'';
+const rdy=!DISP&&!dn&&p.ok&&!p.got.length?' rdy':'',rt=rdy?'請抽獎':'--',gi=dn?'':(p.gift||'').trim(),gl=gi?`${pvOf(p.si)?'提供':'　'}<b class="pi b">${esc(gi)}</b>`:'';
 const wns=`<div class="wns">${wl.map(x=>`<div class="wnl">⚠ ${x}</div>`).join('')}</div>`;
 const st=`<p class="status${sm[1]?' warn':''}" id="status">${esc(sm[0])}</p>`;
 const body=dn?'<div class="prize dp">抽獎完成</div><div class="pinfo">全數獎項已抽出，恭喜所有得獎者！</div><div class="dnb"><button class="big" onclick="wlEx()">匯出中獎名單</button><button class="big" onclick="lsOpen()">查看中獎名單</button></div><div class="dnb"><button class="sm2" onclick="rs(0)">再玩一次</button><button class="sm2" onclick="rs(1)">重新設定</button></div>':
@@ -737,12 +805,12 @@ await sl(1500)}
 function M(h){if(!h)fxStop();if(h&&document.body.classList.contains('st'))h=h.replace(/⚠[^<]*/g,m=>`<span style="color:#d62828">${m}</span>`);$('#modal').innerHTML=h?`<div class="ov">${h}</div>`:''}
 function popup(p,ws){return new Promise(r=>{const tb=isT(p);
 const nw=ws.length,cols=nw<=5?nw:Math.ceil(nw/2),cp=Math.min(nw,2);
-M(`<div class="sbw"><div class="sbr"></div></div><div class="pop w"><div class="gz">恭喜中獎</div><div class="tag"><b>${esc(p.no)}</b>${p.si<0?'':'　'+esc(p.pn)+((p.gift||'').trim()?(C.prov?'提供':'　')+esc(p.gift.trim()):'')}　共 ${ws.length} 位</div><div class="rows" style="--c:${cols};--cp:${cp}">${ws.map((w,i)=>`<label class="wrow${C.mode==='csv'?' cv':''}">${C.mode==='csv'?(r=>`<div class="un">${esc(r.u)}</div><b>${esc(r.n)}</b>`)(rost(w)):`<b>${lab(w)}</b>`}${tb?'':`${C.ab?`<span><input type="checkbox" checked data-a="${i}" onchange="const w=this.closest('.wrow');w.classList.toggle('no',!!w.querySelector('input:not(:checked)'))">到場</span>`:''}${C.vd?`<span><input type="checkbox" checked data-v="${i}" onchange="const w=this.closest('.wrow');w.classList.toggle('no',!!w.querySelector('input:not(:checked)'))">有效</span>`:''}`}</label>`).join('')}</div><button id="okb" class="big">領獎確認</button></div>`);
+M(`<div class="sbw"><div class="sbr"></div></div><div class="pop w"><div class="gz">恭喜中獎</div><div class="tag"><b>${esc(p.no)}</b>${p.si<0?'':'　'+esc(p.pn)+((p.gift||'').trim()?(pvOf(p.si)?'提供':'　')+esc(p.gift.trim()):'')}　共 ${ws.length} 位</div><div class="rows" style="--c:${cols};--cp:${cp}">${ws.map((w,i)=>`<label class="wrow${C.mode==='csv'?' cv':''}">${C.mode==='csv'?(r=>`<div class="un">${esc(r.u)}</div><b>${esc(r.n)}</b>`)(rost(w)):`<b>${lab(w)}</b>`}${tb?'':`${C.ab?`<span><input type="checkbox" checked data-a="${i}" onchange="const w=this.closest('.wrow');w.classList.toggle('no',!!w.querySelector('input:not(:checked)'))">到場</span>`:''}${C.vd?`<span><input type="checkbox" checked data-v="${i}" onchange="const w=this.closest('.wrow');w.classList.toggle('no',!!w.querySelector('input:not(:checked)'))">有效</span>`:''}`}</label>`).join('')}</div><button id="okb" class="big">領獎確認</button></div>`);
 SF.win();burst(p.cat);$('#okb').focus();
 $('#okb').onclick=()=>{const v=ws.map((_,i)=>{const a=$(`[data-a="${i}"]`),b=$(`[data-v="${i}"]`);return a&&!a.checked?1:b&&!b.checked?2:0});M();r(v)}})}
 function startChk(p){let r=false;if(p.si<0&&p.rs&&!p.rsd){p.rsd=1;r=true}if(r){S.pool=full();S.seat=seats();S.dig=digs();S.segG=S.segT=S.segD=false}}
 function fin(p){p.done=true;S.pool.push(...p.abs);p.abs=[];const k=S.plan.indexOf(p),n=S.plan.findIndex((x,i)=>!x.done&&i>k);S.cur=n>=0?n:S.plan.findIndex(x=>!x.done)}
-async function go(){const p=S&&S.cur>=0&&cur();if(busy||!p||!p.ok||p.done)return;busy=1;$('#dr').disabled=true;try{startChk(p);
+async function go(){const p=S&&S.cur>=0&&cur();if(busy||!p||!p.ok||p.done)return;busy=1;$('#dr').disabled=true;try{gsw(p);startChk(p);
 const T=isT(p),n=p.pm==='seq'?1:p.N-p.got.length-p.void;let ws=[];say(`抽獎中…　${p.no}　${p.pn}`);
 if(!PLn(p).length){toast('名單已抽完');fin(p)}
 else if(p.pm==='once'&&n>1){const m=$('#multi');m.className='multi on';m.innerHTML='';dsend({t:'mh',h:''});for(let i=0;i<n;i++){const w=pick(p,1);if(!w.length)break;await spin(w,p);m.innerHTML+=`<div class="mc"><small>第 ${i+1} 位</small>${cdh(w[0])}</div>`;dsend({t:'mh',h:m.innerHTML});ws.push(...w)}await settle(p,ws)}
