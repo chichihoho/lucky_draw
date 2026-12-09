@@ -1197,28 +1197,31 @@ function qrSvg(text,px){const M=qrMake(text);if(!M)return'';const N=M.length,q=4
 /* 來賓連線：登記、中獎即時推送、祝福牆（以 WebRTC 直連，不經過伺服器儲存） */
 (function(){
 const q=new URLSearchParams(location.search),TXM=q.get('tx');
-const loadPeer=()=>window.Peer?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';s.onload=ok;s.onerror=()=>no(new Error('load'));document.head.appendChild(s)});
-const ICE={iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'},{urls:'stun:stun.cloudflare.com:3478'},{urls:['turn:eu-0.turn.peerjs.com:3478','turn:us-0.turn.peerjs.com:3478'],username:'peerjs',credential:'peerjsp'}],sdpSemantics:'unified-plan'};
+const RELAY='wss://wylk-relay.kuanchi165786.workers.dev';
 const rid=()=>Math.random().toString(36).slice(2,12);
-/* ---------- 傳輸層：PeerJS（正式）／BroadcastChannel（同一瀏覽器測試用，網址加 &tx=bc） ---------- */
+const relayBase=()=>TXM&&/^wss?:/.test(TXM)?TXM:RELAY;
+/* ---------- 傳輸層：WebSocket 中繼站（正式）／BroadcastChannel（同一瀏覽器測試，網址加 &tx=bc） ---------- */
 const TX={
-async host(code,h){
+async host(code,h,hk){
 if(TXM==='bc'){const ch=new BroadcastChannel('wylk-'+code),cs=new Map();ch.onmessage=e=>{const m=e.data;if(!m||m.to!=='h')return;let c=cs.get(m.f);if(!c){c={id:m.f,send:x=>ch.postMessage({to:m.f,f:'h',d:x})};cs.set(m.f,c);h.onopen(c)}if(m.d&&m.d.t==='__bye'){cs.delete(m.f);h.onclose(c)}else h.onmsg(c,m.d)};setTimeout(()=>h.state('ready'),50);return{close(){ch.close()}}}
-await loadPeer();let dead=false;const peer=new Peer('wylk-'+code,{debug:0,config:ICE});
-peer.on('open',()=>h.state('ready'));
-peer.on('connection',dc=>{const c={id:dc.peer+dc.connectionId,send:x=>{try{dc.open&&dc.send(x)}catch(e){}}};dc.on('open',()=>h.onopen(c));dc.on('data',d=>h.onmsg(c,d));dc.on('close',()=>h.onclose(c));dc.on('error',()=>h.onclose(c))});
-peer.on('disconnected',()=>{if(!dead){h.state('connecting');try{peer.reconnect()}catch(e){}}});
-peer.on('error',e=>h.state('error',e.type));
-return{close(){dead=true;try{peer.destroy()}catch(e){}}}},
+let ws,dead=false,timer,hb,cs=new Map(),fails=0;
+const getC=id=>{let c=cs.get(id);if(!c){c={id,send:x=>{try{ws&&ws.readyState===1&&ws.send(JSON.stringify({to:id,d:x}))}catch(e){}}};cs.set(id,c);h.onopen(c)}return c};
+const open=()=>{if(dead)return;h.state('connecting');let w;try{w=new WebSocket(relayBase()+'/r/'+code+'?r=h&id='+rid()+'&hk='+encodeURIComponent(hk))}catch(e){return retry('url')}ws=w;
+w.onopen=()=>{fails=0;h.state('ready');clearInterval(hb);hb=setInterval(()=>{try{w.send('ping')}catch(e){}},25000)};
+w.onmessage=e=>{if(e.data==='pong')return;let m;try{m=JSON.parse(e.data)}catch(x){return}if(!m||!m.f)return;const c=getC(m.f);if(m.d&&m.d.t==='__bye'){cs.delete(m.f);h.onclose(c)}else if(!(m.d&&m.d.t==='__hi'))h.onmsg(c,m.d)};
+w.onclose=ev=>{clearInterval(hb);cs.forEach(c=>h.onclose(c));cs.clear();if(dead)return;retry(ev.code===1006&&fails===0?'':'')};
+w.onerror=()=>{}};
+const retry=()=>{if(dead)return;fails++;h.state('error',fails>2?'relay':'');clearTimeout(timer);timer=setTimeout(open,Math.min(2000*fails,10000))};
+open();return{close(){dead=true;clearTimeout(timer);clearInterval(hb);try{ws&&ws.close()}catch(e){}}}},
 async guest(code,h){
 if(TXM==='bc'){const ch=new BroadcastChannel('wylk-'+code),fid=rid();ch.onmessage=e=>{const m=e.data;if(m&&m.to===fid)h.onmsg(m.d)};setTimeout(()=>h.onopen(),50);return{send:x=>{ch.postMessage({to:'h',f:fid,d:x});return true},close(){try{ch.postMessage({to:'h',f:fid,d:{t:'__bye'}});ch.close()}catch(e){}}}}
-let peer,conn,dead=false,timer,ct,po=false;
-const open=()=>{if(dead)return;po=false;conn=null;h.stage&&h.stage('正在連上連線服務…');clearTimeout(ct);ct=setTimeout(()=>{if(dead||(conn&&conn.open))return;let i='';try{i=conn&&conn.peerConnection?conn.peerConnection.iceConnectionState:''}catch(e){}h.onerr&&h.onerr('timeout-'+(po?'p2p'+(i?':'+i:''):'signal'));retry()},15000);try{peer=new Peer({debug:0,config:ICE})}catch(e){return retry()}
-peer.on('open',()=>{po=true;h.stage&&h.stage('已連上連線服務，正在聯絡主辦單位…');conn=peer.connect('wylk-'+code,{reliable:true,serialization:'json'});conn.on('open',()=>h.onopen());conn.on('data',d=>h.onmsg(d));conn.on('close',()=>{h.onclose();retry()});conn.on('error',()=>{})});
-peer.on('error',e=>{h.onerr&&h.onerr(e.type);retry()})};
-const retry=()=>{if(dead)return;clearTimeout(timer);clearTimeout(ct);try{peer&&peer.destroy()}catch(e){}timer=setTimeout(open,3000)};
-try{await loadPeer()}catch(e){h.onerr&&h.onerr('load');return{send:()=>false,close(){}}}
-open();return{send:x=>{try{if(conn&&conn.open){conn.send(x);return true}}catch(e){}return false},close(){dead=true;clearTimeout(timer);try{peer.destroy()}catch(e){}}}}};
+let ws,dead=false,timer,hb,ct,id=(()=>{try{let v=localStorage.getItem('wy-gid');if(!v){v=rid()+rid();localStorage.setItem('wy-gid',v)}return v}catch(e){return rid()+rid()}})().replace(/[^A-Za-z0-9]/g,'').slice(0,16);
+const open=()=>{if(dead)return;h.stage&&h.stage('正在連上連線服務…');let w;try{w=new WebSocket(relayBase()+'/r/'+code+'?r=g&id='+id)}catch(e){return retry('url')}ws=w;clearTimeout(ct);ct=setTimeout(()=>{if(w.readyState!==1){h.onerr&&h.onerr('timeout');try{w.close()}catch(e){}}},12000);
+w.onopen=()=>{clearTimeout(ct);clearInterval(hb);hb=setInterval(()=>{try{w.send('ping')}catch(e){}},25000);h.onopen()};
+w.onmessage=e=>{if(e.data==='pong')return;let m;try{m=JSON.parse(e.data)}catch(x){return}if(m&&m.t==='__hostup'){h.onopen();return}if(m&&m.t==='__nohost'){h.stage&&h.stage('已連上，等待主辦單位上線…');return}h.onmsg(m)};
+w.onclose=()=>{clearInterval(hb);clearTimeout(ct);if(dead)return;h.onclose();retry()};w.onerror=()=>{}};
+const retry=()=>{if(dead)return;clearTimeout(timer);timer=setTimeout(open,3000)};
+open();return{send:x=>{try{if(ws&&ws.readyState===1){ws.send(JSON.stringify(x));return true}}catch(e){}return false},close(){dead=true;clearTimeout(timer);clearTimeout(ct);clearInterval(hb);try{ws&&ws.close()}catch(e){}}}}};
 /* ---------- 來賓頁 ---------- */
 if(GQ){window.guestInit=function guestInit(){
 const K='wy-g-'+GQ;let st={};try{st=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
@@ -1265,7 +1268,7 @@ if(m.t==='rvk'){wins=m.wins||[];rSt();const o=document.createElement('div');o.cl
 if(m.t==='prog'){prog=m.m;rSt();return}
 if(m.t==='blok'){const e=$g('#bm');if(e){e.className='m ok';e.textContent=m.p?'已送出，等待主辦單位審核後上牆':'已送出，祝福即將出現在大螢幕！';const t=$g('#bx');if(t)t.value=''}return}
 if(m.t==='err'){const e=m.w==='bl'?$g('#bm'):$g('#gm');if(m.w!=='bl')msgR=m.m;if(e){e.className='m';e.textContent=m.m}}}
-TX.guest(GQ,{onopen(){setC(true,'已連線');send({t:'hello',cid:st.cid,k:st.k||''})},onclose(){setC(false,'連線中斷，重新連線中…')},stage(t){setC(false,t)},onerr(t){setC(false,/^timeout/.test(t)?'連不上主辦單位（'+t+'），重新嘗試中…':t==='load'?'無法載入連線元件，請確認網路':t==='peer-unavailable'?'找不到主辦單位（代碼 '+GQ+'），請確認主持人頁面已開啟且代碼一致；重新嘗試中…':'連線服務暫時無法使用（'+t+'），重新嘗試中…')},onmsg:onm}).then(c=>{conn=c});
+TX.guest(GQ,{onopen(){setC(true,'已連線');send({t:'hello',cid:st.cid,k:st.k||''})},onclose(){setC(false,'連線中斷，重新連線中…')},stage(t){setC(false,t)},onerr(t){setC(false,'連不上中繼站，請確認手機網路；重新嘗試中…')},onmsg:onm}).then(c=>{conn=c});
 }}
 /* ---------- 主持人端 ---------- */
 if(!GQ){
@@ -1298,9 +1301,9 @@ if(C.blMod==='auto'&&!hit){blShow(it);rep({t:'blok',p:0})}else{N.q.push(it);rep(
 const hd={state(s,e){N.st=s;N.err=e||'';ui();if(s==='error'){const c=N.code;clearTimeout(N.tr);N.tr=setTimeout(()=>{if(N.code===c){nStop();nSync()}},e==='unavailable-id'?6000:9000)}},
 onopen(c){c.s={cid:'',k:''};N.cs.add(c);ui()},onclose(c){N.cs.delete(c);ui()},onmsg(c,m){if(!c.s)c.s={cid:'',k:''};hmsg(c,m)}};
 function nStop(){if(N.h){try{N.h.close()}catch(e){}}N.h=null;N.code='';N.st='off';N.cs.clear();clearTimeout(N.tr)}
-function nSync(){if(DISP)return;if(XU&&(C.gnOn||C.blOn)&&!C.gnCode){C.gnCode=rnd();save()}
+function nSync(){if(DISP)return;if(XU&&(C.gnOn||C.blOn)&&!C.gnCode){C.gnCode=rnd();save()}if(XU&&C.gnCode&&!C.gnHk){C.gnHk=rnd()+rnd()+rnd();save()}
 const want=XU&&(C.gnOn||C.blOn)&&C.gnCode?C.gnCode:'';if(want===N.code&&(!want||N.h))return;nStop();if(!want)return;N.code=want;N.st='connecting';
-const code=want;TX.host(code,hd).then(h=>{if(N.code===code)N.h=h;else h.close()}).catch(e=>hd.state('error','load'))}
+const code=want;TX.host(code,hd,C.gnHk).then(h=>{if(N.code===code)N.h=h;else h.close()}).catch(e=>hd.state('error','load'))}
 const rnd=()=>{const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let r='';for(let i=0;i<6;i++)r+=a[Math.floor(Math.random()*a.length)];return r};
 function push(t,r){(C.gnReg||[]).forEach(rg=>{if(!wMatch(rg,r.w))return;N.cs.forEach(c=>{if(c.s&&c.s.k===rg.k)c.send(t==='win'?{t:'win',no:r.no,pn:r.pn,gift:r.gift,wins:winsOf(rg)}:{t:'rvk',no:r.no,wins:winsOf(rg)})})})}
 function tick(){nSync();if(N.h&&C.gnOn){if(!S){N.sent=null}else{if(N.sent===null)N.sent=S.res.map(r=>r.st);if(S.res.length<N.sent.length)N.sent=S.res.map(r=>r.st);
@@ -1319,7 +1322,7 @@ function qrShow(d){let e=document.getElementById('dq');if(!d.on){e&&e.remove();r
 /* ---------- 介面 ---------- */
 const BASE='https://luckydraw888.vercel.app/';
 const joinUrl=()=>(TXM?location.href.split('#')[0].split('?')[0]:BASE)+'?g='+(C.gnCode||'')+(TXM?'&tx='+TXM:'');
-const stT=()=>({off:'未連線',connecting:'連線中…',ready:'已就緒　目前連線 '+N.cs.size+' 支手機',error:'連線失敗（'+(N.err==='unavailable-id'?'此連線代碼已在另一個視窗使用':N.err==='load'?'無法載入連線元件，請確認網路':N.err||'未知原因')+'），自動重試中…'})[N.st]||'';
+const stT=()=>({off:'未連線',connecting:'連線中…',ready:'已就緒　目前連線 '+N.cs.size+' 支手機',error:'連線失敗（'+(N.err==='unavailable-id'?'此連線代碼已在另一個視窗使用':N.err==='relay'?'連不上中繼站，請確認電腦網路':N.err==='load'?'無法載入連線元件，請確認網路':N.err||'未知原因')+'），自動重試中…'})[N.st]||'';
 function ui(){const t=document.getElementById('nst');if(t)t.textContent=stT();const r=document.getElementById('nrg');if(r)r.textContent=(C.gnReg||[]).length;
 let b=document.getElementById('nfb');const show=V==='run'&&!DISP&&XU&&(C.gnOn||C.blOn);if(!show){b&&b.remove();return}
 if(!b){b=document.createElement('div');b.id='nfb';document.body.appendChild(b)}
