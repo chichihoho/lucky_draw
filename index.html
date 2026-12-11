@@ -213,7 +213,7 @@ body.st .evbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12p
 .pop.evl{max-width:640px;text-align:left}.pop.evl h2{text-align:center}.evs{display:flex;flex-direction:column;gap:10px;margin:10px 0}
 .evr{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--wool)}.evr.on{border-color:var(--red)}
 .evi{display:flex;flex-direction:column;gap:2px;min-width:0}.evi b{font-size:17px}.evi em{font-style:normal;font-size:11px;color:var(--red);font-weight:700}.evi small{font-size:12px;color:var(--mut)}
-.eva{display:flex;gap:6px}.eva button{font-size:13px;padding:5px 12px}.evh{font-size:12px;color:var(--mut);text-align:center;margin:4px 0}
+.eva{display:flex;gap:6px}.eva button{font-size:13px;padding:5px 12px}.evh{font-size:10px;line-height:1.6;text-align:justify;margin:4px 0}
 .hm-t,#run h1{background:linear-gradient(90deg,var(--title),var(--gold),#fff,color-mix(in srgb,var(--bg) 35%,#fff),var(--gold),#fff,var(--title));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent;text-shadow:none!important;animation:ttlflow 3s linear infinite}
 .hm-t{filter:drop-shadow(0 4px 0 var(--red-d)) drop-shadow(0 0 24px rgba(255,200,90,.4))}#run h1{filter:drop-shadow(0 3px 0 var(--red-d)) drop-shadow(0 0 16px rgba(255,200,90,.4))}
 @keyframes ttlflow{to{background-position:-200% 0}}
@@ -281,12 +281,34 @@ body.st .evrow{display:flex;align-items:center;justify-content:space-between;gap
 body.st .evnote{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:11.5px;line-height:1.6;color:var(--mut);opacity:.85;display:flex;gap:6px}body.st .evnote i{font-style:normal;flex:none;color:var(--red)}
 .fl{display:contents}.fl small{display:none}
 body.st .wr.lkb{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.fin .b.p{font-size:15px;padding:9px 22px;min-width:0;letter-spacing:.04em}
+.fin .b.p.fs{background:transparent;color:var(--btn,#1f5bd0);border:1.5px solid currentColor;box-shadow:none}.fin .b.p.fs:disabled{opacity:.45}
+.fin .b.p.fm{padding:9px 26px}
+.sm.lg.bl,body.st .sm.lg.bl{background:#2f6fdb;border-color:#2f6fdb;color:#fff}.sm.lg.bl:hover{background:#2560c4}
 .hold{position:relative;overflow:hidden;font-weight:700;font-size:14px;padding:7px 20px;border-radius:10px;border:1.5px solid #d62828;background:transparent;color:#d62828;transition:transform .2s;user-select:none;-webkit-user-select:none;touch-action:none;-webkit-touch-callout:none;cursor:pointer}
 .hold .hf{position:absolute;inset:0;background:#d62828;transform:scaleX(0);transform-origin:left;transition:transform .22s ease-out;pointer-events:none}
 .hold span{position:relative;transition:color .22s}
 .hold.holding{transform:scale(.95)}.hold.holding .hf{transform:scaleX(1);transition:transform 1.2s linear}.hold.holding span{color:#fff;transition:color 1.2s cubic-bezier(.8,0,1,1)}
 .hold.done{transform:none;animation:holdb .45s ease}.hold.done .hf{transform:scaleX(1);transition:none}.hold.done span{color:#fff}
 @keyframes holdb{0%{transform:scale(.95)}45%{transform:scale(1.1)}100%{transform:scale(1)}}
+body.st .hold:hover:not(:disabled),body.st .hold:focus{background:transparent}
+
+/* 彈出視窗（與來賓頁一致） */
+.ov .pop:not(.w){max-width:min(92vw,440px);padding:24px 22px 20px;border:1.5px solid color-mix(in srgb,var(--gold) 80%,var(--line));border-radius:16px;box-shadow:inset 0 0 0 5px var(--card),inset 0 0 0 6.5px color-mix(in srgb,var(--gold) 70%,transparent),0 24px 50px -12px rgba(0,0,0,.55);animation:none}
+.ov .pop.evl,.ov .pop.helpw,.ov .pop.bqp{max-width:min(94vw,980px)}
+.ov .pop:not(.w) h2{display:block;font:700 19px/1.4 "Noto Serif TC",serif;letter-spacing:.14em;text-indent:.14em;color:var(--btn,var(--red-d));margin:0 0 10px;text-align:center}
+.ov .pop:not(.w) h2::before{display:none}
+body.st .ov .pop:not(.w) h2{font-family:"Noto Sans TC",system-ui,sans-serif;letter-spacing:.08em;text-indent:.08em}
+.ov .pop.s>p{font-size:15px!important;line-height:1.75}
+.ov .pop.s>p.bl2,.ov .pop small.bl2{font-size:12px!important;line-height:1.7!important;text-align:justify!important}
+.ov .pop:not(.w) .rw{gap:8px;margin-top:18px;flex-wrap:nowrap}
+.ov .pop:not(.w) .rw .b{flex:0 0 auto;min-width:96px;height:38px;padding:0 26px;border-radius:10px;font:500 15px/1 "Noto Sans TC",system-ui,sans-serif;letter-spacing:.12em;text-indent:.12em;box-shadow:none;border:1px solid var(--btn,var(--red-d));background:var(--btn,var(--red-d));color:#fff;white-space:nowrap}
+.ov .pop:not(.w) .rw .b.alt{background:transparent;border-color:var(--line);color:var(--ink)}
+body.st.dk .ov .pop:not(.w) .rw .b:not(.alt){color:#1a1000}
+.ov .pop .bl2{color:#1d5fd1}body.st.dk .ov .pop .bl2{color:#8ab4ff}body:not(.st) .ov .pop .bl2{color:var(--btn)}
+.ov .pop .rd{display:block;color:#d62828;font-weight:700;text-align:center;margin:0 0 8px}
+.ov .pop:not(.w) .rw.rc{flex-direction:column;align-items:stretch;width:min(100%,300px);margin:18px auto 0}.ov .pop:not(.w) .rw.rc .b{width:100%;flex:none}
+.ov .pop:not(.w) .rw.q2{margin-top:8px}.ov .pop:not(.w) .rw.q2 .b{min-width:140px}
 @media(max-width:760px){
  body.st .gbar{position:static;justify-content:flex-end;margin:0 0 6px;padding-right:2px}
  body.st .sh0{padding-top:14px}body.st .sh0 h1{font-size:24px}
@@ -402,12 +424,54 @@ body.rn.cp::before,body.rn.cp::after{display:none!important}
 .field .ddb,.field .ddb .ddt{text-align:left!important}.field .ddb{justify-content:flex-start}.field .ddb .ddt{flex:1}.ddp .ddo{justify-content:flex-start;text-align:left}
 .field .ddb{padding-left:22px!important;padding-right:18px!important}
 
-#nfb{position:fixed;left:50%;transform:translateX(-50%);bottom:10px;z-index:90;display:flex;gap:6px}
-#nfb button{font-size:11px;padding:3px 11px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid color-mix(in srgb,var(--gold) 70%,transparent);color:var(--gold-l);cursor:pointer}
-#nfb button:hover{background:rgba(255,255,255,.25)}#nfb i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#f5b02e;margin-right:6px}#nfb i.on{background:#3ddc84}
+#nfb{position:fixed;left:50%;transform:translateX(-50%);bottom:10px;z-index:90;display:flex}
+#nfb .cap{display:inline-flex;align-items:stretch;border:1px solid color-mix(in srgb,var(--gold) 70%,transparent);border-radius:999px;overflow:hidden;background:rgba(0,0,0,.28)}
+#nfb .cap button{font-size:12px;padding:4px 15px;background:transparent;border:0;color:var(--gold-l);cursor:pointer;display:flex;align-items:center;white-space:nowrap}
+#nfb .cap button+button{border-left:1px solid color-mix(in srgb,var(--gold) 45%,transparent)}
+#nfb .cap button:hover{background:rgba(255,255,255,.2)}
+#nfb .cap button.has{background:#f5b02e;color:#3a2600;font-weight:700;animation:capp 1.8s ease-in-out infinite}
+@keyframes capp{50%{box-shadow:inset 0 0 0 99px rgba(255,255,255,.25)}}
+#nfb i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#f5b02e;margin-right:6px}#nfb i.on{background:#3ddc84}
+body.bqdr #nfb{left:calc(50% - 170px)}
+#bqd{position:fixed;z-index:96;display:flex;flex-direction:column;background:var(--card,#fff8ea);color:var(--ink,#3a1410);border:1px solid var(--gold,#c9a24b);box-shadow:0 8px 28px rgba(0,0,0,.35);font:14px "Noto Sans TC",sans-serif;box-sizing:border-box}
+#bqd.bq-dr{top:0;right:0;bottom:0;width:340px;border-width:0 0 0 1px;animation:bqin .22s ease}
+@keyframes bqin{from{transform:translateX(100%)}}
+#bqd.bq-fl{right:24px;bottom:54px;width:360px;height:440px;min-width:280px;min-height:220px;border-radius:14px;resize:both;overflow:hidden;opacity:.8;transition:opacity .2s}
+#bqd.bq-fl:hover,#bqd.bq-fl:focus-within{opacity:1}
+#bqd.bq-wn{inset:0;width:auto;border:0;box-shadow:none}
+#bqd .bh{display:flex;align-items:center;gap:6px;padding:9px 10px 9px 14px;border-bottom:1px solid var(--line,#ddd);flex:none}
+#bqd.bq-fl .bh{cursor:move}
+#bqd .bh b{font-size:16px;flex:1;letter-spacing:.06em}#bqd .bh b small{font-size:12px;font-weight:400;color:var(--mut,#777);margin-left:6px;letter-spacing:0}
+#bqd .bh button,#bqd .bm button{font:inherit;font-size:12px;padding:3px 9px;border-radius:7px;border:1px solid var(--line,#ccc);background:transparent;color:inherit;cursor:pointer}
+#bqd .bm{display:flex;gap:4px;padding:7px 12px;border-bottom:1px solid var(--line,#ddd);flex:none;align-items:center}
+#bqd .bm span{font-size:12px;color:var(--mut,#777);margin-right:4px}
+#bqd .bm button.on{background:var(--btn,#1d5fd1);color:#fff;border-color:transparent}
+#bqd .bl3{flex:1;overflow:auto;padding:8px 12px}
+#bqd .bc{padding:9px 10px;border:1px solid var(--line,#ddd);border-radius:10px;margin:0 0 8px}
+#bqd .bc .bn2{font-size:12px;color:var(--mut,#777);overflow-wrap:anywhere}
+#bqd .bc .bx2{margin:3px 0 8px;line-height:1.5;overflow-wrap:anywhere;font-size:15px}
+#bqd .bc .bb{display:flex;gap:6px}
+#bqd .bc .bb button{flex:1;padding:5px 0;border-radius:8px;border:1px solid var(--gold,#ccc);background:transparent;color:inherit;cursor:pointer;font:inherit}
+#bqd .bc .bb button:first-child{background:var(--btn,#1d5fd1);color:#fff;border-color:transparent}
+#bqd .bf{display:flex;gap:6px;padding:9px 12px;border-top:1px solid var(--line,#ddd);flex:none}
+#bqd .bf button{flex:1;padding:7px 0;border-radius:9px;border:1px solid var(--gold,#ccc);background:transparent;color:inherit;cursor:pointer;font:inherit}
+#bqd .bf button:first-child{background:var(--btn,#1d5fd1);color:#fff;border-color:transparent}
+#bqd .bqe{padding:22px 8px;text-align:center;color:var(--mut,#777)}
+#bqd.bq-dr.bq-cl{width:44px}#bqd.bq-cl>:not(.bt0){display:none}
+#bqd .bt0{display:none;writing-mode:vertical-rl;margin:auto;font-size:14px;cursor:pointer;background:none;border:0;color:inherit;padding:14px 0;letter-spacing:.2em}
+#bqd.bq-cl .bt0{display:block}#bqd.bq-cl .bt0.has{color:#d97706;font-weight:700}
 #bw{position:fixed;inset:0;z-index:60;pointer-events:none;overflow:hidden}
 .bwi{position:absolute;width:max-content;max-width:min(30vw,560px);white-space:normal;text-align:left;font:600 clamp(18px,2.3vw,34px)/1.4 "Noto Sans TC",sans-serif;color:#fff;background:rgba(28,6,12,.62);border:2px solid color-mix(in srgb,var(--gold,#e8c36a) 75%,transparent);border-radius:20px;padding:12px 24px 14px;text-shadow:0 1px 3px rgba(0,0,0,.6);backdrop-filter:blur(3px)}
-#dq{position:fixed;left:18px;bottom:18px;z-index:70;background:#fff;border-radius:14px;padding:8px 8px 6px;text-align:center;box-shadow:0 6px 22px rgba(0,0,0,.4);color:#7a0a1c;font:700 13px "Noto Sans TC",sans-serif}#dq svg{display:block;border-radius:8px}
+.qrc{--u:1vw;position:fixed;z-index:70;box-sizing:border-box;width:calc(var(--qs)*var(--u));padding:calc(.55*var(--u));text-align:center;font-family:"Noto Sans TC",sans-serif;font-weight:700;font-size:max(11px,calc(var(--qs)*.075*var(--u)));line-height:1.35;color:#7a0a1c;background:#fff}
+.qpvi .qrc{--u:1cqw;position:absolute;font-size:max(5px,calc(var(--qs)*.075*var(--u)))}
+.qrc.qd{background:rgba(20,12,12,.78);color:#f7e7b0}.qrc.qn{background:transparent;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.8)}
+.qrc .qb{background:#fff;border-radius:calc(.5*var(--u));padding:calc(.4*var(--u))}.qrc .qb svg{display:block;width:100%!important;height:auto!important}
+.qrc .q1{font-size:1.15em;margin:0 0 .3em}.qrc .q1.qb2{margin:.35em 0 0}.qrc .q2{margin:.35em 0 0}.qrc .q3{font-size:.7em;font-weight:400;margin:.25em 0 0;word-break:break-all;opacity:.9}
+.qpv{container-type:inline-size;position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:linear-gradient(135deg,#3a0d16,#7a1c2a);border:1px solid var(--line)}
+.qpvi{position:absolute;inset:0}.qpv .ql{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:rgba(255,255,255,.28);font-size:max(10px,3cqw);font-weight:700;letter-spacing:.2em;white-space:nowrap}
+.qg9{display:grid;grid-template-columns:repeat(3,34px);gap:4px}.qg9 button{height:26px;border:1px solid var(--line);border-radius:6px;background:transparent;cursor:pointer;padding:0}.qg9 button.on{background:var(--btn,#1d5fd1);border-color:transparent}
+.qgr{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}@media(max-width:760px){.qgr{grid-template-columns:1fr}}
+.qgr>div:first-child{position:sticky;top:12px}.qgr .rl{display:flex;justify-content:space-between;align-items:baseline}.qgr .qs{display:flex;flex-direction:column;gap:10px}.qgr .qs label{display:flex;flex-direction:column;gap:4px}.qgr input[type=range]{width:100%}
 .xin{}b[data-n]:not([data-n="0"]){color:#1a7a3a}body.st.dk b[data-n]:not([data-n="0"]){color:#5fd68a}
 .bqi{display:grid;grid-template-columns:minmax(70px,.9fr) minmax(60px,.7fr) minmax(0,3fr) auto;gap:12px;align-items:center;padding:9px 12px;border-bottom:1px solid var(--line,#ddd)}.bqi .bl,.bqi .bn{font-size:14px;color:var(--mut,#777);overflow-wrap:anywhere}.bqi .bx{overflow-wrap:anywhere;line-height:1.5}.bqi .ba{display:flex;gap:6px;flex:none}.bqi button{padding:5px 12px;border-radius:8px;border:1px solid var(--gold,#ccc);background:var(--card,#fff);color:var(--ink,#222);cursor:pointer}.bqe{padding:22px;text-align:center;opacity:.6}.bql{max-height:62vh;overflow:auto;margin:10px 0 4px;border-top:1px solid var(--line,#ddd)}#dbq{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:80;width:min(980px,92vw);background:var(--card,#fff);color:var(--ink,#222);border-radius:16px;padding:18px 22px;box-shadow:0 20px 60px rgba(0,0,0,.5);text-align:left}#dbq .bqi{grid-template-columns:minmax(70px,.9fr) minmax(60px,.7fr) minmax(0,3fr)}#dbq h2{margin:0;font-size:22px}
 /* 索引卡分頁 */
@@ -422,8 +486,8 @@ body.st.xy #dsc{display:none}
 .xcd+.xcd{margin-top:14px}
 
 /* 祝福牆畫面 */
-#wl{display:none;flex:1;min-height:0;flex-direction:column;justify-content:space-evenly;margin:0 -28px;width:calc(100% + 56px);padding-bottom:84px}
-body.bwv #wl{display:flex}body.bwv #run .stage,body.bwv #run .tabs{display:none}
+#bwl{display:none;flex:1;min-height:0;flex-direction:column;justify-content:space-evenly;margin:0 -28px;width:calc(100% + 56px);padding-bottom:84px}
+body.bwv #bwl{display:flex}body.bwv #run .stage,body.bwv #run .tabs{display:none}
 #wdk{position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.52));opacity:0;transition:opacity .6s}body.bwv #wdk{opacity:1}
 .cwr{overflow:hidden;white-space:nowrap;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
 .cwt{display:inline-flex;width:max-content;will-change:transform}
@@ -455,7 +519,7 @@ body.st .blbar .hold,body.st .blbar .hold:hover:not(:disabled){padding:5px 12px!
 const $=s=>document.querySelector(s),sl=ms=>new Promise(r=>setTimeout(r,ms)),CN='一二三四五六七八九十',LS='wy-lot1',DK='wy-lot-design';
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const CATS=['禮品獎','現金獎','驚喜獎','僅抽號碼'],mk=()=>({name:'抽獎',cat:'禮品獎',count:3,mode:'gen',pm:'once',prov:true,num:true,prizes:[]});
-const DC={an:true,ab:true,vd:false,inv:'skip',rep:false,mode:'table',roster:[],tables:100,seats:10,total:1000,excl:'',abs:'skip',ord:'asc',bonus:true,free:true,auto:true,autoN:true,remind:true,remT:30,indep:false,snd:true,gnOn:false,gnCode:'',gnNick:true,gnVib:true,gnSnd:true,gnSk:'fanfare',gnProg:true,gnMulti:true,gnLim:false,gnReg:[],blOn:false,blMod:'auto',blNick:true,blMax:30,blGap:30,blCap:3,blWait:10,blKw:'',blWhen:'wall',gnWel:'登記您的號碼，參與即時互動！',gnTtl:'來賓即時互動',gnEye:'2026年終尾牙',blSz:'m',blSp:'m',blMode:'dm',blLbl:true,blLog:[]};
+const DC={an:true,ab:true,vd:false,inv:'skip',rep:false,mode:'table',roster:[],tables:100,seats:10,total:1000,excl:'',abs:'skip',ord:'asc',bonus:true,free:true,auto:true,autoN:true,remind:true,remT:30,indep:false,snd:true,gnOn:false,gnCode:'',gnNick:true,gnVib:true,gnSnd:true,gnSk:'fanfare',gnProg:true,gnMulti:true,gnLim:false,gnReg:[],blOn:false,blMod:'auto',blNick:true,blMax:30,blGap:30,blCap:3,blWait:10,blKw:'',blWhen:'wall',gnWel:'登記您的號碼，參與即時互動！',gnTtl:'來賓即時互動',gnEye:'2026年終尾牙',blSz:'m',blSp:'m',blMode:'dm',blLbl:true,blLog:[],qrPos:'bl',qrSz:13,qrMg:1.4,qrT1:'來賓互動',qrTp:'n',qrT2:'掃碼登記・送祝福',qrBg:'w',qrRd:'m',qrSh:true,qrUrl:false,qrOp:100,qrShow:true};
 let C={...DC},ST=[mk()],VO={R:0,P:0},S=null,PV=null,V='home',busy=0,LO=false,MSG=null,UL=false,SNAP='';
 const cl=(v,a,b)=>Math.max(a,Math.min(b,Math.round(+v)||a));
 const op=(a,v)=>a.map(x=>`<option value="${x[0]}"${x[0]==v?' selected':''}>${x[1]}</option>`).join('');
@@ -582,12 +646,12 @@ if(p.tgt!=null&&FXR&&fxpx&&FXP==='build'&&p.vy>0&&p.y>=p.tgt){p.y=p.tgt;p.rest=1
 if(p.tgt==null&&(p.im||p.k==='o')&&FXR&&fxpx&&FXP==='build'&&p.vy>0){const hw=p.sz*(p.asp||1)*.27,b0=Math.max(0,Math.floor((p.x-hw)/FXB)),b1=Math.min(FXH.length-1,Math.floor((p.x+hw)/FXB));let m=0;for(let i=b0;i<=b1;i++)m=Math.max(m,FXH[i]||0);const bot=p.y+p.sz*.36;if(bot>=cv.height-m){if(m>cv.height*1.02)return false;p.y=cv.height-m-p.sz*.36;p.rest=1;if(p.k==='g'){p.r=(Math.random()-.5)*2.4;p.sy=.88+Math.random()*.24}else if(p.im){p.r=p.k==='b'?Math.random()*6.28:(Math.random()-.5)*(p.k==='d'?3.2:3);p.sy=.9+Math.random()*.2}else{p.r=(Math.random()-.5)*6.28;p.fr=[2,3,4,3,2,4,1,5][Math.random()*8|0]}fxDraw(fxpx,p);FXS.push(p);const top=m+p.sz*.34;for(let i=b0;i<=b1;i++)FXH[i]=Math.max(FXH[i]||0,top);return false}}
 return p.y<cv.height+160&&p.x>-300&&p.x<cv.width+300&&p.l<(FXR?2000:300)});
 pts.forEach(p=>{if(p.l>0)fxDraw(p.k==='c'?cx:LX,p)});raf=(pts.length||FXR)?requestAnimationFrame(fr):0}
-const rsz=()=>{$('#run').style.transform=`translate(-50%,-50%) scale(${Math.min(innerWidth/1920,innerHeight/1080)})`};
+const rsz=()=>{const d=document.body.classList.contains('bqdr')?340:0;$('#run').style.transform=`translate(calc(-50% - ${d/2}px),-50%) scale(${Math.min((innerWidth-d)/1920,innerHeight/1080)})`};
 const sz=()=>{cv.width=innerWidth;cv.height=innerHeight};sz();addEventListener('resize',()=>{sz();rsz()});
 /* 名單與規則 */
 const pvOf=si=>si>=0&&ST[si]?(typeof ST[si].prov==='boolean'?ST[si].prov:C.prov!==false):true;
-function repWarn(c){if(!c.checked)return;M(`<div class="pop s" style="text-align:center;max-width:460px"><h2>⚠ 已開啟「允許重複得獎」！</h2><p style="text-align:left;line-height:1.8;margin:6px 0">得獎者抽出後會放回名單，同一位來賓可能在同一個獎項中被重複抽出，也可能在不同獎項中重複得獎。</p><p style="text-align:left;line-height:1.8;margin:6px 0">此外，「已抽出座位號後續不再得獎」、「已抽出尾數號後續不再得獎」等選項將無法使用。</p><p style="text-align:left;line-height:1.8;margin:6px 0 16px;color:#b42318;font-weight:700">如不希望同一人重複得獎，請取消勾選此選項。</p><div class="rw"><button class="b p" onclick="M()">我知道了</button></div></div>`)}
-function indepWarn(c){if(!c.checked)return;M(`<div class="pop s" style="text-align:center;max-width:460px"><h2>⚠ 已開啟「各階段抽獎名單獨立」！</h2><p style="text-align:left;line-height:1.8;margin:6px 0">務必設定各階段的抽獎名單。請再次回到「獎項設定」，在每個階段的「抽獎名單」選單中，選擇名單來源：延續自前一階段、本階段獨立，或延續自第n階段等。</p><p style="text-align:left;line-height:1.8;margin:6px 0 16px;color:#b42318;font-weight:700">如沒有設定，每個階段預設都是「本階段獨立」，同一位來賓可能在不同階段重複得獎！</p><div class="rw"><button class="b p" onclick="M()">我知道了</button></div></div>`)}
+function repWarn(c){if(!c.checked)return;M(`<div class="pop s" style="text-align:center;max-width:460px"><h2>已啟用「允許重複得獎」</h2><p style="text-align:left;line-height:1.8;margin:6px 0">得獎者抽出後會放回名單，同一位來賓可能在同一個獎項中被重複抽出，也可能在不同獎項中重複得獎。此外，「已抽出座位號後續不再得獎」、「已抽出尾數號後續不再得獎」等選項將無法使用。</p><p style="text-align:center;line-height:1.8;margin:6px 0 16px;color:#d62828;font-weight:700">如不希望同一人重複得獎，請取消勾選此選項！</p><div class="rw"><button class="b p" onclick="M()">我知道了</button></div></div>`)}
+function indepWarn(c){if(!c.checked)return;M(`<div class="pop s" style="text-align:center;max-width:460px"><h2>已啟用「各階段抽獎名單獨立」</h2><p style="text-align:left;line-height:1.8;margin:6px 0">請再次回到「獎項設定」，在每個階段的「抽獎名單」選單中，選擇名單來源：延續自前一階段、本階段獨立，或延續自第n階段等。</p><p style="text-align:center;line-height:1.8;margin:6px 0 16px;color:#d62828;font-weight:700">如無進行設定，同一人可能在不同階段重複得獎！</p><div class="rw"><button class="b p" onclick="M()">我知道了</button></div></div>`)}
 function remDis(c){const s=document.querySelector('[data-k="C.remT"]');if(s)s.disabled=!c.checked}
 function grpOf(si){if(!C.indep||si<=0||!ST[si])return 0;const v=ST[si].src;if(v==='own')return si;const m=/^s(\d+)$/.exec(v||'');const k=m?+m[1]-1:si-1;return grpOf(k>=0&&k<si?k:si-1)}
 function gsw(p){if(!S||!C.indep||!p||p.si<0)return;if(S.gcur==null)S.gcur=0;const g=grpOf(p.si);if(g===S.gcur)return;S.gs=S.gs||{};S.gs[S.gcur]={pool:S.pool,seat:S.seat,dig:S.dig,segG:S.segG,segT:S.segT,segD:S.segD};const t=S.gs[g]||{pool:full(),seat:seats(),dig:digs(),segG:false,segT:false,segD:false};delete S.gs[g];Object.assign(S,t);S.gcur=g}
@@ -642,7 +706,7 @@ let x=G.find(y=>y.name===last);if(!x){if(G.length>=10){cut++;return}G.push(x={na
 x.l.push({idx,o:v.o!==''&&isFinite(+v.o)?+v.o:Infinity,no:[...v.no].slice(0,4).join(''),name:[...v.name].slice(0,20).join(''),gift:[...v.gift].slice(0,10).join(''),per:cl(parseInt(v.p),1,10)})});
 if(!G.length)return toast('匯入失敗：沒有可用的獎項資料');
 const ns=G.map(x=>{x.l.sort((a,b)=>a.o-b.o||a.idx-b.idx);if(x.l.length>50){cut+=x.l.length-50;x.l.length=50}const l=x.l.map(q=>({no:q.no,name:q.name,gift:q.gift,per:q.per}));return{...mk(),name:[...x.name].slice(0,4).join(''),count:l.length,prizes:l}});
-if(!await ask('匯入將取代目前所有獎項設定，是否繼續？'))return;
+if(!await ask('<span class="rd">目前的設定將被取代！</span>匯入內容將取代目前所有獎項設定，是否繼續？','確定','取消',0,'注意'))return;
 ST=ns;fix();save();setView();toast(`已匯入 ${ns.length} 個階段、${ns.reduce((a,s)=>a+s.prizes.length,0)} 個獎項`+(cut?`，超出上限者已略過 ${cut} 筆`:''))})}
 function vR(){if(C.mode==='csv'){const R=C.roster;return R.length?`<div class="vs">共 ${R.length} 位</div><table class="vtb"><tr><th>#</th><th>單位</th><th>大名</th></tr>${R.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.u)}</td><td>${esc(r.n)}</td></tr>`).join('')}</table>`:'<div class="vs">尚未匯入名單</div>'}
 const E=new Set(full());
@@ -660,7 +724,7 @@ function holdBind(b,txt,go){if(!b)return;let t=0;const sp=b.querySelector('span'
 st=()=>{if(b.classList.contains('done'))return;b.classList.add('holding');clearTimeout(t);t=setTimeout(fin,1200)},cn=()=>{if(b.classList.contains('done'))return;clearTimeout(t);b.classList.remove('holding')};
 b.onpointerdown=e=>{e.preventDefault();st()};b.onpointerup=b.onpointerleave=b.onpointercancel=cn;b.oncontextmenu=e=>e.preventDefault();
 b.onkeydown=e=>{if(e.key==='Enter'&&!e.repeat){e.preventDefault();st()}};b.onkeyup=cn;b.onblur=cn}
-function holdInit(){holdBind($('#ulb'),'已解鎖 ✓',()=>{UL=true;SNAP=JSON.stringify({C,ST});setView()});holdBind($('#clb'),'已刪除 ✓',clr);document.querySelectorAll('[data-hold]').forEach(b=>holdBind(b,'已清除 ✓',()=>xClr0(b.dataset.hold)))}function setView(){fix();const NP=ST.some(s=>s.num!==false),AU=ST.some(sAuto),MAN=NP&&!AU,MS=ST.map((q,i)=>sMan(q)?'第'+CN[i]+'階段':'').filter(Boolean);const T=C.mode==='table',bd=exBad(),LK=!!S&&S.res.length>0&&!UL;const nm={};ST.forEach(s=>s.prizes.forEach(p=>{const k=p.no.trim();if(k)nm[k]=(nm[k]||0)+1}));const dn=Object.values(nm).filter(v=>v>1).reduce((a,b)=>a+b,0),w=[...(dn?[`注意：有${dn}個獎項編號重複登錄，請再次確認獎項填入是否無誤！`]:[]),...(C.rep?['注意：「允許重複得獎」功能已開啟！已得獎者後續獎項有可能會重複抽出！']:[]),...(ST.some(s=>s.mode==='table')&&!seats().length?['注意：座位號已全部被排除，桌獎抽法無法抽出！']:[]),...(ST.some(s=>s.mode==='tail')&&!digs().length?['注意：尾數 0～9 已全部被排除，尾數抽法無法抽出！']:[]),...chk(),...wr()];
+function holdInit(){holdBind($('#ulb'),'已解鎖 ✓',()=>{UL=true;SNAP=JSON.stringify({C,ST});setView()});holdBind($('#clb'),'已刪除 ✓',clr);document.querySelectorAll('[data-hold]').forEach(b=>{b._hb=1;holdBind(b,'已刪除 ✓',()=>xClr0(b.dataset.hold))})}function setView(){fix();const NP=ST.some(s=>s.num!==false),AU=ST.some(sAuto),MAN=NP&&!AU,MS=ST.map((q,i)=>sMan(q)?'第'+CN[i]+'階段':'').filter(Boolean);const T=C.mode==='table',bd=exBad(),LK=!!S&&S.res.length>0&&!UL;const nm={};ST.forEach(s=>s.prizes.forEach(p=>{const k=p.no.trim();if(k)nm[k]=(nm[k]||0)+1}));const dn=Object.values(nm).filter(v=>v>1).reduce((a,b)=>a+b,0),w=[...(dn?[`注意：有${dn}個獎項編號重複登錄，請再次確認獎項填入是否無誤！`]:[]),...(C.rep?['注意：「允許重複得獎」功能已開啟！已得獎者後續獎項有可能會重複抽出！']:[]),...(ST.some(s=>s.mode==='table')&&!seats().length?['注意：座位號已全部被排除，桌獎抽法無法抽出！']:[]),...(ST.some(s=>s.mode==='tail')&&!digs().length?['注意：尾數 0～9 已全部被排除，尾數抽法無法抽出！']:[]),...chk(),...wr()];
 $('#app').innerHTML=`<div class="sh0"><button class="thm" onclick="stTheme()" title="切換白底／黑底" aria-label="切換白底／黑底"><span class="ti">${stDk()?`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>`:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>`}</span></button><div class="gbar"><button class="gset hlp" onclick="helpOpen(0)">使用說明</button><button class="gset" id="gs" onclick="gClick()">${gChipH()}</button></div><div class="bkw"><button class="bk" onclick="V='home';render()">← 回首頁</button></div><h1>活動設定</h1><div class="evblk"><div class="evrow"><span>目前活動：<b>${esc(evInfo(IDX.act).name)}</b></span><span class="evbt"><button class="sm" onclick="evRen(IDX.act)">重新命名</button><button class="sm" onclick="evList()">切換活動</button></span></div><div class="evnote"><i>ⓘ</i>設定會自動記憶在此瀏覽器，建議連結Google登入同步進度，設定完成後可匯出設定，以避免不同瀏覽器切換遺失資料！</div></div></div><div class="wrap">${XU?xTabs():''}${S&&S.res.length?(UL?'<div class="wr">⚠ 已解鎖修改：變更不會影響目前進度，需按「套用設定並重新開始」才會生效（會清空抽獎結果）；若按「繼續抽獎」則放棄這些修改。</div>':'<div class="wr lkb"><span>⚠注意：目前已有抽獎進度，名單與獎項設定已鎖定，避免與進度不一致。</span><button class="hold" id="ulb" title="長按約 1.2 秒解鎖"><i class="hf"></i><span>解鎖修改</span></button></div>'):''}
 <div class="card lk"><h2>抽獎名單</h2><div class="g"><label>名單模式${SE('C.mode',[['table','抽多少桌'],['num','抽多少人'],['csv','匯入csv檔']],C.mode,'data-r=1')}</label>
 ${T?`<label>桌數${I('C.tables',C.tables,'number','min=1 max=150')}</label><label>每桌人數${I('C.seats',C.seats,'number','min=1 max=12')}</label>`:C.mode==='csv'?`<label>名單檔案<span class="fl"><button class="sm" onclick="impR()">匯入csv檔</button><em>${C.roster.length?'已匯入 '+C.roster.length+' 位':'尚未匯入'}</em></span></label>`:`<label>總人數${I('C.total',C.total,'number','min=1 max=1500')}</label>`}</div>
@@ -683,14 +747,14 @@ ${s.prizes.map((p,j)=>{const b=`ST.${i}.prizes.${j}.`;return`<div class="pr"><sp
 <label class="ck">${CK('C.snd',C.snd)} 允許抽獎音效</label><label class="ck">${CK('C.bonus',C.bonus)} 允許新增加碼</label><label class="ck">${CK('C.free',C.free,'data-r=1')} 允許臨時變動（可自由更改抽獎順序）</label><label class="ck">${CK('C.rep',C.rep,'data-r=1 onchange="repWarn(this)"')} 允許重複得獎（得獎者抽出後放回名單）</label><label class="ck">${CK('C.indep',C.indep,'data-r=1 onchange="indepWarn(this)"')} 各階段抽獎名單獨立</label>
 ${T&&ST.length>=2&&ST[0].mode==='table'&&ST[1].mode==='gen'?`<label class="ck">${CK('C.auto',C.auto&&!C.rep,C.rep?'data-r=1 disabled title="已開啟「允許重複得獎」，此選項無法使用"':'data-r=1')} 已抽出座位號後續不再得獎</label>`:''}${C.mode==='num'&&ST.some((s,i)=>s.mode==='tail'&&ST.slice(i+1).some(q=>q.mode==='gen'))?`<label class="ck">${CK('C.autoN',C.autoN&&!C.rep,C.rep?'data-r=1 disabled title="已開啟「允許重複得獎」，此選項無法使用"':'data-r=1')} 已抽出尾數號後續不再得獎</label>`:''}</div>
 ${w.map(x=>`<div class="wr">⚠ ${x}</div>`).join('')}
-<div class="rw ixr"><button class="sm lg" onclick="im1()">匯入設定</button><button class="sm lg" onclick="ex1()">匯出設定</button><button class="hold" id="clb" ${S&&S.res.length?'disabled title="已開始抽獎，無法清除設定"':'title="長按約 1.2 秒清除所有設定"'}><i class="hf"></i><span>清除所有設定</span></button></div>
+<div class="rw ixr"><button class="sm lg bl" onclick="prev()" title="彩排模式：僅預覽執行畫面，結束後不記錄中獎名單">彩排試玩</button><button class="sm lg" onclick="im1()">匯入設定</button><button class="sm lg" onclick="ex1()">匯出設定</button><button class="hold" id="clb" ${S&&S.res.length?'disabled title="已開始抽獎，無法清除設定"':'title="長按約 1.2 秒清除所有設定"'}><i class="hf"></i><span>清除所有設定</span></button></div>
 <div class="card" id="dsc"></div>
-<div class="fin"><div class="rw">${S?'<button class="b p" onclick="rst()">套用修改並重新開始</button><button class="b p" onclick="stApply()" '+(UL?'':'disabled title="請先按「解鎖修改」"')+'>套用修改並繼續抽獎</button>':''}<button class="b p alt" onclick="prev()" title="彩排模式：僅預覽執行畫面，結束後不記錄中獎名單">彩排試玩</button><button class="b p" onclick="st0()">${S?'不修改繼續抽獎':'開始執行抽獎'}</button></div><div class="lts" id="lts">${ltsT()}</div></div></div>`;if(LK)document.querySelectorAll('#app .lk input,#app .lk select,#app .lk textarea,#app .lk button:not(.nv),#app button.lk').forEach(e=>e.disabled=true);holdInit();dsBind();xApply()}
+<div class="fin"><div class="rw">${S?'<button class="b p fs" onclick="rst()">套用修改並重新開始</button><button class="b p fs" onclick="stApply()" '+(UL?'':'disabled title="請先按「解鎖修改」"')+'>套用修改並繼續抽獎</button>':''}<button class="b p fm" onclick="st0()">${S?'不修改繼續抽獎':'開始執行抽獎'}</button></div><div class="lts" id="lts">${ltsT()}</div></div></div>`;if(LK)document.querySelectorAll('#app .lk input,#app .lk select,#app .lk textarea,#app .lk button:not(.nv),#app button.lk').forEach(e=>e.disabled=true);holdInit();dsBind();xApply()}
 /* 進階功能：推薦碼解鎖、來賓通知與即時祝福設定 */
 const XH='ro3fkjkvei',xh=(s,seed=7)=>{let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(let i=0,c;i<s.length;i++){c=s.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return(4294967296*(2097151&h2)+(h1>>>0)).toString(36)};
 let XU=false,XT='sys',XBAD=0,XLK=0;try{XU=localStorage.getItem('wy-xu')===XH}catch(e){}
-function advOpen(){if(XU){M(`<div class="pop s" style="text-align:center;max-width:520px"><h2>進階功能已解鎖</h2><p style="line-height:1.8;margin:6px 0 16px;text-wrap:balance">您已可完整使用進階功能，<br>請至活動設定進行設定。</p><div class="rw"><button class="b p" id="xo">前往活動設定</button><button class="b p alt" id="xl">重新鎖定</button><button class="b p alt" id="xc">關閉</button></div></div>`);$('#xo').onclick=()=>{M();V='set';render()};$('#xl').onclick=()=>{XU=false;XT='sys';try{localStorage.removeItem('wy-xu')}catch(e){}M();toast('已鎖定進階功能');render()};$('#xc').onclick=()=>M();return}
-M(`<div class="pop s" style="text-align:center;max-width:420px"><h2>進階版本</h2><p style="line-height:1.8;margin:6px 0 12px">請輸入驗證碼，以解鎖進階功能</p><input id="xi" type="password" inputmode="numeric" autocomplete="off" maxlength="20" placeholder="驗 證 碼" style="width:100%;font-size:18px;padding:10px 12px;margin:0 0 6px;text-align:center"><div id="xm" style="min-height:22px;color:#d62828;font-size:14px"></div><div class="rw"><button class="b p" id="xk">解鎖</button><button class="b p alt" id="xc">取消</button></div></div>`);
+function advOpen(){if(XU){M(`<div class="pop s" style="text-align:center;max-width:520px"><h2>進階功能已解鎖</h2><p style="line-height:1.8;margin:6px 0 16px;text-wrap:balance">您已可完整使用進階功能，<br>請至活動設定進行設定。</p><div class="rw"><button class="b p" id="xo">前往活動設定</button><button class="b p alt" id="xl">重新鎖定驗證</button><button class="b p alt" id="xc">關閉</button></div></div>`);$('#xo').onclick=()=>{M();V='set';render()};$('#xl').onclick=()=>{XU=false;XT='sys';try{localStorage.removeItem('wy-xu')}catch(e){}M();toast('已鎖定進階功能');render()};$('#xc').onclick=()=>M();return}
+M(`<div class="pop s" style="text-align:center;max-width:420px"><h2>進階功能驗證</h2><p style="line-height:1.8;margin:6px 0 12px">請輸入專屬驗證碼，以解鎖進階功能</p><input id="xi" type="password" inputmode="numeric" autocomplete="off" maxlength="20" placeholder="驗 證 碼" style="width:100%;font-size:18px;padding:10px 12px;margin:0 0 6px;text-align:center"><div id="xm" style="min-height:22px;color:#d62828;font-size:14px"></div><div class="rw"><button class="b p" id="xk">驗證</button><button class="b p alt" id="xc">取消</button></div></div>`);
 const go=()=>{const t=Date.now();const bad=m=>{const i=$('#xi'),e=$('#xm');i.classList.remove('xshake');e.classList.remove('show');void i.offsetWidth;i.classList.add('xshake','xerr');e.textContent=m;void e.offsetWidth;e.classList.add('show');try{navigator.vibrate&&navigator.vibrate([40,30,40])}catch(x){}};
 if(t<XLK){bad('嘗試次數過多，請 '+Math.ceil((XLK-t)/1000)+' 秒後再試');return}
 if(xh($('#xi').value.trim())===XH){XU=true;XBAD=0;try{localStorage.setItem('wy-xu',XH)}catch(e){}M();toast('進階功能已解鎖');if(V==='home')render()}
@@ -714,7 +778,7 @@ ${C.blOn?`<div class="g"><label>審核方式${SE('C.blMod',[['pre','先審後播
 <label>留言字數上限${I('C.blMax',C.blMax,'number','min=10 max=60')}</label><label>同一手機送出間隔（秒）${I('C.blGap',C.blGap,'number','min=3 max=120')}</label><label>每個號碼最多送出則數${I('C.blCap',C.blCap,'number','min=1 max=20')}</label></div>
 <div class="ar"><label class="ck">${CK('C.blNick',C.blNick)} 顯示送出者暱稱</label></div>
 <label>不雅關鍵字（以逗號分隔，命中者不會上牆，來賓會看到「哎呀！請調整內容再試試～」）<textarea data-k="C.blKw" rows="2" placeholder="例：關鍵字1、關鍵字2">${esc(C.blKw)}</textarea></label>`:''}</div>`;return''}
-function xApply(){const b=document.body;if(!XU||(XT!=='ui'&&XT!=='sty'))XT='sys';const on=V==='set'&&XU;b.classList.toggle('xt',on&&XT==='ui');b.classList.toggle('xs',on&&XT==='sty');b.classList.toggle('xy',on&&XT==='sys');if(on&&XT==='ui'){const f=document.querySelector('.wrap .fin');f&&f.insertAdjacentHTML('beforebegin',xHtml())}const ix=document.querySelector('.wrap>.ixr'),fn=document.querySelector('.wrap>.fin');if(V==='set'&&ix&&fn&&ix.nextElementSibling!==fn)fn.parentNode.insertBefore(ix,fn)}
+function xApply(){const b=document.body;try{const fm=document.querySelector('.fin .fm'),fs=S&&!UL&&XU&&V==='set'&&(XT==='ui'||XT==='sty');document.querySelectorAll('.fin .fs').forEach(e=>e.style.display=fs?'none':'');if(fm&&S)fm.textContent=fs?'繼續抽獎':'不修改繼續抽獎'}catch(e){}if(!XU||(XT!=='ui'&&XT!=='sty'))XT='sys';const on=V==='set'&&XU;b.classList.toggle('xt',on&&XT==='ui');b.classList.toggle('xs',on&&XT==='sty');b.classList.toggle('xy',on&&XT==='sys');if(on&&XT==='ui'){const f=document.querySelector('.wrap .fin');f&&f.insertAdjacentHTML('beforebegin',xHtml())}const ix=document.querySelector('.wrap>.ixr'),fn=document.querySelector('.wrap>.fin');if(V==='set'&&ix&&fn&&ix.nextElementSibling!==fn)fn.parentNode.insertBefore(ix,fn)}
 function xClr0(k){if(!(C[k]||[]).length)return toast('目前沒有資料');C[k]=[];save();setView();toast('已清除')}
 async function xClr(k,nm){if(!(C[k]||[]).length)return toast('目前沒有資料');if(!await ask('確定要清除'+nm+'嗎？<br><small>清除後無法復原，同步到 Google 的資料也會一併更新。</small>','清除','取消'))return;C[k]=[];save();setView();toast('已清除')}
 function act(a,i,j){const y=window.scrollY;
@@ -725,8 +789,8 @@ else if(a==='up'||a==='dn'){const k=a==='up'?i-1:i+1;if(k<0||k>=ST.length)return
 else if(a==='del')ST.splice(i,1);else if(ST.length<10)ST.push(mk());save();setView();window.scrollTo(0,y)}
 async function blk(){fix();let a=0,b=0,c=0;ST.forEach(s=>s.prizes.forEach(p=>{if(sMan(s)&&!p.no.trim())a++;if(!p.name.trim())b++;if(!p.gift.trim())c++}));
 if(!a&&!b&&!c)return false;const L=[a?'獎項編號':'',b?'獎項名稱/提供者':'',c?'獎品名稱':''].filter(Boolean).join('、');
-return new Promise(r=>{M(`<div class="pop s"><h2>提醒</h2><p style="text-align:left;line-height:1.8">尚有空白欄位：${L}。<br>您可以點選「檢視獎項」進行檢查，所有欄位是否都已完成登錄。</p><p style="font-weight:700;color:var(--red)">⚠ 空白的欄位不會被自動填入 ⚠</p><div class="rw"><button id="ay" class="b p">回去修改</button><button id="an" class="b p alt">仍要開始</button></div></div>`);$('#ay').onclick=()=>{M();r(true)};$('#an').onclick=()=>{M();r(false)}})}
-async function st0(){if(C.mode==='csv'&&!C.roster.length)return toast('請先匯入名單 CSV（欄位：單位、大名）');if(S&&S.res.length&&UL){if(!await ask('有尚未套用的設定修改。繼續抽獎會放棄這些修改，沿用目前進度，是否繼續？'))return;try{const o=JSON.parse(SNAP);['mode','tables','seats','total','excl','ord','roster','indep'].forEach(k=>C[k]=o.C[k]);ST=o.ST;save()}catch(e){}}UL=false;if(!S||!S.res.length){fix();if(await blk())return;build()}V='run';render()}
+return new Promise(r=>{M(`<div class="pop s"><h2>提醒：尚有空白欄位</h2><p style="text-align:left;line-height:1.8">▶空白欄位：${L}。<br>您可以點選「檢視獎項」進行檢查，所有欄位是否都已完成登錄。</p><p style="font-weight:700;color:#d62828">注意！空白的欄位不會被自動填入。</p><div class="rw"><button id="ay" class="b p">回去修改</button><button id="an" class="b p alt">仍要開始</button></div></div>`);$('#ay').onclick=()=>{M();r(true)};$('#an').onclick=()=>{M();r(false)}})}
+async function st0(){if(C.mode==='csv'&&!C.roster.length)return toast('請先匯入名單 CSV（欄位：單位、大名）');if(S&&S.res.length&&UL){if(!await ask('有尚未套用的設定修改。<br>繼續抽獎會放棄這些修改，沿用目前進度，是否繼續？','確定','取消',0,'提醒：不修改繼續抽獎'))return;try{const o=JSON.parse(SNAP);['mode','tables','seats','total','excl','ord','roster','indep'].forEach(k=>C[k]=o.C[k]);ST=o.ST;save()}catch(e){}}UL=false;if(!S||!S.res.length){fix();if(await blk())return;build()}V='run';render()}
 function clr(){if(S&&S.res.length)return;C={...DC};ST=[mk()];S=null;UL=false;D={t:{},c:{},g:{lan:1,sheep:1},th:'red'};fix();const o=$('#ds');if(o)o.remove();dBuild();save();V='set';render();toast('已清除設定（含樣式）')}
 
 const pDrawn=o=>o.si>=0&&(o.done||o.got.length>0||o.abs.length>0||o.void>0||S.res.some(x=>x.sn===o.sn&&x.no===o.no&&x.pn===o.pn));
@@ -735,11 +799,11 @@ let o;try{o=JSON.parse(SNAP)}catch(e){return toast('找不到修改前的資料�
 const gk=['mode','tables','seats','total','excl','ord','roster','indep'],bad=[],gbad=gk.filter(k=>JSON.stringify(C[k])!==JSON.stringify(o.C[k]));
 const stg=s=>s?JSON.stringify({n:s.name,c:s.cat,m:s.mode,p:s.pm,s:s.src}):'',prz=p=>p?JSON.stringify(p):'';
 const dr=S.plan.filter(pDrawn);dr.forEach(q=>{const os=o.ST[q.si],ns=ST[q.si];if(stg(os)!==stg(ns)||prz(os&&os.prizes[q.od-1])!==prz(ns&&ns.prizes[q.od-1]))bad.push(q)});
-if(bad.length||gbad.length){const names=[...new Set(bad.map(q=>q.no+(q.pn?' '+q.pn:'')))];if(!await ask(`⚠ 提醒：已抽過的獎項不能修改。<br>${names.length?'被修改的已抽獎項：'+esc(names.join('、'))+'<br>':''}${gbad.length?'名單設定已有抽獎進度，無法修改。<br>':''}是否放棄這些修改，只套用尚未抽到的獎項？`,'放棄這些修改並套用','返回修改'))return;
+if(bad.length||gbad.length){const names=[...new Set(bad.map(q=>q.no+(q.pn?' '+q.pn:'')))];if(!await ask(`<span class="rd">已抽過的獎項無法修改！</span><span style="display:block;text-align:left">${names.length?'▶被修改的已抽獎項：'+esc(names.join('、'))+'<br>':''}${gbad.length?'▶名單設定已有抽獎進度，無法修改。<br>':''}是否放棄這些修改，只套用尚未抽到的獎項？</span>`,'放棄這些修改並套用','返回修改',0,'注意'))return;
 gbad.forEach(k=>C[k]=o.C[k]);const NS=JSON.parse(JSON.stringify(ST));bad.forEach(q=>{const os=o.ST[q.si];if(!NS[q.si])NS[q.si]=JSON.parse(JSON.stringify(os));else{Object.assign(NS[q.si],{name:os.name,cat:os.cat,mode:os.mode,pm:os.pm});NS[q.si].prizes[q.od-1]=JSON.parse(JSON.stringify(os.prizes[q.od-1]))}});ST=NS;fix()}
 const old=S.plan,cu=old[S.cur],np=mkPlan().map(e=>{const k=old.find(q=>q.si===e.si&&q.od===e.od&&q.si>=0);return k&&(pDrawn(k)||k.ok)?k:e});old.filter(q=>q.si<0).forEach(q=>np.push(q));
 S.plan=np;let ci=cu?np.indexOf(cu):-1;if(ci<0||np[ci].done)ci=np.findIndex(x=>!x.done);S.cur=ci;UL=false;MSG=null;save();V='run';render();toast('已套用修改，繼續抽獎')}
-async function rst(){if(await blk())return;if(C.mode==='csv'&&!C.roster.length)return toast('請先匯入名單 CSV（欄位：單位、大名）');if(await ask('套用設定並重新開始，目前抽獎結果將被清空，是否繼續？')){UL=false;build();V='run';render()}}
+async function rst(){if(await blk())return;if(C.mode==='csv'&&!C.roster.length)return toast('請先匯入名單 CSV（欄位：單位、大名）');if(await ask('套用設定並重新開始，目前抽獎結果將被清空，是否繼續？','確定','取消',0,'注意')){UL=false;build();V='run';render()}}
 
 /* 首頁眉標：拉霸輪播 */
 const HL=['下一個幸運兒就是你！','快來試試你的好手氣！','↖幸運の女神★降肉↗','嘻嘻！今夜作夢也會笑','出運囉！樓仔厝起歸排','三分靠打拼七分天注定'];
@@ -772,8 +836,8 @@ const HS=[
 ['中獎名單與匯出','點選抽獎畫面右下角「中獎名單」隨時查看，並可匯出成 Excel（CSV）、PDF 或圖片，應用於各種情境。',
 `<div class="mrun on"><div class="mh-t sm">幸運抽獎</div><div class="mpan"><span><b>桌次</b><em>3</em></span><span><b>號次</b><em>7</em></span></div><span class="mls" id="lb">中獎名單</span></div><div class="mside hid" id="sd"><b>中獎名單</b><div class="mrow"><span>第1獎　3桌7號</span></div><div class="mrow"><span>第1獎　8桌2號</span></div><span class="mb2" id="eb">匯出中獎名單</span></div><div class="mdlg hid" id="xp"><b>匯出中獎名單</b><span class="mb2" id="x1">另存為Excel（csv）</span><span class="mb2" id="x2">另存為PDF文件</span><span class="mb2" id="x3">另存為圖片（PNG）</span></div>`,
 [[300,'m','#lb'],[800,'c','#lb'],[900,'s','#sd','show'],[1900,'m','#eb'],[2400,'c','#eb'],[2500,'s','#xp','show'],[3200,'m','#x1'],[3300,'s','#x1','hit'],[3900,'m','#x2'],[4000,'u','#x1','hit'],[4000,'s','#x2','hit'],[4600,'m','#x3'],[4700,'u','#x2','hit'],[4700,'s','#x3','hit']]],
-['特別提醒：Google登入備份','登入 Google 後，設定與進度會同步到你雲端硬碟的專屬空間，換電腦或瀏覽器也能接著用。也可用「匯出設定」另外備份。',
-`<div class="hzc g7"><div class="mgo" id="gc">Google 登入</div><div class="mcl">☁</div><div class="mup hid" id="up">↑</div><div class="mnote" id="gn">設定與進度 → 你的 Google 雲端硬碟專屬空間</div><div class="mbr"><span class="mb2" id="ex2">匯出設定</span></div></div>`,
+['特別提醒：Google登入備份','登入 Google 後，設定與進度會同步到您雲端硬碟的專屬空間，換電腦或瀏覽器也能接著用。也可用「匯出設定」另外備份。',
+`<div class="hzc g7"><div class="mgo" id="gc">Google 登入</div><div class="mcl">☁</div><div class="mup hid" id="up">↑</div><div class="mnote" id="gn">設定與進度 → 您的 Google 雲端硬碟專屬空間</div><div class="mbr"><span class="mb2" id="ex2">匯出設定</span></div></div>`,
 [[300,'m','#gc'],[900,'c','#gc'],[1000,'t','#gc','同步中…'],[1000,'s','#up','show'],[2400,'t','#gc','● 雲端已同步'],[2400,'s','#gc','ok'],[2400,'u','#up','show'],[2400,'s','#gn','show'],[3600,'m','#ex2'],[4200,'c','#ex2']]]];
 let HP=0,HTm=0,HTs=[],HF=false,HR=false;
 function helpGo(i){HP=Math.max(0,Math.min(HS.length-1,i));helpOpen(HP,HF)}
@@ -954,7 +1018,7 @@ const addPool=f=>{if(!T.pool)return;full().filter(f).forEach(id=>{if(!has(T.pool
 if(k.t==='d'){if(T.dig&&!has(T.dig,k.v))T.dig.push(''+k.v);if(C.autoN&&!C.rep&&C.mode==='num')addPool(id=>id.slice(-1)===''+k.v)}
 else if(k.t==='s'){if(T.seat&&!has(T.seat,k.v))T.seat.push(+k.v);if(C.auto&&!C.rep&&C.mode==='table')addPool(id=>id.split('-')[1]===''+k.v)}
 else if(T.pool&&!has(T.pool,k.v))T.pool.push(k.v)}
-function rvAsk(w,no){return new Promise(r=>{M(`<div class="pop s" style="text-align:center;max-width:520px"><h2>⚠ 注意</h2><p style="font-size:19px;line-height:1.7;margin:6px 0 4px">您即將撤銷「${esc(w)}」的「${esc(no)}」得獎資格？</p><p style="font-size:16px;line-height:1.7;margin:0 0 16px">${esc(w)}會放回名單，可參加其他獎項的抽獎。<br>名單中會保留「已撤銷」紀錄。<br><br><b>請選擇此獎是否補抽</b></p><div class="rw"><button id="rv0" class="b p">撤銷得獎</button><button id="rv1" class="b p">撤銷補抽</button><button id="rv2" class="b p alt">取消</button></div></div>`);
+function rvAsk(w,no){return new Promise(r=>{M(`<div class="pop s" style="text-align:center;max-width:520px"><h2>注意！您即將撤銷獎項</h2><p style="font-size:19px;line-height:1.7;margin:6px 0 4px">您即將撤銷「${esc(w)}」的「${esc(no)}」得獎資格？</p><p style="font-size:16px;line-height:1.7;margin:0 0 16px">${esc(w)}會放回名單，可參加其他獎項的抽獎。<br>名單中會保留「已撤銷」紀錄。<br><br><b>請選擇此獎是否補抽？</b></p><div class="rw"><button id="rv0" class="b p">撤銷得獎</button><button id="rv1" class="b p">撤銷補抽</button><button id="rv2" class="b p alt">取消</button></div></div>`);
 [0,1,2].forEach(n=>$('#rv'+n).onclick=()=>{M();r(n)})})}
 async function rvk(i){if(busy)return toast('抽獎進行中，請稍候');if(PV||DISP)return;
 const r=S.res[i];if(!r||r.st!=='得獎')return;
@@ -979,12 +1043,12 @@ rd.forEach(x=>{if(x.m==='back')back([x.w]);else p.abs.push(x.w.v)});
 if(!rd.length)break;
 if(S.pool.length){say('有人未到場或作廢，重新抽出補足…');ws=pick(p,rd.length);rd.forEach((x,i)=>{const k=slots.indexOf(x.sl);if(i<ws.length)slots[k]={w:ws[i],re:true};else slots.splice(k,1)});await spin(ws,p)}else rd.forEach(x=>slots.splice(slots.indexOf(x.sl),1))}
 if(p.got.length+p.void>=p.N||!PLn(p).length)fin(p)}
-function bonus(){M(`<div class="pop s" style="text-align:center"><h2>新增加碼獎項</h2><p style="font-size:20px">請選擇抽獎名單來源：</p><div class="rw"><button class="b p alt" style="min-width:230px" onclick="ab(0)">目前未得獎者加碼</button><button class="b p alt" style="min-width:230px" onclick="ab(1)">全數初始名單加碼</button></div><div class="rw"><button class="b p alt" onclick="M()">取消</button></div></div>`)}
+function bonus(){M(`<div class="pop s" style="text-align:center"><h2>新增加碼獎項</h2><p style="font-size:20px">請選擇抽獎名單來源：</p><div class="rw rc"><button class="b p alt" onclick="ab(0)">目前未得獎者加碼</button><button class="b p alt" onclick="ab(1)">全數初始名單加碼</button><button class="b p alt" onclick="M()">取消</button></div></div>`)}
 function ab(r){S.bn++;const n='加碼獎'+(S.bn>1?S.bn:'');S.plan.push({si:-1,od:S.bn,sn:'加碼獎',cat:'驚喜獎',gm:'gen',no:n,pn:n,gift:'',per:1,pm:'once',rs:!!r,got:[],void:0,abs:[],N:0,ok:false,done:false});S.cur=S.plan.length-1;MSG=null;save();M();render()}
 
 /* 中獎名單匯出：CSV / PDF / 圖片 */
 const wlRows=()=>srt(S.res).map(x=>[x.sn,odOf(x),x.no,x.pn,x.gift||'',x.w,x.st,x.t]);
-function wlEx(){M(`<div class="pop s" style="text-align:center"><h2>匯出中獎名單</h2><p style="font-size:16px;margin:4px 0 14px">請選擇匯出格式：</p><div class="rw"><button class="b p alt" style="min-width:260px" onclick="M();csv()">另存為Excel（csv）</button></div><div class="rw"><button class="b p alt" style="min-width:260px" onclick="wlPdf()">另存為PDF文件</button></div><div class="rw"><button class="b p alt" style="min-width:260px" onclick="wlImg()">另存為圖片（PNG）</button></div><div class="rw"><button class="b p alt" onclick="M()">取消</button></div></div>`)}
+function wlEx(){M(`<div class="pop s" style="text-align:center"><h2>匯出中獎名單</h2><p style="font-size:16px;margin:4px 0 14px">請選擇匯出格式：</p><div class="rw rc"><button class="b p alt" onclick="M();csv()">另存為Excel（csv）</button><button class="b p alt" onclick="wlPdf()">另存為PDF文件</button><button class="b p alt" onclick="wlImg()">另存為圖片（PNG）</button><button class="b p alt" onclick="M()">取消</button></div></div>`)}
 function wlDraw(rows,W,H,pg,np){const cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d'),cs=getComputedStyle(document.documentElement),col=(k,d)=>(cs.getPropertyValue(k)||'').trim()||d,hd=col('--red','#c8102e'),F='"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif';
 g.fillStyle='#fff';g.fillRect(0,0,W,H);const m=Math.round(W*.05),s=W/1000;
 g.fillStyle=hd;g.fillRect(0,0,W,Math.round(110*s));g.fillStyle='#fff';g.font=`700 ${Math.round(40*s)}px ${F}`;g.textBaseline='middle';g.fillText(evInfo(IDX.act).name+' 中獎名單',m,Math.round(55*s));
@@ -1010,7 +1074,7 @@ function cp(){const e=$('#tx');e.select();try{navigator.clipboard.writeText(e.va
 const dl=(fn,t,mime)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+t],{type:mime||'text/csv;charset=utf-8'}));a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);toast('已下載：'+fn)};
 const dstr=()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return d.getFullYear()+z(d.getMonth()+1)+z(d.getDate())};
 const cq=a=>a.map(r=>r.map(x=>'"'+String(x==null?'':x).replace(/"/g,'""')+'"').join(',')).join('\r\n');
-function ex1(){fix();M(`<div class="pop s" style="text-align:center"><h2>匯出設定</h2><p style="font-size:18px">請選擇要匯出的內容：</p><div class="rw"><button class="b p alt" style="min-width:310px" onclick="exO(0)">匯出抽獎設定（JSON）</button></div><div class="rw"><button class="b p alt" style="min-width:310px" onclick="exO(1)">匯出抽獎名單（CSV）</button></div><div class="rw"><button class="b p alt" style="min-width:310px" onclick="exO(2)">匯出獎項名單（CSV）</button></div><div class="rw"><button class="b p alt" onclick="M()">取消</button></div></div>`)}
+function ex1(){fix();M(`<div class="pop s" style="text-align:center"><h2>匯出設定</h2><p style="font-size:18px">請選擇要匯出的內容：</p><div class="rw rc"><button class="b p alt" onclick="exO(0)">匯出抽獎設定（JSON）</button><button class="b p alt" onclick="exO(1)">匯出抽獎名單（CSV）</button><button class="b p alt" onclick="exO(2)">匯出獎項名單（CSV）</button><button class="b p alt" onclick="M()">取消</button></div></div>`)}
 function exO(k){fix();M();const d=dstr();
 if(k===0)return dl('尾牙抽獎設定_'+d+'.json',JSON.stringify({C,ST},null,2),'application/json;charset=utf-8');
 if(k===1){let rows;if(C.mode==='csv')rows=[['單位','大名'],...C.roster.map(r=>[r.u,r.n])];
@@ -1022,14 +1086,14 @@ dl('尾牙獎項名單_'+d+'.csv',cq(rows))}
 function im1(){pick1(async t=>{let d;try{d=JSON.parse(t.replace(/^\ufeff/,''))}catch(e){return toast('格式錯誤，無法匯入：請選擇「匯出抽獎設定」產生的 JSON 檔')}
 const ok=d&&typeof d==='object'&&d.C&&typeof d.C==='object'&&Array.isArray(d.ST)&&d.ST.length&&d.ST.every(s=>s&&typeof s==='object'&&Array.isArray(s.prizes)&&s.prizes.every(q=>q&&typeof q==='object'));
 if(!ok)return toast('格式錯誤，無法匯入');
-if(S&&S.res.length&&!await ask('匯入設定會清除目前的抽獎進度與結果，是否繼續？'))return;
+if(S&&S.res.length&&!await ask('匯入設定會清除目前的抽獎進度與結果，是否繼續？','確定','取消',0,'注意'))return;
 const oc=C,os=ST;try{C={...DC,...d.C};ST=d.ST;mig();fix()}catch(e){C=oc;ST=os;return toast('格式錯誤，無法匯入')}
 S=null;UL=false;save();M();V='set';render();toast('已匯入設定')},'.json,application/json,.txt')}
-function RM(b,two){return new Promise(r=>{M(`<div class="pop s"><h2>提醒</h2><p style="text-align:left;line-height:1.8">${b}</p><p style="font-weight:700;color:var(--red)">⚠ 請確認以上提醒，否則無法順利進行抽獎！⚠</p><div class="rw"><button id="ay" class="b p">${two?'確定':'我知道了'}</button>${two?'<button id="an" class="b p alt">取消</button>':''}</div></div>`);$('#ay').onclick=()=>{M();r(true)};if(two)$('#an').onclick=()=>{M();r(false)}})}
-function ask(m,y='確定',n='取消',eq){return new Promise(r=>{M(`<div class="pop s"><p style="font-size:20px">${m}</p><div class="rw"><button id="ay" class="b p">${y}</button><button id="an" class="b p alt">${n}</button></div></div>`);$('#ay').onclick=()=>{M();r(true)};$('#an').onclick=()=>{M();r(false)}})}
+function RM(b,two){return new Promise(r=>{M(`<div class="pop s"><h2>提醒</h2><p style="text-align:left;line-height:1.8">${b}</p><p style="font-weight:700;color:#d62828">請確認以上提醒，否則可能無法順利進行抽獎！</p><div class="rw"><button id="ay" class="b p">${two?'確定':'我知道了'}</button>${two?'<button id="an" class="b p alt">取消</button>':''}</div></div>`);$('#ay').onclick=()=>{M();r(true)};if(two)$('#an').onclick=()=>{M();r(false)}})}
+function ask(m,y='確定',n='取消',eq,t){return new Promise(r=>{M(`<div class="pop s">${t?'<h2>'+t+'</h2>':''}<p style="font-size:20px">${m}</p><div class="rw"><button id="ay" class="b p">${y}</button><button id="an" class="b p alt">${n}</button></div></div>`);$('#ay').onclick=()=>{M();r(true)};$('#an').onclick=()=>{M();r(false)}})}
 async function prev(){if(C.mode==='csv'&&!C.roster.length)return toast('請先匯入名單 CSV（欄位：單位、大名）');fix();PV={S,UL,v:V};UL=false;build();V='run';LO=false;render()}
 function xpv(){if(busy)return toast('抽獎進行中，請稍候');S=PV.S;UL=PV.UL;const v=PV.v||'set';PV=null;LO=false;V=v;render()}
-async function rs(all){if(PV){if(all)xpv();else{build();M();render()}return}if(!await ask(all?'確定要「清空此活動的所有設定與抽獎結果」嗎？'+(G.on?'<br><small>已連結 Google，雲端備份也會一併清空。</small>':''):'確定要清空抽獎結果（保留設定）嗎？'))return;if(!await ask('再次確認：此動作無法復原，是否繼續？'))return;
+async function rs(all){if(PV){if(all)xpv();else{build();M();render()}return}if(!await ask(all?'確定要清空此活動的「所有設定」與「抽獎結果」嗎？'+(G.on?'<br><span class="bl2">（已連結 Google，雲端備份也會一併清空。）</span>':''):'確定要清空抽獎結果（保留設定）嗎？','確定','取消',0,'注意！您即將清空'))return;if(!await ask('確定後無法復原，是否繼續？','確定','取消',0,'再次確認'))return;
 if(all){C={...DC};ST=[mk()];S=null;UL=false;V='set';fix();save()}else build();M();render()}
 function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(t._t);t._t=setTimeout(()=>t.style.display='none',2200)}
 function fs(){const d=document,e=d.documentElement,on=d.fullscreenElement||d.webkitFullscreenElement,f=on?(d.exitFullscreen||d.webkitExitFullscreen):(e.requestFullscreen||e.webkitRequestFullscreen);
@@ -1046,12 +1110,12 @@ const evMax=n=>[...String(n||'')].slice(0,12).join('');
 function askText(t,v,max){return new Promise(r=>{M(`<div class="pop s" style="text-align:center"><h2>${t}</h2><input id="tx" type="text" maxlength="${max}" value="${esc(v)}" style="width:100%;font-size:18px;padding:10px 12px;margin:6px 0 16px;text-align:center"><div class="rw"><button id="txo" class="b p">確定</button><button id="txc" class="b p alt">取消</button></div></div>`);const i=$('#tx');i.focus();i.select();const ok=()=>{const s=i.value.trim();if(!s)return toast('名稱不能空白');M();r(s)};$('#txo').onclick=ok;$('#txc').onclick=()=>{M();r(null)};i.onkeydown=e=>{if(e.key==='Enter')ok();if(e.key==='Escape'){M();r(null)}}})}
 function evShow(){dApply();const o=$('#ds');if(o)o.remove();dBuild();VO={R:0,P:0};LO=false;render()}
 function evList(){if(busy)return toast('抽獎進行中，請稍候');const full=IDX.ev.length>=MAXEV;
-M(`<div class="pop s evl"><h2>我的活動</h2><div class="evs">${IDX.ev.map(e=>{const a=e.id===IDX.act;return `<div class="evr${a?' on':''}"><div class="evi"><b>${esc(e.name)}</b>${a?'<em>使用中</em>':''}<small>最後修改 ${e.ts?fts(e.ts):'—'}　${e.st?`已抽 ${e.win} 位`:'尚未開始'}</small></div><div class="eva">${a?'':`<button onclick="evSwitch('${e.id}')">開啟</button>`}<button onclick="evRen('${e.id}')">重新命名</button><button onclick="evCopy('${e.id}')" ${full?'disabled':''}>複製</button><button onclick="evDel('${e.id}')" ${IDX.ev.length<2?'disabled':''}>刪除</button></div></div>`}).join('')}</div><p class="evh">⚠提醒：每個活動皆可設定各自內容、樣式與抽獎進度；複製活動僅複製抽獎設定，不包含抽獎結果。</p><div class="rw"><button class="b p alt" onclick="evAdd()" ${full?'disabled':''}>新增活動</button><button class="b p alt" onclick="M()">關閉</button></div></div>`)}
+M(`<div class="pop s evl"><h2>我的活動</h2><div class="evs">${IDX.ev.map(e=>{const a=e.id===IDX.act;return `<div class="evr${a?' on':''}"><div class="evi"><b>${esc(e.name)}</b>${a?'<em>使用中</em>':''}<small>最後修改 ${e.ts?fts(e.ts):'—'}　${e.st?`已抽 ${e.win} 位`:'尚未開始'}</small></div><div class="eva">${a?'':`<button onclick="evSwitch('${e.id}')">開啟</button>`}<button onclick="evRen('${e.id}')">重新命名</button><button onclick="evCopy('${e.id}')" ${full?'disabled':''}>複製</button><button onclick="evDel('${e.id}')" ${IDX.ev.length<2?'disabled':''}>刪除</button></div></div>`}).join('')}</div><p class="evh bl2">※每個活動皆可設定各自內容、樣式與抽獎進度；複製活動僅複製抽獎設定，不包含抽獎結果。</p><div class="rw"><button class="b p alt" onclick="evAdd()" ${full?'disabled':''}>新增活動</button><button class="b p alt" onclick="M()">關閉</button></div></div>`)}
 function evMake(name,rec){const id='e'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);evWrite(id,{...rec,n:name,ts:Date.now()});IDX.ev.push({id,name,ts:Date.now(),win:0,st:false});IDX.act=id;idxSave();evApply(evRead(id));V='set';M();evShow();save();toast('已建立活動「'+name+'」')}
 const evNext=()=>{for(let i=2;;i++){const n='新活動'+i;if(!IDX.ev.some(e=>e.name===n))return n}};
 async function evAdd(){if(IDX.ev.length>=MAXEV)return toast('活動數量已達上限（'+MAXEV+' 個）');const n=await askText('新增活動',evNext(),12);if(n==null)return;evMake(n,{C:{},ST:null,S:null,D:null})}
 async function evCopy(id){if(IDX.ev.length>=MAXEV)return toast('活動數量已達上限（'+MAXEV+' 個）');const e=evInfo(id);if(!e)return;
-if(e.st&&!await ask(`「${esc(e.name)}」已有抽獎進度（${e.win} 位得獎者）。<br>複製只會帶走設定與樣式，<b>不含抽獎結果</b>，是否繼續？`))return;
+if(e.st&&!await ask(`「${esc(e.name)}」已有抽獎進度（${e.win} 位得獎者）。<br>複製只會帶走設定與樣式，<b>不含抽獎結果</b>，是否繼續？`,'確定','取消',0,'注意'))return;
 const r=id===IDX.act?{C,ST,D}:(evRead(id)||{});const n=await askText('複製活動',evMax(e.name+' 副本'),12);if(n==null)return;
 evMake(n,{C:JSON.parse(JSON.stringify(r.C||{})),ST:JSON.parse(JSON.stringify(r.ST||null)),S:null,D:JSON.parse(JSON.stringify(r.D||null))})}
 async function evRen(id){const e=evInfo(id);if(!e)return;const n=await askText('重新命名',e.name,12);if(n==null||n===e.name)return;e.name=n;
@@ -1059,8 +1123,8 @@ if(id===IDX.act){save()}else{const r=evRead(id)||{};r.n=n;r.ts=Date.now();evWrit
 const M0=()=>!!$('#modal').firstChild;
 async function evSwitch(id){if(busy)return toast('抽獎進行中，請稍候');if(id===IDX.act||!evInfo(id))return;IDX.act=id;idxSave();evApply(evRead(id));V='home';M();evShow();toast('已切換到「'+evInfo(id).name+'」')}
 async function evDel(id){const e=evInfo(id);if(!e)return;if(IDX.ev.length<2)return toast('至少需要保留一個活動');
-if(!await ask(`確定要刪除活動「${esc(e.name)}」嗎？${e.st?`<br><b>此活動已有抽獎進度（${e.win} 位得獎者），刪除後無法復原。</b>`:''}`))return;
-if(e.st&&!await ask('再次確認：刪除後無法復原，是否繼續？'))return;
+if(!await ask(`確定要刪除活動「${esc(e.name)}」嗎？${e.st?`<br><b>此活動已有抽獎進度（${e.win} 位得獎者），刪除後無法復原。</b>`:''}`,'確定','取消',0,'注意'))return;
+if(e.st&&!await ask('刪除後無法復原，是否繼續？','確定','取消',0,'再次確認'))return;
 try{localStorage.removeItem(EK(id))}catch(x){}IDX.ev=IDX.ev.filter(x=>x.id!==id);const was=IDX.act===id;if(was)IDX.act=IDX.ev[0].id;idxSave();gDelRemote(id);
 if(was){evApply(evRead(IDX.act));V='home';M();evShow()}else evList();toast('已刪除活動')}
 /* Google 帳號同步（資料存在使用者自己 Google 雲端硬碟的 app 專用隱藏資料夾） */
@@ -1116,7 +1180,7 @@ G.last=Date.now();G.st='ok';gSv();idxSave();if(actChanged)evShow();else gUI();
 toast(skipped?`已同步（雲端另有 ${skipped} 個活動因超過上限 ${MAXEV} 個而未載入）`:'已完成雲端同步')}catch(e){G.st=e.message==='auth'?'need':'err';gUI();toast(e.message==='auth'?'Google 授權已失效，請重新連線':'雲端同步失敗，請稍後再試')}}
 async function gLogin(){if(await gAuth())await gSync()}
 function gClick(){if(!G.on||!gOk()||G.st==='need')return gLogin();if(G.st==='err')return gSync();
-M(`<div class="pop s" style="text-align:center"><h2>Google 雲端同步</h2><p style="line-height:1.8">已連結：<b>${esc(G.email||'（未知帳號）')}</b><br>雲端最後同步：${G.last?fts(G.last):'尚未同步'}<br><small style="display:block;margin-top:10px;font-size:10px;line-height:1.6;opacity:.65;text-align:left">⚠設定資料將存放在你的 Google 雲端硬碟中此程式專用的隱藏空間，不會顯示在你的檔案清單。為保障個人隱私，其他人與其他程式無法讀取，本網站管理者也看不到。此資料僅佔用極少儲存空間，可在 Google 雲端硬碟「設定 → 管理應用程式」中刪除。</small></p><div class="rw"><button class="b p" onclick="M();gSync()">立即同步</button><button class="b p alt" onclick="gOut()">登出</button><button class="b p alt" onclick="M()">關閉</button></div></div>`)}
+M(`<div class="pop s" style="text-align:center"><h2>Google 雲端同步</h2><p style="line-height:1.8">已連結：<b>${esc(G.email||'（未知帳號）')}</b><br>雲端最後同步：${G.last?fts(G.last):'尚未同步'}<br><small style="display:block;margin-top:10px;font-size:10px;line-height:1.6;text-align:justify" class="bl2">※設定資料將存放在您的 Google 雲端硬碟中此程式專用的隱藏空間，不會顯示在您的檔案清單。為保障個人隱私，其他人與其他程式無法讀取，本網站管理者也看不到。此資料僅佔用極少儲存空間，可在 Google 雲端硬碟「設定 → 管理應用程式」中刪除。</small></p><div class="rw"><button class="b p" onclick="M();gSync()">立即同步</button><button class="b p alt" onclick="gOut()">登出</button><button class="b p alt" onclick="M()">關閉</button></div></div>`)}
 function gOut(){try{if(window.google&&G.tok)google.accounts.oauth2.revoke(G.tok,()=>{})}catch(e){}G.on=false;G.tok='';G.exp=0;G.st='';G.fid='';gSv();M();gUI();toast('已登出 Google（雲端資料仍保留）')}
 
 /* 多螢幕：控制面板 ↔ 展示畫面（兩個視窗以 postMessage 同步） */
@@ -1311,7 +1375,7 @@ const sty=document.createElement('style');sty.textContent=`#gp{position:fixed;in
 #gw:before{content:"";position:fixed;inset:12px;border:1px solid color-mix(in srgb,var(--gtl,#ffe6a6) 60%,transparent);border-radius:22px;pointer-events:none;z-index:2}
 #gw:after{content:"";position:fixed;inset:18px;border:1px solid color-mix(in srgb,var(--gtl,#ffe6a6) 25%,transparent);border-radius:17px;pointer-events:none;z-index:2}
 #gcf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
-#gw .gwc{position:relative;z-index:4;width:100%;max-width:420px;margin:auto 0}
+#gw .gwc{position:relative;z-index:4;width:100%;max-width:420px;margin:auto 0;padding-top:0}
 #gw .gwe{font:600 12px/1 "Noto Sans TC",system-ui,sans-serif;letter-spacing:.42em;text-indent:.42em;color:var(--gtl,#ffe6a6);margin-bottom:22px;animation:gwu .7s .15s both}
 #gw .a{font:900 clamp(40px,14vw,60px)/1.18 "Noto Serif TC",serif;color:var(--gtx,#fff);letter-spacing:.06em;text-indent:.06em;overflow-wrap:anywhere;text-wrap:balance;animation:gwu .7s .3s both}
 #gw .gwl{display:flex;align-items:center;justify-content:center;gap:10px;width:190px;margin:24px auto;animation:gwu .7s .45s both}
@@ -1341,9 +1405,9 @@ $g('#gg').onclick=()=>{if(!PVG)window.wUnlock();const v=x=>{const e=$g(x);return
 function rSt(){const el=$g('#gs2');if(!me||!cfg||!(cfg.pg||cfg.wn)){el.innerHTML='';return}
 el.innerHTML=`<div class="gc"><h2>${cfg.pg?'開獎進度':'我的中獎紀錄'}</h2>${cfg.pg?`<div class="pg">${E(prog||'等待開獎…')}</div>`:''}${cfg.wn?(wins.length?`${cfg.pg?'<h2 style="margin-top:12px">我的中獎紀錄</h2>':''}${wins.map(w=>`<div class="wn">${E(w.no)}${w.pn?'　'+E(w.pn):''}${w.gift?'<small>'+E(w.gift)+'</small>':''}</div>`).join('')}`:'<div class="pg" style="margin-top:6px;opacity:.75">目前尚未中獎，請留意開獎！</div>'):''}<button class="l" id="gq">重新查詢</button></div>`;$g('#gq').onclick=()=>send({t:'q'})}
 function rBl(){const b=cfg&&cfg.bl,el=$g('#gb');if(!b||!me){el.innerHTML='';return}
-el.innerHTML=`<div class="gc"><h2>送出祝福</h2><textarea id="bx" rows="3" maxlength="${b.max}" placeholder="寫下你的祝福留言，就有機會登上大螢幕！（最多${b.max}字）"></textarea><button id="bs">送出祝福</button><div class="m" id="bm"></div></div>`;
+el.innerHTML=`<div class="gc"><h2>送出祝福</h2><textarea id="bx" rows="3" maxlength="${b.max}" placeholder="寫下您的祝福留言，就有機會登上大螢幕！（最多${b.max}字）"></textarea><button id="bs">送出祝福</button><div class="m" id="bm"></div></div>`;
 $g('#bs').onclick=()=>{const x=$g('#bx').value.trim();if(!x){$g('#bm').className='m';$g('#bm').textContent='請先輸入祝福';return}const n=(st.f&&st.f.n)||'';if(!send({t:'bl',x,n}))$g('#bm').textContent='尚未連線，請稍候再試'}}
-function win(m){wins=m.wins||wins;rSt();if(!PVG){if(navigator.vibrate&&(!cfg||cfg.vib!==0))try{navigator.vibrate([200,100,200,100,500])}catch(e){}if(!cfg||cfg.snd!==0)beep()}const ol=document.getElementById('gw');if(ol)ol.remove();const o=document.createElement('div');o.id='gw';const no=m.no||'',pn=m.pn||'',gf=m.gift||'',l2=m.pr&&pn&&gf?'<span style="display:inline-block">'+E(pn)+'</span><span style="display:inline-block">提供<b>'+E(gf)+'</b></span>':(no?E(pn)+(gf?'　<b>'+E(gf)+'</b>':''):E(gf));o.innerHTML=`<canvas id="gcf"></canvas><div class="gwc"><div class="gwe">CONGRATULATIONS</div><div class="a">${E(no||pn||'恭喜得獎')}</div>${l2?'<div class="gwl"><i></i></div>':''}<div class="b">${l2}</div><div class="gwm">恭喜您獲獎，請盡速領獎！</div></div><button id="gk">收到通知</button><div class="gwf">※聲明：若您輸入的資料與抽獎券不符，通知內容可能有誤，請以主辦單位公布為準！</div>`;document.body.appendChild(o);o.querySelector('#gk').onclick=()=>o.remove();gConf(o.querySelector('#gcf'))}
+function win(m){wins=m.wins||wins;rSt();if(!PVG){if(navigator.vibrate&&(!cfg||cfg.vib!==0))try{navigator.vibrate([200,100,200,100,500])}catch(e){}if(!cfg||cfg.snd!==0)beep()}const ol=document.getElementById('gw');if(ol)ol.remove();const o=document.createElement('div');o.id='gw';const no=m.no||'',pn=m.pn||'',gf=m.gift||'',l2=m.pr&&pn&&gf?'<span style="display:inline-block">'+E(pn)+'</span><span style="display:inline-block">提供<b>'+E(gf)+'</b></span>':(no?E(pn)+(gf?'　<b>'+E(gf)+'</b>':''):E(gf));o.innerHTML=`<canvas id="gcf"></canvas><div class="gwc"><div class="a">${E(no||pn||'恭喜得獎')}</div>${l2?'<div class="gwl"><i></i></div>':''}<div class="b">${l2}</div><div class="gwm">恭喜您獲獎，請盡速領獎！</div></div><button id="gk">收到通知</button><div class="gwf">※聲明：若您輸入的資料與抽獎券不符，通知內容可能有誤，請以主辦單位公布為準！</div>`;document.body.appendChild(o);o.querySelector('#gk').onclick=()=>o.remove();gConf(o.querySelector('#gcf'))}
 function gConf(cv){if(!cv||(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches))return;const cs=getComputedStyle(document.documentElement),cl=['--ggd','--gtl','--gr','--gnm'].map(k=>cs.getPropertyValue(k).trim()).filter(Boolean).concat(['#f2c14e','#ffffff','#e8b84a']),dpr=Math.min(devicePixelRatio||1,2),W=innerWidth,H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;const x=cv.getContext('2d');x.scale(dpr,dpr);const P=[],sc=Math.max(.7,Math.min(1.3,H/800)),fire=(ox,dir,n)=>{for(let i=0;i<n;i++){const an=(-90+dir*(8+Math.random()*30))*Math.PI/180,sp=(15+Math.random()*17)*sc;P.push({x:ox,y:H+10,vx:Math.cos(an)*sp,vy:Math.sin(an)*sp,w:6+Math.random()*6,h:3+Math.random()*4,r:Math.random()*6.28,vr:(Math.random()-.5)*.4,ph:Math.random()*6.28,c:cl[i%cl.length],life:0,max:3.6+Math.random()*1.6})}};fire(W*.04,1,Math.min(70,Math.round(W/6)));fire(W*.96,-1,Math.min(70,Math.round(W/6)));setTimeout(()=>{fire(W*.04,1,36);fire(W*.96,-1,36)},650);let t0=performance.now();const fr=t=>{if(!cv.isConnected)return;const dt=Math.min(.05,(t-t0)/1000);t0=t;x.clearRect(0,0,W,H);let al=0;for(const p of P){p.life+=dt;const k=dt*60;p.vx*=Math.pow(.985,k);p.vy=p.vy*Math.pow(.985,k)+.45*k;p.x+=p.vx*k;p.y+=p.vy*k;p.r+=p.vr*k;p.ph+=.18*k;if(p.life>p.max||p.y>H+40)continue;al++;x.save();x.globalAlpha=Math.max(0,Math.min(1,(p.max-p.life)/.8));x.translate(p.x,p.y);x.rotate(p.r);x.scale(1,Math.cos(p.ph));x.fillStyle=p.c;x.fillRect(-p.w/2,-p.h/2,p.w,p.h);x.restore()}if(al)requestAnimationFrame(fr);else cv.remove()};requestAnimationFrame(fr)}
 function onm(m){if(!m||!m.t)return;
 if(m.t==='cfg'){cfg=m;$g('#gt').textContent=m.title||'';$g('#gt').style.display=m.title?'':'none';document.title=(m.title||'來賓專區');$g('#gwl').textContent=m.wel||'來賓專區';$g('#geb').textContent=m.eye||'';if(m.th){const t=m.th,P={'--g1':t['--bg'],'--g2':t['--bg2'],'--gtl':t['--title'],'--gcd':t['--card'],'--gik':t['--ink'],'--ggd':t['--gold'],'--gr':t['--red'],'--gr2':t['--red-d'],'--grl':t['--reel'],'--gnm':t['--num'],'--gbt':t['--btn']};const lm=c=>{c=String(c||'').trim();let m=c.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);if(!m)return null;let h=m[1];if(h.length==3)h=h.replace(/./g,'$&$&');return[0,2,4].map(i=>{let v=parseInt(h.substr(i,2),16)/255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)}).reduce((p,v,i)=>p+v*[.2126,.7152,.0722][i],0)},cr=(x,y)=>{const a=lm(x),b=lm(y);if(a==null||b==null)return 21;const hi=Math.max(a,b),lo=Math.min(a,b);return(hi+.05)/(lo+.05)},pk=(cs,bg,n)=>{for(const c of cs)if(cr(c,bg)>=n)return c;return cs.reduce((p,c)=>cr(c,bg)>cr(p,bg)?c:p)};if(P['--g1']){const mc=(c)=>Math.min(cr(c,P['--g1']),cr(c,P['--g2']||P['--g1']));P['--gtx']=mc('#ffffff')>=4.5?'#ffffff':(mc('#1d1d1f')>mc('#ffffff')?'#1d1d1f':'#ffffff');P['--gtl']=pk([P['--gtl'],'#ffffff','#1d1d1f'],P['--g1'],3.5);P['--ggd']=pk([P['--ggd'],P['--gtl']],P['--g1'],3)}for(const k in P)if(P[k])document.documentElement.style.setProperty(k,P[k])}if(m.prog)prog=m.prog;rReg();rSt();rBl();if(st.f&&st.k&&m.rg)send(Object.assign({t:'reg',cid:st.cid},{a:st.f.a,b:st.f.b,n:st.f.n}));return}
@@ -1431,17 +1495,17 @@ function blDraw(it){let L=document.getElementById('bw');if(!L){L=document.create
 function cwHead(it){const l=C.blLbl!==false&&it.lb?'<span class="cl">'+esc(it.lb)+'</span>':'',n=C.blNick&&C.gnNick!==false&&it.n?'<b>'+esc(it.n)+'</b>':'';return l||n?'<div class="cwh">'+l+n+'</div>':''}
 function cwCard(it){return '<div class="cwc">'+cwHead(it)+'<div class="cwx">'+esc(it.x)+'</div></div>'}
 function cwBuild(H,log,Wd,sp){const ph=[...H.querySelectorAll('.cwt')].map(t=>{try{const a=t.getAnimations()[0],d=a.effect.getTiming().duration;return(a.currentTime%d)/d}catch(e){return 0}});H.innerHTML='';
-if(!log.length){H.innerHTML='<div class="cwe">祝福留言即將登場<small>掃描 QR code，送出你的祝福</small></div>';return}
+if(!log.length){H.innerHTML='<div class="cwe">祝福留言即將登場<small>掃描 QR code，送出您的祝福</small></div>';return}
 const V=({s:26,m:46,f:82})[sp]||46;
 for(let r=0;r<4;r++){let seq=log.filter((_,i)=>i%4===r);if(!seq.length)seq=[log[r%log.length]];const html=seq.map(cwCard).join(''),row=document.createElement('div'),tr=document.createElement('div');row.className='cwr';tr.className='cwt';row.appendChild(tr);H.appendChild(row);
 let k=1;tr.innerHTML=html;while(tr.scrollWidth<Wd*1.05&&k<14){k++;tr.innerHTML=html.repeat(k)}tr.innerHTML=html.repeat(k*2);const w=tr.scrollWidth/2,d=Math.max(8,w/V);tr.style.animation='cwm '+d+'s linear infinite'+(r%2?' reverse':'');tr.style.animationDelay='-'+((ph[r]||Math.random()*.5)*d).toFixed(2)+'s'}}
 const wHas=()=>!!C.blOn;
-function wBuild(){const H=document.getElementById('wl');if(!H||!WV)return;const log=C.blLog||[];if(C.blMode==='cw'){const bw=document.getElementById('bw');if(bw)bw.innerHTML='';H.className='cws-'+(C.blSz||'m');cwBuild(H,log,1920,C.blSp||'m')}else{H.className='';H.innerHTML=log.length?'':'<div class="cwe">祝福留言即將登場<small>掃描 QR code，送出你的祝福</small></div>'}}
+function wBuild(){const H=document.getElementById('bwl');if(!H||!WV)return;const log=C.blLog||[];if(C.blMode==='cw'){const bw=document.getElementById('bw');if(bw)bw.innerHTML='';H.className='cws-'+(C.blSz||'m');cwBuild(H,log,1920,C.blSp||'m')}else{H.className='';H.innerHTML=log.length?'':'<div class="cwe">祝福留言即將登場<small>掃描 QR code，送出您的祝福</small></div>'}}
 function wApply(){const on=!!WV&&V==='run'&&wHas();document.body.classList.toggle('bwv',on);if(!on)bubClr();const b=document.getElementById('wvb');if(b)b.textContent=WV?'抽獎畫面':'留言畫面';if(on)wBuild()}
 function wRefresh(){if(WV&&V==='run')wBuild()}
 window.wvTog=()=>{WV=!WV;wApply();dsoon()};window.wBuild=wBuild;
 function wInject(){let dk=document.getElementById('wdk');if(!dk){dk=document.createElement('div');dk.id='wdk';document.body.appendChild(dk)}
-if(!wHas())WV=false;const run=document.getElementById('run'),m=run&&run.querySelector('main');if(m&&!m.querySelector('#wl')){const w=document.createElement('div');w.id='wl';const st=m.querySelector('.stage');st?st.after(w):m.appendChild(w)}
+if(!wHas())WV=false;const run=document.getElementById('run'),m=run&&run.querySelector('main');if(m&&!m.querySelector('#bwl')){const w=document.createElement('div');w.id='bwl';const st=m.querySelector('.stage');st?st.after(w):m.appendChild(w)}
 const tr=run&&run.querySelector('.tools.tr');if(tr&&wHas()&&(XU||DISP)&&!tr.querySelector('#wvb')){const b=document.createElement('button');b.id='wvb';b.onclick=()=>wvTog();tr.insertBefore(b,tr.children[1]||null)}wApply()}
 const _dsn=dsnap;dsnap=function(){const o=_dsn.apply(this,arguments);o.wv=WV?1:0;return o};
 setInterval(()=>{if(!WV||V!=='run'||C.blMode==='cw'||!(C.blLog||[]).length)return;if(!DISP&&dOn())return;const bq=document.getElementById('bw');if(bq&&bq._q&&bq._q.length)return;if(Date.now()-wLast>7000)blDraw(C.blLog[Math.floor(Math.random()*C.blLog.length)])},3000);
@@ -1457,27 +1521,51 @@ const S=X.map((x,i)=>({n:N2[i%4],x,lb:L[i%4]}));
 if(C.blMode==='cw'){const H=document.getElementById('pvwl');H.className='cws-'+(C.blSz||'m');cwBuild(H,S,1280,C.blSp||'m')}
 else{const B=document.getElementById('pvbw');let i=0;const f=ph=>blFly(B,S[i++%S.length],1280,ph);[.12,.35,.55,.78].forEach(f);pvI=setInterval(()=>{if(!w.isConnected){clearInterval(pvI);return}f()},2200)}}
 ['input','change'].forEach(ev=>document.addEventListener(ev,()=>{if(!document.getElementById('blpv'))return;clearTimeout(pvT);pvT=setTimeout(pvR,200)}));
-function bqShow(d){let e=document.getElementById('dbq');if(!d.on){e&&e.remove();return}if(!e){e=document.createElement('div');e.id='dbq';document.body.appendChild(e)}e.innerHTML='<h2>留言審核</h2><div class="bql">'+(d.l.length?d.l.map(x=>bqRow(x)+'</div>').join(''):'<div class="bqe">目前沒有待審留言</div>')+'</div>'}
-function qrShow(d){let e=document.getElementById('dq');if(!d.on){e&&e.remove();return}if(!e){e=document.createElement('div');e.id='dq';document.body.appendChild(e)}if(e.dataset.u!==d.url){e.dataset.u=d.url;e.innerHTML=qrSvg(d.url,170)+'<div>掃碼登記・送祝福</div>'}}
+function bqShow(d){let e=document.getElementById('dbq');if(!d.on){e&&e.remove();return}if(!e){e=document.createElement('div');e.id='dbq';document.body.appendChild(e)}e.innerHTML='<h2>來賓留言</h2><div class="bql">'+(d.l.length?d.l.map(x=>bqRow(x)+'</div>').join(''):'<div class="bqe">目前沒有待審留言</div>')+'</div>'}
+const QRR={n:0,s:.5,m:1.1,l:2},QRP=['tl','tc','tr','ml','mc','mr','bl','bc','br'];
+function qrSty(c){const p=QRP.includes(c.qrPos)?c.qrPos:'bl',m='calc('+(+c.qrMg>=0?+c.qrMg:1.4)+'*var(--u))',v=p[0],h=p[1],t=[];let o='--qs:'+(+c.qrSz||13)+';';
+if(v==='t')o+='top:'+m+';';else if(v==='b')o+='bottom:'+m+';';else{o+='top:50%;';t.push('translateY(-50%)')}
+if(h==='l')o+='left:'+m+';';else if(h==='r')o+='right:'+m+';';else{o+='left:50%;';t.push('translateX(-50%)')}
+if(t.length)o+='transform:'+t.join(' ')+';';
+o+='border-radius:calc('+(QRR[c.qrRd]!=null?QRR[c.qrRd]:1.1)+'*var(--u));opacity:'+Math.min(1,Math.max(.3,(+c.qrOp||100)/100))+';';
+if(c.qrSh!==false&&c.qrBg!=='n')o+='box-shadow:0 6px 22px rgba(0,0,0,.4);';return o}
+function qrFill(e,c,url){const sg=JSON.stringify([c.qrPos,c.qrSz,c.qrMg,c.qrT1,c.qrTp,c.qrT2,c.qrBg,c.qrRd,c.qrSh,c.qrUrl,c.qrOp,url]);if(e.dataset.sg===sg)return;e.dataset.sg=sg;
+e.className='qrc'+(c.qrBg==='d'?' qd':c.qrBg==='n'?' qn':'');e.style.cssText=qrSty(c);
+const tp=c.qrTp==='t'||c.qrTp==='b'?c.qrTp:'n',t1=tp==='n'?'':String(c.qrT1||'').trim().slice(0,10),t2=String(c.qrT2||'').trim().slice(0,10);
+e.innerHTML=(t1&&tp==='t'?'<div class="q1">'+esc(t1)+'</div>':'')+'<div class="qb">'+qrSvg(url,200)+'</div>'+(t1&&tp==='b'?'<div class="q1 qb2">'+esc(t1)+'</div>':'')+(t2?'<div class="q2">'+esc(t2)+'</div>':'')+(c.qrUrl?'<div class="q3">'+esc(String(url).replace(/^https?:\/\//,''))+'</div>':'')}
+function qrShow(d){let e=document.getElementById('dq');window.__qd=d;if(!d.on){e&&e.remove();return}if(!e){e=document.createElement('div');e.id='dq';document.body.appendChild(e)}qrFill(e,C,d.url)}
+if(DISP)setInterval(()=>{const d=window.__qd,e=document.getElementById('dq');if(d&&d.on&&e)qrFill(e,C,d.url)},500);
 /* ---------- 介面 ---------- */
 const BASE='https://luckydraw888.vercel.app/';
 const joinUrl=()=>(TXM?location.href.split('#')[0].split('?')[0]:BASE)+'?g='+(C.gnCode||'')+(TXM?'&tx='+TXM:'');
 const stT=()=>({off:'未連線',connecting:'連線中…',ready:'已就緒　目前連線 '+N.cs.size+' 支手機',error:'連線失敗（'+(N.err==='unavailable-id'?'此連線代碼已在另一個視窗使用':N.err==='relay'?'連不上中繼站，請確認電腦網路':N.err==='load'?'無法載入連線元件，請確認網路':N.err||'未知原因')+'），自動重試中…'})[N.st]||'';
 function ui(){const t=document.getElementById('nst');if(t)t.textContent=stT();const r=document.getElementById('nrg');if(r){r.textContent=(C.gnReg||[]).length;r.dataset.n=(C.gnReg||[]).length}
-let b=document.getElementById('nfb');const show=V==='run'&&!DISP&&XU&&(C.gnOn||C.blOn);if(!show){b&&b.remove();return}
+let b=document.getElementById('nfb');const show=V==='run'&&!DISP&&XU&&(C.gnOn||C.blOn);if(!show){b&&b.remove();if(document.getElementById('bqd')||BW)bqKill();return}
 if(!b){b=document.createElement('div');b.id='nfb';document.body.appendChild(b)}
-const h=`<button onclick="qrOpen()"><i class="${N.st==='ready'?'on':''}"></i>來賓連線${N.st==='ready'?'（'+N.cs.size+'）':''}</button>${C.blOn?`<button onclick="bqOpen()">留言審核${N.q.length?'（'+N.q.length+'）':''}</button>`:''}`;if(b.dataset.h!==h){b.dataset.h=h;b.innerHTML=h}
-if(document.querySelector('.bqp'))bqR()}
+const nq=N.q.length,h=`<div class="cap"><button onclick="qrOpen()" title="顯示 QR code、複製連線網址"><i class="${N.st==='ready'?'on':''}"></i>${N.st==='ready'?'來賓 '+N.cs.size+' 人':N.st==='connecting'?'連線中…':'來賓連線'}</button>${C.blOn?`<button class="${nq?'has':''}" onclick="bqOpen()" title="開啟／收起來賓留言">${nq?'待審 '+nq+' 則':'來賓留言'}</button>`:''}</div>`;if(b.dataset.h!==h){b.dataset.h=h;b.innerHTML=h}
+bqR()}
 window.connBox=function(){const u=joinUrl();return`<div class="g"><label>活動連線網址<span class="fl"><input type="text" readonly value="${esc(u)}" onclick="this.select()"><button class="sm" onclick="nCopy()">複製</button></span></label><label>活動連線代碼<input type="text" readonly value="${esc(C.gnCode||'')}"></label></div><div class="ar" style="justify-content:space-between"><span id="nst">${stT()}</span><span style="display:flex;gap:8px;margin-left:auto"><button class="sm" onclick="qrOpen()">顯示 QR code</button><button class="sm" onclick="nNew()">重新產生代碼</button></span></div>`};
 window.nCopy=()=>{try{navigator.clipboard.writeText(joinUrl())}catch(e){}toast('已複製')};
-window.nNew=async()=>{if(!await ask('重新產生代碼後，舊的網址與 QR code 會失效，來賓需要重新掃碼。確定嗎？','重新產生','取消'))return;C.gnCode=rnd();save();nStop();nSync();setView()};
-window.qrOpen=()=>{if(!C.gnCode)return toast('請先啟用來賓通知或即時祝福');M(`<div class="pop s" style="text-align:center;max-width:460px"><h2>來賓掃碼加入</h2><div style="display:inline-block;border-radius:12px;overflow:hidden;border:1px solid #ddd">${qrSvg(joinUrl(),280)}</div><p style="margin:10px 0 4px">登記號碼${C.gnOn?'、接收中獎通知':''}${C.blOn?'、送出祝福':''}</p><p style="font-size:12px;color:var(--mut);word-break:break-all;margin:0 0 12px">${esc(joinUrl())}</p><div class="rw"><button id="q1" class="b p">${N.qrOn?'取消展示畫面顯示':'顯示在展示畫面'}</button><button id="q2" class="b p alt">關閉</button></div></div>`);
-$('#q1').onclick=()=>{N.qrOn=!N.qrOn;dsend({t:'qr',on:N.qrOn?1:0,url:joinUrl()});if(!N.qrOn)dsend({t:'qr',on:0});M();toast(N.qrOn?'已顯示在展示畫面角落':'已取消顯示');if(N.qrOn&&!dOn())toast('尚未開啟展示畫面，請先按「展示畫面」')};$('#q2').onclick=()=>M()};
+window.nNew=async()=>{if(!await ask('重新產生代碼後，舊的網址與 QR code 會失效，<br>來賓需要重新掃碼。確定重新產生嗎？','重新產生','取消',0,'注意'))return;C.gnCode=rnd();save();nStop();nSync();setView()};
+window.qrOpen=()=>{if(!C.gnCode)return toast('請先啟用來賓通知或即時祝福');M(`<div class="pop s" style="text-align:center;max-width:460px"><h2>來賓掃碼加入</h2><div style="display:inline-block;border-radius:12px;overflow:hidden;border:1px solid #ddd">${qrSvg(joinUrl(),280)}</div><p style="margin:12px 0 4px;font-weight:700;color:var(--ink)">登記號碼${C.gnOn?'、得獎通知':''}${C.blOn?'、送出留言':''}</p><p style="font-size:13px;color:var(--mut);word-break:break-all;margin:0 0 12px">▶網址：${esc(joinUrl())}</p><div class="rw q2"><button id="q3" class="b p alt">複製網址</button><button id="q4" class="b p alt">下載QRcode</button></div><div class="rw q2"><button id="q2" class="b p">關閉</button></div></div>`);
+$('#q3').onclick=()=>{const u=joinUrl(),ok=()=>toast('已複製網址'),fb=()=>{const t=document.createElement('textarea');t.value=u;document.body.appendChild(t);t.select();try{document.execCommand('copy');ok()}catch(e){toast('複製失敗，請手動複製')}t.remove()};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(ok,fb);else fb()};
+$('#q4').onclick=()=>{const sv=qrSvg(joinUrl(),1024),im=new Image(),fl=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([sv],{type:'image/svg+xml'}));a.download='來賓QRcode.svg';a.click()};im.onload=()=>{try{const c=document.createElement('canvas');c.width=c.height=1024;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,1024,1024);x.drawImage(im,0,0,1024,1024);c.toBlob(b=>{if(!b)return fl();const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='來賓QRcode.png';a.click()},'image/png')}catch(e){fl()}};im.onerror=fl;im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(sv)};
+$('#q2').onclick=()=>M()};
 const bqRow=x=>`<div class="bqi"><span class="bl">${esc(x.lb||'')}</span><span class="bn">${esc(x.n||'')}</span><span class="bx">${esc(x.x)}</span>`;
-function bqMirror(){const on=!!document.querySelector('.bqp')&&N.bqOn!==false;dsend({t:'bq',on:on?1:0,l:on?N.q.map(x=>({lb:x.lb||'',n:x.n||'',x:x.x})):[]})}
-function bqR(){const e=document.querySelector('.bqp');if(!e)return;e.querySelector('.bql').innerHTML=N.q.length?N.q.map(x=>bqRow(x)+`<span class="ba"><button onclick="bqAct(${x.id},1)">通過</button><button onclick="bqAct(${x.id},0)">刪除</button></span></div>`).join(''):'<div class="bqe">目前沒有待審留言</div>';const c=e.querySelector('.bqc');if(c)c.textContent=N.q.length?'待審 '+N.q.length+' 則':'';bqMirror()}
-window.bqOpen=()=>{M(`<div class="pop bqp" style="width:min(980px,94vw);max-width:none;text-align:left"><div style="display:flex;align-items:baseline;gap:12px"><h2 style="margin:0">留言審核</h2><span class="bqc" style="color:var(--mut);font-size:14px"></span></div><div class="bql"></div><div class="rw"><button class="b p" onclick="bqAct(0,2)">全部通過</button><button class="b p alt" onclick="bqAct(0,3)">全部刪除</button><button class="b p alt" onclick="M()">關閉</button></div></div>`);bqR()};
-setInterval(()=>{const o=!!document.querySelector('.bqp');if(o!==N._bo){N._bo=o;bqMirror()}},500);
+function bqMirror(){}
+let BW=null;
+const bqCard=x=>`<div class="bc"><div class="bn2">${esc([x.lb,x.n].filter(Boolean).join('　'))}</div><div class="bx2">${esc(x.x)}</div><div class="bb"><button onclick="bqAct(${x.id},1)">通過</button><button onclick="bqAct(${x.id},0)">刪除</button></div></div>`;
+const bqBody=()=>{const n=N.q.length,w=(N._bm||'dr')==='wn';return`<div class="bh"><b>來賓留言<small>${n?'待審 '+n+' 則':''}</small></b>${w?'<button onclick="bqMode(\'dr\')" title="回到右側欄">回到側欄</button>':'<button onclick="bqMode(\'wn\')" title="在新視窗檢視，可拖到其他螢幕">新視窗</button><button onclick="bqCol()" title="收合側欄">收合</button>'}<button onclick="bqClose()" title="關閉">✕</button></div><div class="bl3">${n?N.q.map(bqCard).join(''):'<div class="bqe">目前沒有待審留言</div>'}</div><div class="bf"><button onclick="bqAct(0,2)">全部通過</button><button onclick="bqAct(0,3)">全部刪除</button></div><button class="bt0${n?' has':''}" onclick="bqCol()">來賓留言${n?' '+n:''}</button>`};
+function bqEl(){return document.getElementById('bqd')||(BW&&!BW.closed&&BW.document.getElementById('bqd'))||null}
+function bqR(){const e=bqEl();if(!e){if(N._bo){N._bo=0;document.body.classList.remove('bqdr')}return}const m=N._bm||'dr',sg=m+(N._bc?1:0)+N.q.map(x=>x.id+x.x).join('|');if(e.dataset.sg===sg)return;e.dataset.sg=sg;if(e.ownerDocument===document){e.className='bq-'+m+(N._bc&&m==='dr'?' bq-cl':'');document.body.classList.toggle('bqdr',m==='dr'&&!N._bc);rsz()}const sc=e.querySelector('.bl3'),top=sc?sc.scrollTop:0;e.innerHTML=bqBody();const s2=e.querySelector('.bl3');if(s2)s2.scrollTop=top;if(BW&&!BW.closed&&e.ownerDocument===BW.document)BW.document.title='來賓留言'+(N.q.length?'（'+N.q.length+'）':'')}
+function bqKill(){const e=document.getElementById('bqd');if(e)e.remove();document.body.classList.remove('bqdr');rsz();if(BW&&!BW.closed){try{BW.close()}catch(x){}}BW=null;N._bo=0;N._bm='dr'}
+window.bqClose=()=>bqKill();
+window.bqCol=()=>{N._bc=!N._bc;bqR()};
+function bqDrag(e){if(e._dr)return;e._dr=1;const h=e;h.addEventListener('pointerdown',ev=>{if(!e.classList.contains('bq-fl')||ev.target.closest('button')||!ev.target.closest('.bh'))return;const r=e.getBoundingClientRect(),dx=ev.clientX-r.left,dy=ev.clientY-r.top;e.style.right='auto';e.style.bottom='auto';e.style.left=r.left+'px';e.style.top=r.top+'px';h.setPointerCapture(ev.pointerId);const mv=m=>{e.style.left=Math.min(innerWidth-80,Math.max(-200,m.clientX-dx))+'px';e.style.top=Math.min(innerHeight-40,Math.max(0,m.clientY-dy))+'px'},up=()=>{h.removeEventListener('pointermove',mv);h.removeEventListener('pointerup',up)};h.addEventListener('pointermove',mv);h.addEventListener('pointerup',up)})}
+function bqWin(){const w=window.open('','wy-bq','width=420,height=680');if(!w){toast('瀏覽器擋住了彈出視窗，請允許此網站的彈出視窗後再試一次');return false}BW=w;const st=[...document.querySelectorAll('style')].map(x=>x.textContent).join('\n');w.document.open();w.document.write('<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><title>來賓留言</title><style>'+st+'html,body{height:100%;margin:0;overflow:hidden}</style></head><body class="'+document.body.className.replace('bqdr','')+'"><div id="bqd" class="bq-wn"></div></body></html>');w.document.close();try{w.document.documentElement.style.cssText=document.documentElement.style.cssText;w.document.body.style.cssText=document.body.style.cssText}catch(x){}w.bqAct=(i,a)=>bqAct(i,a);w.bqMode=m=>bqMode(m);w.bqClose=()=>bqKill();w.bqCol=()=>{};w.addEventListener('pagehide',()=>{if(BW===w){BW=null;N._bo=0;if((N._bm||'dr')==='wn')N._bm='dr'}});return true}
+window.bqMode=m=>{N._bm=m;const old=document.getElementById('bqd');if(old)old.remove();document.body.classList.remove('bqdr');rsz();if(BW&&!BW.closed&&m!=='wn'){try{BW.close()}catch(x){}BW=null}N._bc=false;bqOpen(1)};
+window.bqOpen=f=>{const m=N._bm||'dr',has=bqEl();if(has&&!f){if(N._bc){N._bc=false;bqR();return}return bqKill()}
+if(m==='wn'){if(!bqWin()){N._bm='dr';return bqOpen(1)}}else{const e=document.createElement('div');e.id='bqd';document.body.appendChild(e);bqDrag(e)}N._bo=1;bqR()};
 window.bqAct=(id,a)=>{if(a>=2){if(a===2)N.q.forEach(blShow);N.q=[]}else{const i=N.q.findIndex(x=>x.id===id);if(i>=0){const it=N.q.splice(i,1)[0];if(a)blShow(it)}}bqR();ui()};
 let BPV=false,BML=false;
 const blPvH=()=>BPV?'<div class="gpv" style="margin-top:10px"><div class="gph"><b>祝福牆預覽</b></div><div class="blpvw" id="blpv"></div><div class="pvn">預覽為示意畫面，內容請以實際播出為主。</div></div>':'';
@@ -1490,7 +1578,7 @@ window.blDel=i=>{if(!C.blLog||!C.blLog[i])return;const k=C.blLog[i].k;C.blLog.sp
 window.xHtml=function(){const T=C.mode==='table',on=C.gnOn||C.blOn;if(XU&&on){if(!C.gnCode){C.gnCode=rnd();save()}if(!C.gnHk){C.gnHk=rnd()+rnd()+rnd();save()}}
 const dev='<div class="wr">⚠ 注意：主持人的電腦必須全程開著本頁面並保持連網，來賓才連得上；關閉或重新整理頁面時連線會暫時中斷，來賓手機會自動重連。</div>';
 const lm=T?'桌號＋座號':C.mode==='csv'?'單位＋大名':'號碼';
-const c0=`<div class="card xcd"><h2>連線設定</h2>${dev}<div class="ar"><label class="ck">${CK('C.gnOn',C.gnOn,'data-r=1')} 啟用得獎通知</label></div><div class="ar"><label class="ck">${CK('C.blOn',C.blOn,'data-r=1')} 啟用即時祝福</label></div>${on?connBox():'<p class="hn2">勾選上方任一功能後，會自動產生連線網址與 QR code。兩項功能共用同一組連線。</p>'}</div>`;
+const c0=`<div class="card xcd"><h2>連線設定</h2>${S&&S.res&&S.res.length?'<p class="hn2">抽獎進行中也可直接修改「來賓互動」與「樣式設定」，修改會立即生效，不影響抽獎進度。</p>':''}${dev}<div class="ar"><label class="ck">${CK('C.gnOn',C.gnOn,'data-r=1')} 啟用得獎通知</label></div><div class="ar"><label class="ck">${CK('C.blOn',C.blOn,'data-r=1')} 啟用即時祝福</label></div>${on?connBox():'<p class="hn2">勾選上方任一功能後，會自動產生連線網址與 QR code。兩項功能共用同一組連線。</p>'}</div>`;
 const c1=`<div class="card xcd${on?'':' xoff'}"><h2>來賓登記</h2><p class="hn2">來賓掃碼後須先登記號碼與暱稱，才能看到開獎進度、接收中獎通知或送出祝福。登記資料會隨活動一起同步到 Google 帳號。</p><div class="xin"><span class="xt">目前登記方式</span><b>${lm}</b><small>依目前名單模式自動切換</small></div>
 <div class="ar"><label class="ck">${CK('C.gnNick',C.gnNick,'data-r=1')} 來賓暱稱登記</label><label class="ck">${CK('C.gnProg',C.gnProg)} 顯示抽獎進度</label><label class="ck">${CK('C.gnLim',C.gnLim)} 同一號碼限一支手機登記</label></div><div class="ar" style="justify-content:space-between"><span>已登記 <b id="nrg" data-n="${(C.gnReg||[]).length}">${(C.gnReg||[]).length}</b> 位來賓</span><button class="hold" data-hold="gnReg" title="長按約 1.2 秒清除登記資料"><i class="hf"></i><span>清除登記資料</span></button></div></div>`;
 const c2=`<div class="card xcd${C.gnOn?'':' xoff'}"><h2>得獎通知</h2><p class="hn2">抽中獎項時，已登記的來賓手機會即時收到中獎通知，並在「我的中獎紀錄」看到獎項。</p>
@@ -1500,10 +1588,27 @@ const info='<span class="xt">目前顯示資訊</span><b>'+(pr.length?pr.join('�
 const chk=`<div class="ar"><label class="ck">${CK('C.blLbl',C.blLbl!==false,'data-r=1')} 顯示來賓資訊</label><label class="ck">${CK('C.blNick',C.blNick,'data-r=1')} 顯示來賓暱稱</label></div>`;
 const c3=`<div class="card xcd${C.blOn?'':' xoff'}"><h2>即時祝福</h2><p class="hn2">來賓用手機送出祝福後顯示在留言畫面。於抽獎執行頁右上角會出現「留言畫面／抽獎畫面」切換按鈕。</p>
 ${chk}<div class="xin">${info}</div><div class="g"><label>呈現方式${SE('C.blMode',[['dm','彈幕出現（由右往左飄過）'],['cw','無限捲動（四排橫向循環）']],C.blMode||'dm')}</label><label>字體大小${SE('C.blSz',[['s','小'],['m','中'],['l','大']],C.blSz)}</label><label>移動速度${SE('C.blSp',[['s','慢'],['m','中'],['f','快']],C.blSp)}</label><label>審核方式${SE('C.blMod',[['auto','自動播出（可事後刪除）'],['pre','先審後播（通過才顯示）']],C.blMod||'auto')}</label><label>留言字數上限（至多 30）${I('C.blMax',C.blMax,'number','min=10 max=30')}</label><label>同一手機送出間隔（秒，至少 30）${I('C.blGap',C.blGap,'number','min=30 max=300')}</label><label>每個號碼最多送出則數（至少 1）${I('C.blCap',C.blCap,'number','min=1 max=20')}</label><label>超過最多則數需等待（分，5～60）${I('C.blWait',C.blWait,'number','min=5 max=60')}</label></div><label>限制字詞（以逗號分隔，輸入內容將不會刊出）<textarea data-k="C.blKw" rows="2" placeholder="例：字詞1、字詞2">${esc(C.blKw)}</textarea></label><div class="blbar"><span>已收錄 <b id="blcnt" data-n="${(C.blLog||[]).length}">${(C.blLog||[]).length}</b> 則祝福</span><span class="vb" style="margin:0;gap:8px;flex-wrap:wrap"><button class="sm nv" id="blpb" onclick="blTog('P')">${BPV?'關閉預覽':'預覽畫面'}</button><button class="sm nv" id="blmb" onclick="blTog('M')">${BML?'關閉留言':'檢視留言'}</button><button class="hold" data-hold="blLog" title="長按約 1.2 秒清除祝福紀錄"><i class="hf"></i><span>清除祝福紀錄</span></button></span></div><div id="blpbox">${blPvH()}</div><div id="blmbox">${blLsH()}</div>${BPV?(setTimeout(pvR,40),''):''}</div>`;
-return c0+c1+c2+c3};
+const QL={tl:'左上',tc:'上中',tr:'右上',ml:'左中',mc:'正中',mr:'右中',bl:'左下',bc:'下中',br:'右下'};
+const rg=(k,t,mn,mx,st,u)=>`<label><span class="rl">${t}<small id="qv_${k}">${+C[k]}${u}</small></span><input type="range" min="${mn}" max="${mx}" step="${st}" value="${+C[k]}" oninput="qrSet('${k}',+this.value)"></label>`;
+const cq=`<div class="card xcd${on?'':' xoff'}"><h2>連線QRcode展示畫面</h2><p class="hn2">啟用「得獎通知」或「即時祝福」後，QR code 會依下列設定自動顯示在展示畫面上。左側為示意，大小以展示畫面寬度的百分比計算，投影機解析度不同也會保持相同比例。</p><div class="qgr"><div><div class="qpv"><div class="ql">展示畫面（示意）</div><div class="qpvi" id="qpvi"></div></div></div><div class="qs">
+<label>位置<span class="qg9">${QRP.map(p=>`<button type="button" class="${(C.qrPos||'bl')===p?'on':''}" title="${QL[p]}" onclick="qrSet('qrPos','${p}')"></button>`).join('')}</span></label>
+${rg('qrSz','大小（占展示畫面寬度）',6,30,1,'%')}${rg('qrMg','與邊緣距離',0,6,.2,'%')}
+<div class="g"><label>QRcode 標題${SE('C.qrTp',[['n','無'],['t','上方'],['b','下方']],C.qrTp||'n')}</label><label>標題文字（至多 10 字）${I('C.qrT1',C.qrT1,'text','maxlength=10 placeholder="例：來賓互動"')}</label></div><label>QRcode 說明（至多 10 字，可留空）${I('C.qrT2',C.qrT2,'text','maxlength=10')}</label>
+<div class="g"><label>卡片底色${SE('C.qrBg',[['w','白底卡片'],['d','深色卡片'],['n','無底（僅 QR）']],C.qrBg||'w')}</label><label>圓角${SE('C.qrRd',[['n','直角'],['s','小圓角'],['m','中圓角'],['l','大圓角']],C.qrRd||'m')}</label></div>
+${rg('qrOp','透明度',40,100,5,'%')}
+<div class="ar"><label class="ck">${CK('C.qrSh',C.qrSh!==false)} 加上陰影</label><label class="ck">${CK('C.qrUrl',C.qrUrl)} 在 QR 下方顯示網址</label></div>
+<div class="ar"><label class="ck">${CK('C.qrShow',C.qrShow!==false)} QRcode顯示在展示畫面</label><button class="sm" type="button" onclick="qrReset()">恢復預設</button></div></div></div></div>`;
+setTimeout(qrPvR,30);
+return c0+c1+c2+c3+cq};
+window.qrPvR=()=>{const e=document.getElementById('qpvi');if(!e)return;let q=e.firstChild;if(!q){q=document.createElement('div');e.appendChild(q)}qrFill(q,C,C.gnCode?joinUrl():BASE+'?g=000000')};
+const QRU={qrSz:'%',qrMg:'%',qrOp:'%'};
+window.qrSet=(k,v)=>{C[k]=v;save();if(QRU[k]){const o=document.getElementById('qv_'+k);if(o)o.textContent=v+QRU[k]}document.querySelectorAll('.qg9 button').forEach((b,i)=>b.classList.toggle('on',QRP[i]===(C.qrPos||'bl')));qrPvR();dsoon()};
+window.qrReset=()=>{Object.assign(C,{qrPos:'bl',qrSz:13,qrMg:1.4,qrT1:'來賓互動',qrTp:'n',qrT2:'掃碼登記・送祝福',qrBg:'w',qrRd:'m',qrSh:true,qrUrl:false,qrOp:100,qrShow:true});save();setView();dsoon()};
+['input','change'].forEach(ev=>document.addEventListener(ev,e=>{const k=e.target.dataset&&e.target.dataset.k;if(k&&k.indexOf('C.qr')===0){qrPvR();dsoon()}}));
+setInterval(()=>{if(DISP)return;if(!dOn()){N._qs='';return}const want=!!(C.qrShow!==false&&C.gnCode&&(C.gnOn||C.blOn)&&XU),url=want?joinUrl():'',sg=(want?'1':'0')+url;if(N._qs===sg&&N._qw===DW)return;N._qs=sg;N._qw=DW;N.qrOn=want;dsend(want?{t:'qr',on:1,url}:{t:'qr',on:0})},800);
 window.blDraw=blDraw;
 const _r=render;render=function(){_r.apply(this,arguments);wInject();nSync();ui()};
-setInterval(tick,800);
+setInterval(tick,800);setInterval(()=>{document.querySelectorAll('[data-hold]').forEach(b=>{if(b._hb)return;b._hb=1;holdBind(b,'已刪除 ✓',()=>xClr0(b.dataset.hold))})},300);
 }
 })();
 </script>
